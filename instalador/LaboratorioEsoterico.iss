@@ -1,5 +1,5 @@
 ﻿#define AppName "Laboratório Esotérico"
-#define AppVersion "1.6.0-rc7"
+#define AppVersion "1.6.0-rc8"
 #define AppExeName "LaboratorioEsoterico.exe"
 [Setup]
 AppId={{0FB9D2F4-CFA5-4CD8-A058-216A8A1D3C99}
