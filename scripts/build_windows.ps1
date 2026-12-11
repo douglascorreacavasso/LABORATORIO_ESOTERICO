@@ -1,27 +1,59 @@
 param([switch]$SkipInstaller)
 $ErrorActionPreference = 'Stop'
+$env:PYTHONUTF8 = '1'
+$env:PYTHONIOENCODING = 'utf-8'
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 Set-Location (Split-Path $PSScriptRoot -Parent)
-if (-not $IsWindows -and $env:OS -ne 'Windows_NT') { throw 'Compile este pacote em Windows x64.' }
-$py = if (Test-Path '.venv\Scripts\python.exe') { '.venv\Scripts\python.exe' } else { 'python' }
-& $py -m pip install -r requirements-build.txt
-if ($LASTEXITCODE) { throw 'Falha nas dependências' }
-& $py -m PyInstaller --noconfirm --clean --windowed --onedir --name LaboratorioEsoterico --icon assets/laboratorio.ico --collect-all webview --add-data 'web;web' --add-data 'DADOS;DADOS' --add-data 'assets;assets' --add-data 'MANUAL_LABORATORIO_ESOTERICO.docx;.' --add-data 'lab/conferir_mcr.py;lab' main.py
-if ($LASTEXITCODE) { throw 'Falha no empacotamento' }
+if ($env:OS -ne 'Windows_NT') { throw 'Build requires Windows x64.' }
+$py = if (Test-Path '.venv\Scripts\python.exe') { (Resolve-Path '.venv\Scripts\python.exe').Path } else { (Get-Command python -ErrorAction Stop).Source }
+& $py -c "import struct,sys; assert struct.calcsize('P')==8 and sys.version_info[:2]==(3,12), 'Python 3.12 x64 required for build'"
+if ($LASTEXITCODE -ne 0) { throw 'Python de build incompativel.' }
+& $py -m pip install --disable-pip-version-check --retries 3 --timeout 30 -r requirements-build.txt
+if ($LASTEXITCODE -ne 0) { throw 'Falha nas dependencias de build.' }
+& $py -m pip check
+if ($LASTEXITCODE -ne 0) { throw 'Dependencias de build inconsistentes.' }
+& $py -m PyInstaller --noconfirm --clean --windowed --onedir --name LaboratorioEsoterico --icon assets/laboratorio.ico --collect-all webview --add-data 'web;web' --add-data 'DADOS;DADOS' --add-data 'assets;assets' --add-data 'docs;docs' --add-data 'MANUAL_LABORATORIO_ESOTERICO.docx;.' --add-data 'lab/conferir_mcr.py;lab' main.py
+if ($LASTEXITCODE -ne 0) { throw 'Falha no empacotamento.' }
 $exe = (Resolve-Path 'dist\LaboratorioEsoterico\LaboratorioEsoterico.exe').Path
 $report = Join-Path (Get-Location) 'dist\autoteste-portatil.json'
-$proc = Start-Process -FilePath $exe -ArgumentList @('--self-test', ('"'+$report+'"')) -Wait -PassThru
-if ($proc.ExitCode -ne 0 -or -not (Test-Path $report) -or -not ((Get-Content $report -Raw | ConvertFrom-Json).ok)) { throw 'Autoteste do executável falhou' }
-Compress-Archive -Path 'dist\LaboratorioEsoterico\*' -DestinationPath 'dist\LaboratorioEsoterico-portatil-win-x64.zip' -Force
-if (-not $SkipInstaller) {
-  $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-  if (-not (Test-Path $iscc)) { throw 'Instale Inno Setup 6 antes de compilar o instalador.' }
-  New-Item -ItemType Directory -Path 'instalador\deps' -Force | Out-Null
-  if (-not (Test-Path 'instalador\deps\MicrosoftEdgeWebview2Setup.exe')) {
-    Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile 'instalador\deps\MicrosoftEdgeWebview2Setup.exe'
+Remove-Item $report -ErrorAction SilentlyContinue
+$p = Start-Process -FilePath $exe -ArgumentList @('--self-test', ('"'+$report+'"')) -PassThru
+if (-not $p.WaitForExit(180000)) { $p.Kill(); throw 'Timeout no autoteste do EXE.' }
+$p.Refresh()
+if ($p.ExitCode -ne 0 -or -not (Test-Path $report) -or -not ((Get-Content $report -Raw -Encoding UTF8 | ConvertFrom-Json).ok)) { throw 'Autoteste do executavel falhou.' }
+function Get-MicrosoftRuntime([string]$url,[string]$dest,[long]$minSize) {
+  function Test-Runtime([string]$file) {
+    if (-not (Test-Path $file -PathType Leaf) -or (Get-Item $file).Length -lt $minSize) { return $false }
+    $sig = Get-AuthenticodeSignature -FilePath $file
+    return ($sig.Status -eq 'Valid' -and $sig.SignerCertificate.Subject -match '(^|, )O=Microsoft Corporation(,|$)')
   }
-  $sig = Get-AuthenticodeSignature 'instalador\deps\MicrosoftEdgeWebview2Setup.exe'
-  if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'Microsoft') { throw 'Bootstrapper WebView2 sem assinatura Microsoft válida.' }
-  & $iscc 'instalador\LaboratorioEsoterico.iss'
-  if ($LASTEXITCODE) { throw 'Falha no instalador' }
+  if (Test-Runtime $dest) { return }
+  Remove-Item $dest -ErrorAction SilentlyContinue
+  for ($i=1; $i -le 3; $i++) {
+    $tmp = "$dest.part"
+    try {
+      Invoke-WebRequest -Uri $url -OutFile $tmp -TimeoutSec 300 -ErrorAction Stop
+      if (-not (Test-Runtime $tmp)) { throw 'Arquivo incompleto ou assinatura Microsoft invalida.' }
+      Move-Item $tmp $dest -Force
+      return
+    } catch {
+      Write-Warning "WebView2 tentativa $i : $($_.Exception.Message)"
+      Remove-Item $tmp -ErrorAction SilentlyContinue
+      if ($i -eq 3) { throw }
+      Start-Sleep -Seconds (2*$i)
+    }
+  }
 }
+if (-not $SkipInstaller) {
+  $iscc = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Inno Setup 6\ISCC.exe'
+  if (-not (Test-Path $iscc)) { throw 'Inno Setup 6 ausente no ambiente de build.' }
+  New-Item -ItemType Directory -Path 'instalador\deps' -Force | Out-Null
+  Get-MicrosoftRuntime 'https://go.microsoft.com/fwlink/?linkid=2124701' 'instalador\deps\MicrosoftEdgeWebView2RuntimeInstallerX64.exe' 10000000
+  Get-MicrosoftRuntime 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' 'instalador\deps\MicrosoftEdgeWebview2Setup.exe' 100000
+  New-Item -ItemType Directory -Path 'dist\LaboratorioEsoterico\runtime' -Force | Out-Null
+  Copy-Item 'instalador\deps\*.exe' 'dist\LaboratorioEsoterico\runtime' -Force
+  & $iscc 'instalador\LaboratorioEsoterico.iss'
+  if ($LASTEXITCODE -ne 0) { throw 'Falha ao gerar instalador.' }
+}
+Compress-Archive -Path 'dist\LaboratorioEsoterico\*' -DestinationPath 'dist\LaboratorioEsoterico-portatil-win-x64.zip' -Force
 Get-ChildItem dist -File | Where-Object {$_.Extension -in '.exe','.zip'} | Get-FileHash -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Set-Content -Encoding ascii 'dist\SHA256SUMS.txt'
