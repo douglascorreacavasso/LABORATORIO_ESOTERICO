@@ -472,3 +472,30 @@ window.LabControlGuides.sigilos.push(...[
     "v1"
   ]
 ]);
+
+window.LabControlGuides.simbolos.push(...[
+  [
+    "#aba-simbolos .cb-fichas",
+    "Dez sefirot|Ten sefirot",
+    "Leia cada ficha e seus atributos tradicionais. As escolas divergem; o programa preserva os nomes hebraicos.|Read each card and its traditional attributes. Schools differ; Hebrew names remain unchanged.",
+    "cabala"
+  ],
+  [
+    "#aba-simbolos details",
+    "22 caminhos|22 paths",
+    "Compare letras, valores, tipos e correspondências. Consulte a atribuição hermética e suas diferenças entre escolas.|Compare letters, values, types and correspondences. Review Hermetic attribution and differences between schools.",
+    "cabala"
+  ],
+  [
+    "#cbRes .cb-des",
+    "Três desenhos|Three drawings",
+    "Compare Árvore, rosa de 22 pétalas e quadrado. As letras e trajetórias são preservadas ao trocar o idioma.|Compare the Tree, 22-petal rose and square. Letters and paths are preserved when switching language.",
+    "cabala"
+  ],
+  [
+    "#cbRes ol",
+    "Etapas da conversão|Conversion steps",
+    "Confira a palavra original, o hebraico, a soma e a redução. A interface em inglês não muda o motor de entrada em português.|Check the original word, Hebrew, sum and reduction. English UI does not change the Portuguese input engine.",
+    "cabala"
+  ]
+]);
