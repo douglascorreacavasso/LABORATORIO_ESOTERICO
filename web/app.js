@@ -200,15 +200,15 @@ async function renderContas() {
   el.innerHTML = `<div class="duas"><div class="vidro painel form"><h2>Calculadora de contas</h2>
     <p class="sub">Mostra o que cada conta dá. É tradição simbólica, calculada assim: <b>não indica dezena nem aposta</b>.</p>
     <label class="rot">Texto (nome, palavra)</label><input id="cTexto" maxlength="200" placeholder="ex.: Maria">
-    <label class="rot">Cifra</label><select id="cCifra">${Object.entries(L.cifras).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}${meus.map(n => `<option value="meu:${esc(n)}">Minha cifra: ${esc(n)}</option>`).join('')}</select>
+    <label class="rot">Cifra</label><select id="cCifra">${Object.entries(L.cifras).map(([k, v]) => `<option value="${k}">${esc(LabContasLocale.text(v))}</option>`).join('')}${meus.map(n => `<option data-user-content value="meu:${esc(n)}">${LabI18n.t('Minha cifra:','My cipher:')} ${esc(n)}</option>`).join('')}</select>
     <div class="linha"><div style="flex:1"><label class="rot">Data</label><input id="cData" type="date"></div><div style="flex:1"><label class="rot">Concurso (opcional)</label><input id="cConc" type="number" min="1"></div></div>
     <button class="btn" id="bCalc">Calcular</button>
     <details><summary>Criar minha cifra (letra = número)</summary><label class="rot">Nome da cifra</label><input id="mcNome" maxlength="60"><label class="rot">Letras (ex.: A=1, B=2, C=3)</label><textarea id="mcMapa" rows="3" placeholder="A=1, B=2, C=3, …"></textarea>
     <button class="btn s" id="bSalvaCifra">Salvar cifra</button></details></div>
     <div><div class="vidro painel" id="resCalc"><p class="vazio">Escreva um texto ou escolha uma data e calcule.</p></div></div></div>
-  <div class="vidro painel"><h2>Medir as técnicas contra o acaso</h2>
-    <p class="sub">Cada técnica (conta + mapeamento para dezenas) é aplicada a <b>todos</b> os concursos passados e medida contra o acaso exato. Como são ${L.tecnicas.length} técnicas, olhar todas infla o achado: a correção de Benjamini–Hochberg entra sobre o conjunto inteiro.</p>
-    <button class="btn" id="bMedir">Medir as ${L.tecnicas.length} técnicas</button><div id="resMedir"></div></div>
+  <div class="vidro painel"><h2>${LabI18n.t("Medir as ","Evaluate ")}técnicas contra o acaso</h2>
+    <p class="sub">${LabI18n.t("Cada técnica (conta + mapeamento para dezenas) é aplicada a","Each technique (calculation + number mapping) is applied to")} <b>${LabI18n.t("todos","all")}</b> os concursos passados e medida contra o acaso exato. Como são ${L.tecnicas.length}${LabI18n.t(" técnicas, olhar todas infla o achado: a correção de Benjamini–Hochberg entra sobre o conjunto inteiro."," techniques, examining all of them inflates findings: Benjamini–Hochberg adjustment covers the entire set.")}</p>
+    <button class="btn" id="bMedir">${LabI18n.t("Medir as ","Evaluate ")}${L.tecnicas.length}${LabI18n.t(" técnicas"," techniques")}</button><div id="resMedir"></div></div>
   <div class="vidro painel" id="boxMinha"></div>
   <div class="vidro painel" id="boxNum"></div>
   <div class="vidro painel" id="boxMCR"></div>`;
@@ -219,11 +219,11 @@ async function renderContas() {
     const c = $('#cCifra').value, proprio = c.startsWith('meu:') ? L.cifras_do_doug[c.slice(4)] : null;
     const r = await api('contas_calcular', { dados: { texto: $('#cTexto').value, data: $('#cData').value, concurso: $('#cConc').value, cifra: proprio ? 'pitagorica' : c, mapa_proprio: proprio } });
     const t = r.texto, o = r.texto_na_outra_cifra;
-    $('#resCalc').innerHTML = `<h3>Resultado</h3><p class="aviso">${esc(r.aviso)}</p>
-      ${t ? `<p>Texto: soma <b>${t.soma}</b>, reduzida <b>${t.reduzido}</b>, com números mestres <b>${t.mestre}</b> (${t.letras} letras).${o ? ` Na outra cifra: soma ${o.soma}, reduzida ${o.reduzido}.` : ''}</p>` : ''}
-      ${r.data ? `<p>Data: soma dos algarismos <b>${r.data.soma_algarismos}</b>, raiz <b>${r.data.raiz}</b>, mestre ${r.data.mestre}, dia da semana ${r.data.dia_da_semana}.</p>` : ''}
-      ${r.concurso ? `<p>Concurso: raiz <b>${r.concurso.raiz}</b>.</p>` : ''}
-      ${r.tecnicas ? `<h3>O que cada técnica "aponta" (descrição, não recomendação)</h3><table class="tabela"><tr><th>Técnica</th><th>Dezenas</th></tr>${r.tecnicas.map(x => `<tr><td>${esc(x.nome)}</td><td class="numero">${x.dezenas.map(pad2).join(' ')}</td></tr>`).join('')}</table>` : ''}`;
+    $('#resCalc').innerHTML = `<h3>Resultado</h3><p class="aviso">${esc(LabContasLocale.text(r.aviso))}</p>
+      ${t ? `<p>${LabI18n.t("Texto: soma ","Text: sum ")}<b>${t.soma}</b>${LabI18n.t(", reduzida ",", reduced ")}<b>${t.reduzido}</b>${LabI18n.t(", com números mestres ",", with master numbers ")}<b>${t.mestre}</b> (${t.letras}${LabI18n.t(" letras)."," letters).")}${o ? `${LabI18n.t(" Na outra cifra: soma "," In the other cipher: sum ")}${o.soma}${LabI18n.t(", reduzida ",", reduced ")}${o.reduzido}.` : ''}</p>` : ''}
+      ${r.data ? `<p>${LabI18n.t("Data: soma dos algarismos ","Date: sum of digits ")}<b>${r.data.soma_algarismos}</b>${LabI18n.t(", raiz ",", root ")}<b>${r.data.raiz}</b>${LabI18n.t(", mestre ",", master ")}${r.data.mestre}${LabI18n.t(", dia da semana ",", day of week ")}${r.data.dia_da_semana}.</p>` : ''}
+      ${r.concurso ? `<p>${LabI18n.t("Concurso: raiz ","Draw: root ")}<b>${r.concurso.raiz}</b>.</p>` : ''}
+      ${r.tecnicas ? `<h3>O que cada técnica "aponta" (descrição, não recomendação)</h3><table class="tabela"><tr><th>Técnica</th><th>Dezenas</th></tr>${r.tecnicas.map(x => `<tr><td>${esc(LabContasLocale.text(x.nome))}</td><td class="numero">${x.dezenas.map(pad2).join(' ')}</td></tr>`).join('')}</table>` : ''}`;
   });
   $('#bSalvaCifra').onclick = tentar(async () => {
     const mapa = {}; for (const p of $('#mcMapa').value.split(/[,;\n]+/)) { const m = p.trim().match(/^([A-Za-zÀ-ÿ])\s*=\s*(\d{1,2})$/); if (m) mapa[m[1].toUpperCase()] = +m[2]; }
@@ -232,10 +232,10 @@ async function renderContas() {
   $('#bMedir').onclick = tentar(async () => {
     $('#bMedir').disabled = true; $('#resMedir').innerHTML = '<p class="sub">medindo…</p>';
     const r = await api('contas_medir', { dados: {} }); $('#bMedir').disabled = false;
-    $('#resMedir').innerHTML = `<div class="revelado ${r.com_diferenca ? '' : 'mal'}"><p><b>${r.com_diferenca}</b> de ${r.tecnicas_medidas} técnicas passaram na correção. ${r.com_diferenca ? 'Confirme em dados novos antes de acreditar.' : 'Nenhuma se destaca do acaso: igual ao acaso é um resultado válido.'}</p>
-      <p class="sub">Olhando ${r.recortes_olhados} técnicas, a chance de ao menos uma parecer "especial" só por sorte seria ${pct(r.chance_de_ao_menos_uma_parecer_especial_so_por_sorte)} sem a correção. Concursos medidos: ${r.linhas[0] ? r.linhas[0].n : 0} (datas de ${r.datas_conhecidas}).</p>
-      ${r.avisos_de_dados.length ? `<p class="aviso">Dado suspeito na fonte das datas: concursos ${r.avisos_de_dados.map(a => a.concurso_a + ' e ' + a.concurso_b + ' com a mesma data (' + a.data_a + ')').join('; ')}. O Lab não corrige a fonte.</p>` : ''}</div>
-      <table class="tabela"><tr><th>Técnica</th><th>Jogos</th><th>Acertos</th><th>Acaso daria</th><th>p</th><th>p ajustado</th><th>Leitura</th></tr>${r.linhas.map(l => `<tr><td>${esc(l.nome)}</td><td>${l.n}</td><td>${l.acertos}</td><td>${num(l.esperado, 1)}</td><td>${num(l.p, 3)}</td><td>${num(l.p_ajustado, 3)}</td><td>${l.veredito === 'igual ao acaso' ? '<span class="chip">igual ao acaso</span>' : '<span class="chip ac">' + esc(labText(l.veredito)) + '</span>'}</td></tr>`).join('')}</table>`;
+    $('#resMedir').innerHTML = `<div class="revelado ${r.com_diferenca ? '' : 'mal'}"><p><b>${r.com_diferenca}</b> ${LabI18n.t('de','of')} ${r.tecnicas_medidas}${LabI18n.t(" técnicas passaram na correção. "," techniques passed the adjustment. ")}${r.com_diferenca ? LabI18n.t('Confirme em dados novos antes de acreditar.','Confirm with new data.') : LabI18n.t('Nenhuma se destaca do acaso: igual ao acaso é um resultado válido.','None differs detectably from chance: compatibility with chance is a valid result.')}</p>
+      <p class="sub">${LabI18n.t("Olhando ","Examining ")}${r.recortes_olhados}${LabI18n.t(" técnicas, a chance de ao menos uma parecer \"especial\" só por sorte seria "," techniques, the chance of at least one appearing unusual by chance would be ")}${pct(r.chance_de_ao_menos_uma_parecer_especial_so_por_sorte)}${LabI18n.t(" sem a correção. Concursos medidos: "," without adjustment. Draws evaluated: ")}${r.linhas[0] ? r.linhas[0].n : 0}${LabI18n.t(" (datas de "," (dates available: ")}${r.datas_conhecidas}).</p>
+      ${r.avisos_de_dados.length ? `<p class="aviso">${LabI18n.t("Dado suspeito na fonte das datas: concursos ","Potential issue in date source: draws ")}${r.avisos_de_dados.map(a => a.concurso_a + LabI18n.t(' e ',' and ') + a.concurso_b + LabI18n.t(' com a mesma data (',' with the same date (') + a.data_a + ')').join('; ')}${LabI18n.t(". O Lab não corrige a fonte.",". The Lab does not correct the source.")}</p>` : ''}</div>
+      <table class="tabela"><tr><th>Técnica</th><th>Jogos</th><th>Acertos</th><th>Acaso daria</th><th>p</th><th>p ajustado</th><th>Leitura</th></tr>${r.linhas.map(l => `<tr><td>${esc(LabContasLocale.text(l.nome))}</td><td>${l.n}</td><td>${l.acertos}</td><td>${num(l.esperado, 1)}</td><td>${num(l.p, 3)}</td><td>${num(l.p_ajustado, 3)}</td><td>${l.veredito === 'igual ao acaso' ? '<span class="chip">'+esc(LabContasLocale.text('igual ao acaso'))+'</span>' : '<span class="chip ac">' + esc(labText(l.veredito)) + '</span>'}</td></tr>`).join('')}</table>`;
   });
 }
 
