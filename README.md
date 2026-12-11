@@ -1,4 +1,4 @@
-# Laboratório Esotérico — 1.6.0 RC4
+# Laboratório Esotérico — 1.6.0 RC5
 
 > **CANDIDATO NÃO HOMOLOGADO.** A entrega final está bloqueada. O repositório contém fontes e automação de desenvolvimento, não um instalador aprovado. Consulte [página de apresentação](index.html), [homologação consolidada](documentos/HOMOLOGACAO.md) e [Actions](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions). Não compile no PC do usuário final. As seções anteriores abaixo são histórico técnico da V1.4; qualquer referência a release/artefato descreve o processo antigo, não disponibilidade atual.
 
@@ -8,7 +8,15 @@
 
 Aplicativo local de experimentação, treinamento de percepção, análise estatística e construção de técnicas simbólicas. Preserva os motores e as telas de PROGRAMA_V1, com execução independente, novas proteções e navegação móvel. Não prevê sorteios nem comprova capacidades paranormais: resultados devem ser comparados ao acaso.
 
-## Tradução e tutoriais — RC4
+## Tradução e tutoriais — RC5
+
+- 245 instruções bilíngues, pesquisa de controles e salto direto ao passo escolhido.
+- Traduções dos 64 hexagramas (nome, texto, reflexão e cuidado), 24 runas (sentido, reflexão e sombra) e oito trigramas. 357 entradas simbólicas e 512 traduções dinâmicas exatas no total, além de padrões de mensagens.
+- Tradução dos 14 capítulos e 20 legendas do manual histórico: [English historical manual](documentos/MANUAL_ORIGINAL_EN.md). As imagens originais permanecem no Word em português. O manual operacional atualizado continua em [MANUAL.md](documentos/MANUAL.md).
+- Validação anterior RC4: Windows, Linux, catálogo e navegador aprovados; macOS falhou em três testes de rede. RC5 ainda requer resultados de CI.
+- English: symbolic reference texts, canonical form values, dynamic messages and searchable guides improved. Portuguese remains the engine input language for symbolic recipes; some generated descriptions and historical screenshots are not yet localized.
+
+## Tradução e tutoriais — RC4 (histórico)
 
 O programa continua abrindo na tela normal. Selecione PT-BR ou EN no cabeçalho. **Como funciona?** oferece 13 módulos, 52 passos de leitura e 225 instruções de controles reais/condicionais. **Modo aula** mantém as 52 atividades, com currículo, gabaritos, feedback e práticas traduzidos; XP e identificadores permanecem compartilhados entre idiomas. A troca de idioma recarrega a tela, com aviso para salvar rascunhos. Consulte [Manual operacional PT-BR/EN](documentos/MANUAL.md). O catálogo de rótulos possui 377 entradas e o de textos fixos, 86. Ainda não há evidência de tradução integral de todas as mensagens do backend, dados simbólicos e manual Word.
 
