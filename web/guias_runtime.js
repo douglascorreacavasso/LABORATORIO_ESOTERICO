@@ -27,7 +27,7 @@
    course.controles=steps.map(([alvo,titulo,texto,sub])=>({alvo,titulo:part(titulo),texto:part(texto),sub}));
    course.tourDetalhado='controles-'+course.id+'-'+lang;
    Tour.registrar({nome:course.tourDetalhado,titulo:course.titulo,passos:course.controles.map(p=>({
-     alvo:p.alvo,titulo:p.titulo,texto:p.texto,semAlvo:unavailable,antes:()=>prepare(course.id,p.sub)
+     alvo:p.alvo,titulo:p.titulo,texto:p.texto,semAlvo:unavailable,antes:async()=>{await prepare(course.id,p.sub);const el=document.querySelector(p.alvo);if(el){for(let node=el.parentElement;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;}}
    }))});
  }
  // Expose help on real controls, including controls rendered after startup.
