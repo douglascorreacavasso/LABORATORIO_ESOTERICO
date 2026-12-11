@@ -72,10 +72,10 @@ async function sgmCriar(el) {
 function sgmMostrar() {
   const r = SGM.res, box = $('#sgmRes'); if (!box) return;
   const leit = r.leituras && r.leituras.length ? `<details open><summary class="sub">O que cada símbolo costuma significar na tradição</summary><ul class="sub">${r.leituras.map(x => `<li>${esc(typeof x === 'string' ? x : (x.nome ? window.LabSigilLocale.translate(x.nome) + ': ' + window.LabSigilLocale.translate(x.leitura) : JSON.stringify(x)))}</li>`).join('')}</ul></details>` : '';
-  box.innerHTML = `<h2>${esc(window.LabSigilLocale.translate(r.metodo_nome))}</h2><div class="sg-desenho">${r.svg}</div>
+  box.innerHTML = `<h2>${esc(window.LabSigilLocale.translate(r.metodo_nome))}</h2><div class="sg-desenho">${LabSigilLocale.svg(r.svg)}</div>
     <p class="sub">Assinatura do desenho: <b class="numero">${esc(r.assinatura)}</b> · variação ${r.semente}${r.letras_que_ficam && r.letras_que_ficam.length ? ' · letras: <b>' + r.letras_que_ficam.join(' ') + '</b>' : ''}${r.numeros ? ' · números: <b>' + r.numeros.join(' ') + '</b>' : ''}</p>
     <details><summary class="sub">Passo a passo</summary><ol class="sub">${(r.passos || []).map(p => `<li>${esc(window.LabSigilLocale.translate(p))}</li>`).join('')}</ol></details>${leit}
-    ${r.oculto ? `<p class="sub">Este item tem a frase escondida: para refazer, digite a frase de novo.</p><a class="btn s peq" download="sigilo.svg" href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(r.svg)}">Baixar SVG</a>` : `
+    ${r.oculto ? `<p class="sub">Este item tem a frase escondida: para refazer, digite a frase de novo.</p><a class="btn s peq" download="sigilo.svg" href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(LabSigilLocale.svg(r.svg))}">Baixar SVG</a>` : `
     <div class="linha" style="margin-top:.6rem"><input id="sgmNome" maxlength="60" placeholder="nome (opcional)" style="flex:1"><label class="caixinha"><input type="checkbox" id="sgmEsc"> esconder a frase na biblioteca</label>
       <button class="btn" id="sgmSalvar">Guardar na biblioteca</button></div>
     <div class="linha" style="margin-top:.5rem"><button class="btn s peq" id="sgmBaixaE">Baixar SVG (fundo escuro)</button><button class="btn s peq" id="sgmBaixaC">Baixar SVG para imprimir (fundo claro)</button></div>`}
@@ -87,7 +87,7 @@ function sgmMostrar() {
   });
   const baixa = (claro, nome) => tentar(async () => {
     const x = await api('sig_gerar', { dados: Object.assign(sgmPedido(), { claro, tam: 800 }) });
-    const a = document.createElement('a'); a.download = nome; a.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(x.svg); document.body.appendChild(a); a.click(); a.remove();
+    const a = document.createElement('a'); a.download = nome; a.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(LabSigilLocale.svg(x.svg)); document.body.appendChild(a); a.click(); a.remove();
   });
   $('#sgmBaixaE').onclick = baixa(false, 'sigilo_escuro.svg'); $('#sgmBaixaC').onclick = baixa(true, 'sigilo_para_imprimir.svg');
 }
@@ -100,7 +100,7 @@ async function sgmProntos(el) {
   el.innerHTML = `<div class="vidro painel"><h2>Padrões prontos: ${SGM.gal.length} intenções × 4 métodos</h2>
     <p class="sub">Cada cartão é uma frase pronta desenhada pelos quatro métodos. Clique num desenho para levá-lo à mesa de criação e mexer à vontade.</p></div>
     ${SGM.gal.map(f => `<div class="vidro painel"><h3>${esc(window.LabSigilLocale.translate(f.nome))}</h3><p class="sub">“${esc(f.frase)}” · Quadrado: ${esc(f.planeta)} · linha: ${esc(f.linha)}</p>
-      <div class="sg-grade">${Object.keys(nomes).map(m => `<button class="sg-cartao" data-f="${f.id}" data-m="${m}" title="Abrir na mesa de criação"><span>${f.desenhos[m] || ''}</span><small>${esc(nomes[m].nome.split(' (')[0])}</small></button>`).join('')}</div></div>`).join('')}`;
+      <div class="sg-grade">${Object.keys(nomes).map(m => `<button class="sg-cartao" data-f="${f.id}" data-m="${m}" title="Abrir na mesa de criação"><span>${LabSigilLocale.svg(f.desenhos[m]) || ''}</span><small>${esc(nomes[m].nome.split(' (')[0])}</small></button>`).join('')}</div></div>`).join('')}`;
   $$('.sg-cartao').forEach(b => b.onclick = () => {
     const f = SGM.cat.finalidades.find(x => x.id === b.dataset.f);
     Object.assign(SGM.form, { finalidade: f.id, frase: f.frase, metodo: b.dataset.m, planeta: f.planeta, linha: f.linha, semente: 1, elementos: [] });
@@ -128,7 +128,7 @@ async function sgmBiblioteca(el) {
     <div class="sg-grade">${L.map(i => `<div class="sg-cartao" style="cursor:default"><span id="bib_${i.id}"></span><small data-user-content>${esc(i.nome)}</small>
       <small class="sub">${esc(i.criado.slice(0, 10))} · ${esc(i.assinatura)}</small>
       <div class="linha"><button class="btn s peq" data-ver="${i.id}">Abrir</button><button class="btn s peq" data-arq="${i.id}">Arquivar</button></div></div>`).join('')}</div></div>`;
-  for (const i of L) { api('sig_ver', { id: i.id }).then(v => { const e = $('#bib_' + i.id); if (e) e.innerHTML = v.svg || ''; }).catch(() => { }); }
+  for (const i of L) { api('sig_ver', { id: i.id }).then(v => { const e = $('#bib_' + i.id); if (e) e.innerHTML = LabSigilLocale.svg(v.svg) || ''; }).catch(() => { }); }
   $$('[data-ver]').forEach(b => b.onclick = tentar(async () => {
     const v = await api('sig_ver', { id: b.dataset.ver }); const p = v.item.pedido || {};
     SGM.res = v; SGM.sub = 'criar';
