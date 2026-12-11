@@ -1,4 +1,4 @@
-# Laboratório Esotérico — 1.6.0 RC8
+# Laboratório Esotérico — 1.6.0 RC9
 
 > **CANDIDATO NÃO HOMOLOGADO.** A entrega final está bloqueada. O repositório contém fontes e automação de desenvolvimento, não um instalador aprovado. Consulte [página de apresentação](index.html), [homologação consolidada](documentos/HOMOLOGACAO.md) e [Actions](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions). Não compile no PC do usuário final. As seções anteriores abaixo são histórico técnico da V1.4; qualquer referência a release/artefato descreve o processo antigo, não disponibilidade atual.
 
@@ -8,7 +8,13 @@
 
 Aplicativo local de experimentação, treinamento de percepção, análise estatística e construção de técnicas simbólicas. Preserva os motores e as telas de PROGRAMA_V1, com execução independente, novas proteções e navegação móvel. Não prevê sorteios nem comprova capacidades paranormais: resultados devem ser comparados ao acaso.
 
-## Tradução e tutoriais — RC8
+## Tradução e tutoriais — RC9
+
+Banco de contas: tradução de 99 nomes de técnicas, nove bases, três mapeamentos, operações, resultados e mensagens de numerologia local. 43 entradas adicionais e 314 comparações diretas aprovadas. Quatro novos guias, total de 267. Fórmulas e chaves permanecem originais. RC8 aprovada nos jobs de navegador, Linux e Windows; macOS reprovado. RC9 ainda não homologada.
+
+English: the calculation bank and local numerology presentation are localized without changing numeric values or identifiers. External ASTRAL text and remaining dynamic states still require coverage review.
+
+## Tradução e tutoriais — RC8 (histórico)
 
 Cabala: 157 entradas de tradução, incluindo as dez sefirot e os 22 caminhos, correspondências astrológicas e arcanos, três padrões de explicação e legendas dos três SVGs. Os caracteres hebraicos, valores e geometria são preservados. Rótulo acessível dos SVGs de sigilos localizado. 263 instruções bilíngues. 454 verificações diretas aprovadas; CI RC8 ainda não confirmado.
 
