@@ -1,4 +1,4 @@
-# Laboratório Esotérico — 1.6.0 RC9
+# Laboratório Esotérico — 1.6.0 RC10
 
 > **CANDIDATO NÃO HOMOLOGADO.** A entrega final está bloqueada. O repositório contém fontes e automação de desenvolvimento, não um instalador aprovado. Consulte [página de apresentação](index.html), [homologação consolidada](documentos/HOMOLOGACAO.md) e [Actions](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions). Não compile no PC do usuário final. As seções anteriores abaixo são histórico técnico da V1.4; qualquer referência a release/artefato descreve o processo antigo, não disponibilidade atual.
 
@@ -8,7 +8,13 @@
 
 Aplicativo local de experimentação, treinamento de percepção, análise estatística e construção de técnicas simbólicas. Preserva os motores e as telas de PROGRAMA_V1, com execução independente, novas proteções e navegação móvel. Não prevê sorteios nem comprova capacidades paranormais: resultados devem ser comparados ao acaso.
 
-## Tradução e tutoriais — RC9
+## Tradução e tutoriais — RC10
+
+Auditoria transversal: 55 entradas de rótulos revisadas, dimensões de condições e apresentação da precisão localizadas. Inventário estático de 371 rótulos (361 catalogados e 10 termos mantidos intencionalmente); 180 IDs de controles encontrados, 160 referenciados em guias, 20 ainda sem referência. Estes números não representam a cobertura de estados renderizados. A bancada registra controles visíveis sem guia individual em cada área e subtela, em três resoluções. Mantidos 267 guias. RC9 aprovada nos jobs Windows, Linux e navegador, macOS reprovado. RC10 aguardando CI.
+
+English: cross-screen label audit and visible-control inventory distinguish individual guidance from generic panel descriptions. The illustrated Word translation and exhaustive conditional-state checks remain unfinished.
+
+## Tradução e tutoriais — RC9 (histórico)
 
 Banco de contas: tradução de 99 nomes de técnicas, nove bases, três mapeamentos, operações, resultados e mensagens de numerologia local. 43 entradas adicionais e 314 comparações diretas aprovadas. Quatro novos guias, total de 267. Fórmulas e chaves permanecem originais. RC8 aprovada nos jobs de navegador, Linux e Windows; macOS reprovado. RC9 ainda não homologada.
 
