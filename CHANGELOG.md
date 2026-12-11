@@ -1,3 +1,9 @@
+# V1.6.0 RC8 — Cabala e SVG (não homologado)
+
+- 157 traduções exatas, três padrões de explicação, dez sefirot e 22 caminhos; quatro novos guias (263 no total).
+- Localização dos rótulos dos SVGs de Cabala e acessibilidade dos sigilos; 454 verificações diretas aprovadas.
+- RC7: Windows, Linux e navegador aprovados. RC8 aguarda homologação.
+
 # V1.6.0 RC7 — tradução de sigilos (não homologado)
 
 - 212 traduções exatas, 27 padrões de etapas geradas e seis novos guias; 259 instruções no total.
