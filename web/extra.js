@@ -28,18 +28,18 @@ async function painelMinhaTecnica(el) {
   const R = await api('contas_recortes');
   el.innerHTML = `<h2>Criar a minha técnica</h2>
     <p class="sub">Combine de 1 a 3 contas, escolha como elas viram dezenas e meça contra o acaso. <b>Toda técnica que você olha conta:</b> o programa guarda quantas já foram olhadas (as 99 do banco contam desde o começo) e a correção usa todas.</p>
-    <p><span class="chip ac">técnicas olhadas até agora: <b id="mtK">${R.recortes_olhados}</b></span> <span class="chip ac">chance de ao menos uma parecer especial só por sorte: ${pct(R.chance_de_ao_menos_uma_parecer_especial_so_por_sorte)}</span></p>
-    <div class="linha">${Object.entries(R.bases).map(([k, v]) => `<label class="caixinha rd" style="min-width:16rem"><input type="checkbox" class="mtB" value="${k}"> ${esc(v)}</label>`).join('')}</div>
-    <div class="linha"><div style="flex:1"><label class="rot">Como viram dezenas</label><select id="mtMap">${Object.entries(R.mapeamentos).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></div>
-    <div style="flex:1"><label class="rot">Com mais de uma conta</label><select id="mtOp">${Object.entries(R.operacoes).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></div></div>
+    <p><span class="chip ac">técnicas olhadas até agora: <b id="mtK">${R.recortes_olhados}</b></span> <span class="chip ac">${LabI18n.t("chance de ao menos uma parecer especial só por sorte: ","chance of at least one appearing unusual by chance: ")}${pct(R.chance_de_ao_menos_uma_parecer_especial_so_por_sorte)}</span></p>
+    <div class="linha">${Object.entries(R.bases).map(([k, v]) => `<label class="caixinha rd" style="min-width:16rem"><input type="checkbox" class="mtB" value="${k}"> ${esc(LabContasLocale.text(v))}</label>`).join('')}</div>
+    <div class="linha"><div style="flex:1"><label class="rot">Como viram dezenas</label><select id="mtMap">${Object.entries(R.mapeamentos).map(([k, v]) => `<option value="${k}">${esc(LabContasLocale.text(v))}</option>`).join('')}</select></div>
+    <div style="flex:1"><label class="rot">Com mais de uma conta</label><select id="mtOp">${Object.entries(R.operacoes).map(([k, v]) => `<option value="${k}">${esc(LabContasLocale.text(v))}</option>`).join('')}</select></div></div>
     <button class="btn" id="mtMedir">Medir esta técnica</button><div id="mtRes"></div>`;
   $('#mtMedir').onclick = tentar(async () => {
     const bases = $$('.mtB').filter(x => x.checked).map(x => x.value);
-    $('#mtRes').innerHTML = '<p class="sub">medindo (a primeira vez mede o banco inteiro, alguns segundos)…</p>';
+    $('#mtRes').innerHTML = '<p class="sub">'+LabI18n.t('medindo (a primeira vez mede o banco inteiro, alguns segundos)…','evaluating (the first evaluation measures the entire bank; this may take a few seconds)…')+'</p>';
     const r = await api('contas_minha_tecnica', { dados: { bases, mapeamento: $('#mtMap').value, operacao: $('#mtOp').value } });
     $('#mtK').textContent = r.recortes_olhados;
-    $('#mtRes').innerHTML = `<div class="revelado ${r.veredito.startsWith('igual') ? 'mal' : ''}"><p><b>${esc(r.nome)}</b></p><p>${r.n} concursos: <b>${r.acertos}</b> acertos; o acaso daria <b>${num(r.esperado, 1)}</b> (${r.excesso >= 0 ? '+' : ''}${num(r.excesso, 1)}). p = ${num(r.p, 3)}; <b>p ajustado por ${r.recortes_olhados} técnicas olhadas = ${num(r.p_ajustado, 3)}</b>. ${esc(labText(r.veredito))}.</p>
-      <p class="sub">${esc(r.aviso)}${r.ja_olhada_antes ? ' Esta combinação já tinha sido olhada: não contou de novo.' : ''}</p></div>
+    $('#mtRes').innerHTML = `<div class="revelado ${r.veredito.startsWith('igual') ? 'mal' : ''}"><p><b>${esc(LabContasLocale.text(r.nome))}</b></p><p>${r.n}${LabI18n.t(" concursos: "," draws: ")}<b>${r.acertos}</b>${LabI18n.t(" acertos; o acaso daria "," hits; expected by chance ")}<b>${num(r.esperado, 1)}</b> (${r.excesso >= 0 ? '+' : ''}${num(r.excesso, 1)}). p = ${num(r.p, 3)}; <b>${LabI18n.t("p ajustado por ","p adjusted for ")}${r.recortes_olhados}${LabI18n.t(" técnicas olhadas = "," techniques examined = ")}${num(r.p_ajustado, 3)}</b>. ${esc(labText(r.veredito))}.</p>
+      <p class="sub">${esc(LabContasLocale.text(r.aviso))}${r.ja_olhada_antes ? LabI18n.t(' Esta combinação já tinha sido olhada: não contou de novo.',' This combination had already been examined and was not counted again.') : ''}</p></div>
       <h3>As 5 de menor p entre todas as olhadas</h3><table class="tabela"><tr><th>Técnica</th><th>p</th><th>p ajustado</th></tr>${r.menores_p_do_registro.map(x => `<tr><td>${esc(x.id)}</td><td>${num(x.p, 3)}</td><td>${num(x.p_ajustado, 3)}</td></tr>`).join('')}</table>`;
   });
 }
