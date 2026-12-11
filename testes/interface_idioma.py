@@ -12,6 +12,7 @@ def main():
         env=dict(os.environ,LAB_PORTA=str(port),LAB_DADOS=tmp+'/dados',LAB_SAIDA=tmp+'/saida',LAB_GEP_EXTERNO='0')
         proc=subprocess.Popen([sys.executable,str(ROOT/'main.py'),'--sem-janela'],cwd=ROOT,env=env)
         checks=[]
+        coverage=[]
         try:
             for _ in range(100):
                 try:
@@ -153,6 +154,21 @@ def main():
                     expect(page.locator('#nmRes')).to_contain_text('Total name sum')
                     expect(page.locator('#nmRes')).to_contain_text('7')
                     expect(page.locator('#nmNome')).to_have_value('Ana')
+                    # Audit visible controls on each normal screen and subtab, without creating real records.
+                    for area in ['inicio','mesa','simples','precisao','condicoes','contas','simbolos','sigilos','pendulo','blocos','experimentos','aprendizado','historico-local']:
+                        page.evaluate("(area)=>irPara(area)",area)
+                        page.wait_for_timeout(500)
+                        coverage.append(dict(page.evaluate("LabGuideCoverage.audit()"),viewport=[width,height]))
+                        group={'mesa':'#subL','simbolos':'#subSim','sigilos':'#subSgm','pendulo':'#subPnm'}.get(area)
+                        if group:
+                            for sub in page.locator(group+' button').all_text_contents():
+                                btn=page.locator(group+' button').filter(has_text=sub).first
+                                if btn.is_visible():
+                                    btn.click()
+                                    page.wait_for_timeout(350)
+                                    coverage.append(dict(page.evaluate("LabGuideCoverage.audit()"),viewport=[width,height],subtab=sub))
+                    page.evaluate("irPara('inicio')")
+                    expect(page.locator('#bCelular')).to_have_attribute('aria-description', __import__('re').compile('same private network',__import__('re').I))
                     page.locator('#labIdioma').select_option('pt-BR')
                     expect(page.locator('html')).to_have_attribute('lang','pt-BR')
                     page.locator('#bAula').click()
@@ -164,6 +180,7 @@ def main():
                 b.close()
             out={'ok':True,'checks':checks}
             (ROOT/'relatorios/interface-i18n-ci.json').write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')
+            (ROOT/'relatorios/cobertura-guias-ci.json').write_text(json.dumps(coverage,ensure_ascii=False,indent=2),encoding='utf-8')
             print(json.dumps(out))
         finally:proc.terminate();proc.wait(timeout=10)
 if __name__=='__main__':main()
