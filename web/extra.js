@@ -38,7 +38,7 @@ async function painelMinhaTecnica(el) {
     $('#mtRes').innerHTML = '<p class="sub">medindo (a primeira vez mede o banco inteiro, alguns segundos)…</p>';
     const r = await api('contas_minha_tecnica', { dados: { bases, mapeamento: $('#mtMap').value, operacao: $('#mtOp').value } });
     $('#mtK').textContent = r.recortes_olhados;
-    $('#mtRes').innerHTML = `<div class="revelado ${r.veredito.startsWith('igual') ? 'mal' : ''}"><p><b>${esc(r.nome)}</b></p><p>${r.n} concursos: <b>${r.acertos}</b> acertos; o acaso daria <b>${num(r.esperado, 1)}</b> (${r.excesso >= 0 ? '+' : ''}${num(r.excesso, 1)}). p = ${num(r.p, 3)}; <b>p ajustado por ${r.recortes_olhados} técnicas olhadas = ${num(r.p_ajustado, 3)}</b>. ${esc(r.veredito)}.</p>
+    $('#mtRes').innerHTML = `<div class="revelado ${r.veredito.startsWith('igual') ? 'mal' : ''}"><p><b>${esc(r.nome)}</b></p><p>${r.n} concursos: <b>${r.acertos}</b> acertos; o acaso daria <b>${num(r.esperado, 1)}</b> (${r.excesso >= 0 ? '+' : ''}${num(r.excesso, 1)}). p = ${num(r.p, 3)}; <b>p ajustado por ${r.recortes_olhados} técnicas olhadas = ${num(r.p_ajustado, 3)}</b>. ${esc(labText(r.veredito))}.</p>
       <p class="sub">${esc(r.aviso)}${r.ja_olhada_antes ? ' Esta combinação já tinha sido olhada: não contou de novo.' : ''}</p></div>
       <h3>As 5 de menor p entre todas as olhadas</h3><table class="tabela"><tr><th>Técnica</th><th>p</th><th>p ajustado</th></tr>${r.menores_p_do_registro.map(x => `<tr><td>${esc(x.id)}</td><td>${num(x.p, 3)}</td><td>${num(x.p_ajustado, 3)}</td></tr>`).join('')}</table>`;
   });
