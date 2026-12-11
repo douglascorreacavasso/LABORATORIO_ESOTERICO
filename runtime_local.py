@@ -70,13 +70,13 @@ class Programa:
                     with p._auth_lock: return p._sessoes.validar(token,time.monotonic())
                 except Exception: return False
             def _login(self,err='',status=200):
-                body=f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratório · PIN</title><link rel="stylesheet" href="/login.css"></head><body><main><img src="/icon.svg" alt=""><h1>Laboratório Esotérico</h1><p>Digite o PIN de seis números exibido no botão Celular do computador. Mantenha o PC ligado e use a mesma rede Wi-Fi privada.</p><p role="alert">{html.escape(err)}</p><form method="post" action="/entrar"><label for="pin">PIN do computador</label><input id="pin" name="pin" inputmode="numeric" pattern="[0-9]{{6}}" maxlength="6" minlength="6" required autocomplete="off"><button>Conectar ao laboratório</button></form><small>Não compartilhe seu PIN.</small></main></body></html>'''
+                body=f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratório · PIN</title><link rel="stylesheet" href="/login.css"></head><body><main><label for="loginIdioma">Idioma / Language</label><select id="loginIdioma"><option value="pt-BR">Português</option><option value="en">English</option></select><img src="/icon.svg" alt=""><h1 id="login-title">Laboratório Esotérico</h1><p id="login-info">Digite o PIN de seis números exibido no botão Celular do computador. Mantenha o PC ligado e use a mesma rede Wi-Fi privada.</p><p role="alert" id="login-error">{html.escape(err)}</p><form method="post" action="/entrar"><label for="pin" id="login-label">PIN do computador</label><input id="pin" name="pin" inputmode="numeric" pattern="[0-9]{{6}}" maxlength="6" minlength="6" required autocomplete="off"><button id="login-button">Conectar ao laboratório</button></form><small id="login-warning">Não compartilhe seu PIN.</small></main><script src="/login.js"></script></body></html>'''
                 return self._send(status,body.encode(),'text/html; charset=utf-8')
             def do_GET(self):
                 if not self._allowed(): return self._send(403,{'erro':'Origem não autorizada'})
                 path=urlsplit(self.path).path
                 if path in ('/health','/api/ping') and not mobile: return self._send(200,{'programa':p.nome,'versao':p.versao})
-                if not self._auth() and path not in ('/login.css','/icon.svg'):
+                if not self._auth() and path not in ('/login.css','/login.js','/icon.svg'):
                     if path=='/entrar': return self._login()
                     if path in ('/','/index.html'): return self._send(302,b'','text/plain',{'Location':'/entrar'})
                     return self._send(401,{'erro':'PIN necessário'})
