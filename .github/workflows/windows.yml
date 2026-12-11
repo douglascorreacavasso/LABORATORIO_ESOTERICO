@@ -109,13 +109,17 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install playwright
       - run: python -m playwright install --with-deps chromium
-      - run: python testes/interface_educacao.py --saida relatorios/interface-rc3-ci.json
+      - run: node testes/i18n_catalogo.cjs
+      - run: python testes/interface_idioma.py
+      - run: python testes/interface_educacao.py --saida relatorios/interface-rc4-ci.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: navegador-rc3-evidencias
+          name: navegador-rc4-evidencias
           path: |
-            relatorios/interface-rc3-ci.json
+            relatorios/interface-rc4-ci.json
+            relatorios/interface-i18n-ci.json
+            relatorios/i18n-catalogo-ci.json
             relatorios/rc3-*.png
   macos_nucleo:
     runs-on: macos-latest
@@ -132,3 +136,14 @@ jobs:
         with:
           name: macos-nucleo-nao-desktop
           path: relatorios/autoteste-macos-ci.json
+
+  continuidade_codigo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: git archive --format=zip --prefix=LABORATORIO_ESOTERICO/ --output=LABORATORIO_ESOTERICO-RC4-CODIGO.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LABORATORIO_ESOTERICO-RC4-CODIGO
+          path: LABORATORIO_ESOTERICO-RC4-CODIGO.zip
