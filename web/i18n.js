@@ -20,6 +20,7 @@
 ['Sorteio do programa (6 de 60, trancado antes)','Program draw (6 of 60, sealed beforehand)'],['Passado às cegas (um concurso real escondido)','Blind historical draw (hidden actual draw)'],['normal','normal'],['cansado','tired'],['descansado','rested'],['muito cansado','very tired'],['natural','natural'],['reversa','reverse'],['frequência','frequency'],['atraso','delay'],['Completo','Complete'],['Incompleto','Incomplete'],['Sem registro','No record'],['Sim','Yes'],['Não','No'],['Sair','Exit'],['Segmentação','Segmentation'],['Por conceito (semântico)','By concept (semantic)'],['Todas as palavras (literal)','All words (literal)'],['Conceitos + frase inteira (composto)','Concepts + entire phrase (combined)'],['Complexidade','Complexity'],['Receita da composição','Composition procedure'],['Molde (estrutura)','Template (structure)'],['Planeta (quadrado)','Planet (square)'],['o da intenção','Intention default'],['Núcleo','Core'],['Automático','Automatic'],['Letra-síntese (uma letra para a frase)','Synthesis letter (one letter for the phrase)'],['Monograma da palavra principal','Main-word monogram'],['A da intenção','Intention default'],['Pela frequência da frase','By phrase frequency'],['Candidatos avaliados','Candidates evaluated'],['Padrão da roda','Wheel pattern'],['Receita do quadrado','Square procedure'],['tirar vogais e letras repetidas','Remove vowels and repeated letters'],['fundir traços compatíveis','Fuse compatible strokes'],['mostrar matrizes e rodas auxiliares','Show auxiliary matrices and wheels'],['monocromático','Monochrome'],['monogramas','Monograms'],['rodas','Wheels'],['quadrados','Squares'],['Escrever a minha','Write my own'],['contar as partículas (da, de, do, dos, das, e)','Count name particles (da, de, do, dos, das, e)'],['tirar as vogais','Remove vowels'],['esconder a frase na biblioteca','Hide the phrase in the library'],['Acender este jogo na matriz','Show this draw on the board'],['Quando','When'],['Acertos','Hits'],['Esperado','Expected'],['Detalhes do protocolo','Protocol details'],['O que pretende testar?','What do you intend to test?'],['Selecionar área do laboratório','Select laboratory area'],['Toque para ler inteiro','Tap to read the full text'],['Voltar','Back'],['Próximo','Next'],['Terminar','Finish'],['Passo a passo','Step by step'],['Cancelar','Cancel'],['Confirmar','Confirm'],['Excluir','Delete'],['Salvar','Save'],['Exportar','Export'],['Importar','Import'],['Revisar','Review'],['Ajuda','Help'],['Erro','Error'],['Ativo','Active'],['Desligado','Disabled'],['Carregando…','Loading…'],['grafo desligado','graph disabled'],['GEP externo','External GEP'],['Grafo local','Local graph']
   ];
   const map=new Map(pairs), prose=new Map(window.LabI18nTextos||[]);
+  const dynamic=window.LabDynamicLocale;
   // Only translate known labels, not arbitrary text, profile names, input contents, or stored records.
   function translate(root=document){
     if(!root||lang!=='en')return;
@@ -30,10 +31,14 @@
       for(const n of el.childNodes){
         if(n.nodeType!==3)continue;
         const original=n.textContent,trim=original.trim(),target=prose.get(trim)||((el.matches('p,li,small,.sub,b,strong')&&!el.matches('.marca b,.acaso b,.celular-qr p b'))?undefined:map.get(trim));
-        if(target&&target!==trim)n.textContent=original.replace(trim,target);
+        if(target&&target!==trim){
+          // option.text is also its submitted value when value is absent.
+          if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.setAttribute('value',el.value);
+          n.textContent=original.replace(trim,target);
+        }
       }
       for(const attr of ['title','aria-label','placeholder']){
-        const val=el.getAttribute(attr),target=map.get(val);
+        const val=el.getAttribute(attr),target=map.get(val)||(el.matches('#sFormato option,#sOrdem option,#minis button')?dynamic?.en(val):null);
         if(target&&target!==val)el.setAttribute(attr,target);
       }
     }
