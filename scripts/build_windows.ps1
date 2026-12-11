@@ -30,7 +30,7 @@ function Get-MicrosoftRuntime([string]$url,[string]$dest,[long]$minSize) {
   if (Test-Runtime $dest) { return }
   Remove-Item $dest -ErrorAction SilentlyContinue
   for ($i=1; $i -le 3; $i++) {
-    $tmp = "$dest.part"
+    $tmp = "$dest.part.exe"
     try {
       Invoke-WebRequest -Uri $url -OutFile $tmp -TimeoutSec 300 -ErrorAction Stop
       if (-not (Test-Runtime $tmp)) { throw 'Arquivo incompleto ou assinatura Microsoft invalida.' }
@@ -50,10 +50,10 @@ if (-not $SkipInstaller) {
   New-Item -ItemType Directory -Path 'instalador\deps' -Force | Out-Null
   Get-MicrosoftRuntime 'https://go.microsoft.com/fwlink/?linkid=2124701' 'instalador\deps\MicrosoftEdgeWebView2RuntimeInstallerX64.exe' 10000000
   Get-MicrosoftRuntime 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' 'instalador\deps\MicrosoftEdgeWebview2Setup.exe' 100000
-  New-Item -ItemType Directory -Path 'dist\LaboratorioEsoterico\runtime' -Force | Out-Null
-  Copy-Item 'instalador\deps\*.exe' 'dist\LaboratorioEsoterico\runtime' -Force
   & $iscc 'instalador\LaboratorioEsoterico.iss'
   if ($LASTEXITCODE -ne 0) { throw 'Falha ao gerar instalador.' }
+  New-Item -ItemType Directory -Path 'dist\LaboratorioEsoterico\runtime' -Force | Out-Null
+  Copy-Item 'instalador\deps\MicrosoftEdgeWebView2RuntimeInstallerX64.exe','instalador\deps\MicrosoftEdgeWebview2Setup.exe' 'dist\LaboratorioEsoterico\runtime' -Force
 }
 Compress-Archive -Path 'dist\LaboratorioEsoterico\*' -DestinationPath 'dist\LaboratorioEsoterico-portatil-win-x64.zip' -Force
 Get-ChildItem dist -File | Where-Object {$_.Extension -in '.exe','.zip'} | Get-FileHash -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $([IO.Path]::GetFileName($_.Path))" } | Set-Content -Encoding ascii 'dist\SHA256SUMS.txt'
