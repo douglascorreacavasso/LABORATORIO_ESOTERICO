@@ -77,6 +77,7 @@ window.LabDynamicLocale=(()=>{
  'Treino de percepção e de contas simbólicas. O resultado esperado, enquanto os dados não disserem o contrário, é igual ao acaso. O programa não prevê sorteio, não indica aposta e não promete nada.':'Perception and symbolic calculation training. Unless data indicate otherwise, the expected result is chance. The program does not predict draws, recommend bets or make promises.'
  }));
  for(const [pt,en] of (window.LabSymbolTranslations||[]))exact.set(pt,en);
+ for(const [pt,en] of Object.entries({'leque':'fan','rosa':'circle','regua':'scale','régua':'scale','setores estreitos':'narrow sectors','setores largos':'wide sectors','setores médios':'medium sectors','Pêndulo':'Pendulum','Varetas':'Rods','Intuição':'Intuition','Dedo':'Finger'}))exact.set(pt,en);
  const patterns=[
  [/^(Céu|Terra|Trovão|Vento|Água|Fogo|Montanha|Lago) sobre (Céu|Terra|Trovão|Vento|Água|Fogo|Montanha|Lago)$/,(m)=>exact.get(m[1])+' over '+exact.get(m[2])],
  [/^Dezenas \((\d+) por jogo\)$/,(m)=>'Numbers ('+m[1]+' per draw)'],
