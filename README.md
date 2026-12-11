@@ -1,4 +1,4 @@
-# Laboratório Esotérico — 1.6.0 RC7
+# Laboratório Esotérico — 1.6.0 RC8
 
 > **CANDIDATO NÃO HOMOLOGADO.** A entrega final está bloqueada. O repositório contém fontes e automação de desenvolvimento, não um instalador aprovado. Consulte [página de apresentação](index.html), [homologação consolidada](documentos/HOMOLOGACAO.md) e [Actions](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions). Não compile no PC do usuário final. As seções anteriores abaixo são histórico técnico da V1.4; qualquer referência a release/artefato descreve o processo antigo, não disponibilidade atual.
 
@@ -8,7 +8,13 @@
 
 Aplicativo local de experimentação, treinamento de percepção, análise estatística e construção de técnicas simbólicas. Preserva os motores e as telas de PROGRAMA_V1, com execução independente, novas proteções e navegação móvel. Não prevê sorteios nem comprova capacidades paranormais: resultados devem ser comparados ao acaso.
 
-## Tradução e tutoriais — RC7
+## Tradução e tutoriais — RC8
+
+Cabala: 157 entradas de tradução, incluindo as dez sefirot e os 22 caminhos, correspondências astrológicas e arcanos, três padrões de explicação e legendas dos três SVGs. Os caracteres hebraicos, valores e geometria são preservados. Rótulo acessível dos SVGs de sigilos localizado. 263 instruções bilíngues. 454 verificações diretas aprovadas; CI RC8 ainda não confirmado.
+
+English: ten sefirot, 22 paths and their correspondences, explanations and SVG labels localized. Hebrew and the original Portuguese input engine remain unchanged.
+
+## Tradução e tutoriais — RC7 (histórico)
 
 Sigilos: 212 traduções exatas de catálogo e 27 padrões de etapas geradas, incluindo 16 intenções, sete planetas, 18 elementos, oito linhas, quatro métodos legados, 12 moldes, 10 receitas integradas, sete receitas de quadrado e oito camadas. A frase geradora continua no idioma original para preservar a geometria. 259 instruções bilíngues, 57 na área de sigilos. RC6 passou em Windows, Linux e navegador; macOS continua reprovado. RC7 ainda depende da homologação do CI.
 
