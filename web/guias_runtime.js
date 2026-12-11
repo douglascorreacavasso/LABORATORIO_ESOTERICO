@@ -31,11 +31,11 @@
    }))});
  }
  // Expose help on real controls, including controls rendered after startup.
- const selector='button,input,select,textarea,[role=button]';
+ const selector='button,input,select,textarea,a.btn,summary,[role=button]';
  function help(){
    const area=typeof S!=='undefined'?S.aba:'inicio';
    const c=courses.find(c=>c.id===area);
-   const list=[...(c?.controles||[]),...courses.find(c=>c.id==='inicio').controles.filter(p=>['#perfil','#bTour','#bAula','#bLetra','#labIdioma'].includes(p.alvo))];
+   const list=[...(c?.controles||[]),...courses.find(c=>c.id==='inicio').controles.filter(p=>['#perfil','#bTour','#bAula','#bLetra','#labIdioma','#navCompacta'].includes(p.alvo)),...courses.find(c=>c.id==='historico-local').controles.filter(p=>['#bCelular','#alternarCelular','#celularFechar'].includes(p.alvo))];
    for(const p of list){
      for(const el of document.querySelectorAll(p.alvo)){
        if(!el.matches(selector))continue;
@@ -47,5 +47,15 @@
  const observer=new MutationObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;help();});}});
  observer.observe(document.body,{childList:true,subtree:true});
  help();
- window.LabGuideCoverage={courses,help,groups};
+ // Read-only inventory for browser QA. Unmatched controls are reported, not declared covered.
+ function audit(root=document){
+   const all=courses.flatMap(c=>c.controles);
+   const visible=el=>el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
+   const rows=[...root.querySelectorAll(selector)].filter(el=>visible(el)&&!el.closest('#eduDialog,#labEducacao,.tour-bal')&&!el.matches('input[type=hidden]')).map(el=>{
+     const matched=all.filter(p=>{try{return el.matches(p.alvo)||!!el.closest(p.alvo);}catch{return false;}});
+     return {tag:el.tagName,id:el.id||null,selector:el.id?'#'+el.id:null,covered:matched.length>0,guide:matched.map(p=>p.alvo)};
+   });
+   return {area:S.aba,total:rows.length,covered:rows.filter(r=>r.covered).length,unmatched:rows.filter(r=>!r.covered)};
+ }
+ window.LabGuideCoverage={courses,help,groups,audit};
 })();
