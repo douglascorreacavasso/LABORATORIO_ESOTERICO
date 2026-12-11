@@ -887,5 +887,7 @@ window.LabSigilLocale=(()=>{
  [/^((?:INT|QP)-\d+ · )(.+)$/,(m)=>m[1]+term(m[2])]
  ];
  function translate(x){if(!en()||typeof x!=='string')return x;if(map.has(x))return map.get(x);for(const [re,fn] of patterns){const m=x.match(re);if(m)return fn(m);}return x;}
- return {translate,map,patterns};
+ // Only the known accessibility label changes. Letters, numbers and drawing paths remain byte-for-byte unchanged.
+ function svg(source){return en()&&typeof source==='string'?source.replace(/^(<svg\b[^>]*\baria-label=")sigilo(")/,'$1sigil$2'):source;}
+ return {translate,map,patterns,svg};
 })();
