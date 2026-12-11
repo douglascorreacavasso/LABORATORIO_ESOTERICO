@@ -411,7 +411,14 @@ class TesteTreino(unittest.TestCase):
             self.assertTrue(all(cc < c for cc, _ in hist))
             self.assertTrue(all("concurso" not in j["rotulo"] for j in jogos))   # sem número de concurso (não entrega a data)
         self.assertEqual(len({t["concurso"] for t in bloco["tentativas"]}), 40)    # sem repetir dentro do bloco
-        self.assertNotIn(str(bloco["tentativas"][0]["concurso"]) + '"', json.dumps(v["tentativas"]))
+        # Verifique a estrutura, não dígitos aleatórios dentro de um hash ou data.
+        self.assertEqual(len(v["tentativas"]), len(bloco["tentativas"]))
+        for publica, privada in zip(v["tentativas"], bloco["tentativas"]):
+            self.assertEqual(set(publica), {"n", "impressao", "trancado", "selado"})
+            self.assertEqual(publica["n"], privada["n"])
+            self.assertEqual(publica["impressao"], privada["impressao"])
+            self.assertIsNone(publica["selado"])
+        self.assertNotIn("semente_alvos", v["contrato"])
 
     def test_passado_nao_repete_concurso_para_o_mesmo_perfil(self):
         usados = set()
