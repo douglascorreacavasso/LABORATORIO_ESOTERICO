@@ -13,3 +13,8 @@
 @media(max-width:1000px){.fita{grid-template-columns:28px minmax(0,1fr) auto auto;gap:.35rem;padding:.4rem .6rem}.fita .marca{grid-column:1;grid-row:1}.fita nav{display:none}.fita #navCompacta{grid-column:2;grid-row:1;display:block;min-width:0}.fita #perfil{grid-column:3;grid-row:1}.fita #bLetra{grid-column:4;grid-row:1}.atalhos-educacao{grid-column:1/4;grid-row:2;display:flex}.atalhos-educacao .b{grid-column:auto!important;grid-row:auto!important;max-width:none!important;min-height:40px}.fita #selo{grid-column:4;grid-row:2;max-width:3rem;font-size:.66rem;justify-self:center}.edu-top,#eduCorpo{padding:.75rem}.edu-top{position:static}.edu-top #eduFechar{margin:0}.edu-grid{grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr))}}
 @media(max-width:1000px) and (orientation:landscape) and (max-height:520px) and (min-width:700px){.fita{grid-template-columns:28px minmax(100px,1fr) auto auto auto;gap:.3rem}.atalhos-educacao{grid-column:3;grid-row:1}.fita #perfil{grid-column:4;grid-row:1}.fita #bLetra{grid-column:5;grid-row:1}.fita #selo{grid-column:5;grid-row:2;display:none}.atalhos-educacao .b{min-height:40px}.edu-top{position:static}}
 @media(max-width:360px){.atalhos-educacao .b{font-size:.78rem;padding:.35rem .45rem}.edu-top h2{font-size:1.2rem}}
+
+/* Acesso móvel opcional, sem modificar a tela inicial. */
+#bCelular[hidden]{display:none!important}.atalhos-educacao{flex-wrap:wrap}#bCelular{border-color:#789d9a;color:#d7f1ed;background:#253c40}
+@media(max-width:1000px){.atalhos-educacao .b{white-space:normal;min-width:0;flex:0 1 auto}}
+@media(max-width:1000px) and (orientation:landscape) and (max-height:520px){.atalhos-educacao{flex-wrap:wrap}}
