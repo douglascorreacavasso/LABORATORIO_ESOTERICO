@@ -1,4 +1,4 @@
-# Laboratório Esotérico — 1.6.0 RC6
+# Laboratório Esotérico — 1.6.0 RC7
 
 > **CANDIDATO NÃO HOMOLOGADO.** A entrega final está bloqueada. O repositório contém fontes e automação de desenvolvimento, não um instalador aprovado. Consulte [página de apresentação](index.html), [homologação consolidada](documentos/HOMOLOGACAO.md) e [Actions](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions). Não compile no PC do usuário final. As seções anteriores abaixo são histórico técnico da V1.4; qualquer referência a release/artefato descreve o processo antigo, não disponibilidade atual.
 
@@ -8,7 +8,13 @@
 
 Aplicativo local de experimentação, treinamento de percepção, análise estatística e construção de técnicas simbólicas. Preserva os motores e as telas de PROGRAMA_V1, com execução independente, novas proteções e navegação móvel. Não prevê sorteios nem comprova capacidades paranormais: resultados devem ser comparados ao acaso.
 
-## Tradução e tutoriais — RC6
+## Tradução e tutoriais — RC7
+
+Sigilos: 212 traduções exatas de catálogo e 27 padrões de etapas geradas, incluindo 16 intenções, sete planetas, 18 elementos, oito linhas, quatro métodos legados, 12 moldes, 10 receitas integradas, sete receitas de quadrado e oito camadas. A frase geradora continua no idioma original para preservar a geometria. 259 instruções bilíngues, 57 na área de sigilos. RC6 passou em Windows, Linux e navegador; macOS continua reprovado. RC7 ainda depende da homologação do CI.
+
+English: sigil catalog, generated procedure steps and layer labels are localized without changing input phrases or canonical identifiers. Six new guided instructions. Some dynamic descriptions, SVG text, Kabbalah and illustrated documentation remain incomplete.
+
+## Tradução e tutoriais — RC6 (histórico)
 
 - 37 gráficos de radiestesia com nome, finalidade, instruções e fonte em inglês; 207 entradas de rótulos, com regras contextuais para bússola e notas musicais.
 - Visualização, download e impressão SVG localizados para gráficos de catálogo, sem alterar setores, IDs ou respostas canônicas. Gráficos pessoais continuam com seus textos originais.
