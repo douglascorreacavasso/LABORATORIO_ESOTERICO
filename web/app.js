@@ -5,8 +5,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NS = 'http://www.w3.org/2000/svg';
-const pct = (x, d = 1) => (x * 100).toFixed(d).replace('.', ',') + '%';
-const num = (x, d = 2) => Number(x).toFixed(d).replace('.', ',');
+const labText = value => window.LabDynamicLocale.text(value);
+const dec = value => LabI18n.lang==='en'?value:value.replace('.', ',');
+const pct = (x, d = 1) => dec((x * 100).toFixed(d)) + '%';
+const num = (x, d = 2) => dec(Number(x).toFixed(d));
 
 const S = { perfil: 'doug', inicio: null, bloco: null, simples: null, formato: 'grade', ordem: 'natural', mesa: null, marcadas: [], revelado: null,
   t0: Date.now(), pausaIni: null, pausas: 0, detalhe: null, precisao: null, aba: 'inicio', poder: null, simplesSel: null, tentSimples: null };
@@ -16,13 +18,13 @@ async function api(acao, extra = {}) {
   const r = await fetch('/api/lab', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ acao, perfil: S.perfil, ...extra }) });
   const j = await r.json().catch(() => ({ erro: 'resposta inválida' }));
   if (r.status === 401) { location.assign('/entrar'); throw new Error('Sessão encerrada.'); }
-  if (!r.ok) throw new Error(j.erro || ('erro ' + r.status));
+  if (!r.ok) throw new Error(labText(j.erro || LabI18n.t('erro ','error ') + r.status));
   if (window.LabHistorico) window.LabHistorico.registrar(acao, perfilPedido, j);
   if (perfilPedido !== S.perfil) throw new Error('O perfil mudou durante a solicitação. Atualize a tela.');
   return j;
 }
 function toast(msg, mal = false) {
-  const t = document.createElement('div'); t.className = 'toast' + (mal ? ' mal' : ''); t.textContent = msg; document.body.appendChild(t);
+  const t = document.createElement('div'); t.className = 'toast' + (mal ? ' mal' : ''); t.textContent = labText(msg); document.body.appendChild(t);
   setTimeout(() => t.remove(), mal ? 5200 : 3000);
 }
 const tentar = fn => async (...a) => { try { return await fn(...a); } catch (e) { toast(e.message || String(e), true); } };
@@ -46,7 +48,7 @@ async function carregarInicio() {
   const sel = $('#perfil');
   sel.innerHTML = S.inicio.perfis.map(p => `<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join('');
   sel.value = S.perfil; sel.disabled = !!S.inicio.celular;
-  $('#avisoAcaso').textContent = S.inicio.aviso;
+  $('#avisoAcaso').textContent = labText(S.inicio.aviso);
   const s = $('#selo'); s.textContent = S.inicio.aprende ? (S.inicio.motor_grafo || 'aprende em grafo') : 'grafo desligado'; s.classList.toggle('ok', S.inicio.aprende);
   S.bloco = S.inicio.bloco_aberto;
   S.simples = S.inicio.bloco_simples;
@@ -58,18 +60,18 @@ async function renderInicio() {
   const I = S.inicio, el = $('#aba-inicio');
   const aberto = S.bloco, simp = S.simples;
   const cartaoAberto = aberto ? `<div class="vidro painel"><h2>Bloco aberto</h2>
-      <p>${esc(aberto.modo_nome)} · ${aberto.m} dezenas por jogo · feitos <b class="numero">${aberto.feitas}</b> de ${aberto.tamanho}.</p>
+      <p>${esc(labText(aberto.modo_nome))} · ${aberto.m} dezenas por jogo · feitos <b class="numero">${aberto.feitas}</b> de ${aberto.tamanho}.</p>
       <p class="sub">Até aqui: <b class="numero">${aberto.acertos_total}</b> acertos; o acaso daria cerca de <b class="numero">${num(aberto.esperado_ate_aqui)}</b>.</p>
       <button class="btn" id="bContinuar">Continuar na mesa</button></div>` : '';
-  const cartaoSimples = simp ? `<div class="vidro painel"><h2>Bloco de ${esc(simp.tipo_nome)} aberto</h2><p>Feitas ${simp.feitas} de ${simp.tamanho}.</p><button class="btn" id="bContinuarS">Continuar</button></div>` : '';
-  const semana = (I.semana || []).map(s => `<tr><td>${esc(s.nome)}</td><td class="numero">${s.n}</td><td class="numero">${s.acertos}</td><td class="numero">${num(s.esperado)}</td><td class="numero">${s.faixa95[0]} a ${s.faixa95[1]}</td><td>${esc(s.leitura)}</td></tr>`).join('');
+  const cartaoSimples = simp ? `<div class="vidro painel"><h2>Bloco de ${esc(labText(simp.tipo_nome))} aberto</h2><p>Feitas ${simp.feitas} de ${simp.tamanho}.</p><button class="btn" id="bContinuarS">Continuar</button></div>` : '';
+  const semana = (I.semana || []).map(s => `<tr><td>${esc(s.nome)}</td><td class="numero">${s.n}</td><td class="numero">${s.acertos}</td><td class="numero">${num(s.esperado)}</td><td class="numero">${s.faixa95[0]} a ${s.faixa95[1]}</td><td>${esc(labText(s.leitura))}</td></tr>`).join('');
   el.innerHTML = `<div class="duas">
     <div class="vidro painel form"><h2>Novo bloco de dezenas</h2>
       <p class="sub">Você marca <b>m</b> dezenas de 60 e o programa mede quantas coincidem com um jogo de 6 que ele tranca antes.</p>
       <label>Tipo de sorteio</label><select id="fModo">${Object.entries(I.modos).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select>
       <div class="linha"><div style="flex:1"><label>Dezenas por jogo (m)</label><input id="fM" type="number" min="1" max="30" value="10"></div>
       <div style="flex:1"><label>Jogos no bloco</label><input id="fTam" type="number" min="5" max="100" value="20"></div></div>
-      <div class="linha"><div style="flex:1"><label>Como você está</label><select id="fCans">${I.cansaco.map(c => `<option ${c === 'normal' ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+      <div class="linha"><div style="flex:1"><label>Como você está</label><select id="fCans">${I.cansaco.map(c => `<option value="${esc(c)}" ${c === 'normal' ? 'selected' : ''}>${esc(labText(c))}</option>`).join('')}</select></div>
       <div style="flex:1"><label>Estresse (1 a 5, opcional)</label><select id="fEst"><option value="0">não informar</option>${[1, 2, 3, 4, 5].map(n => `<option>${n}</option>`).join('')}</select></div></div>
       <label>Hipótese (escreva antes de começar, se tiver)</label><input id="fHip" maxlength="300" placeholder="ex.: marco melhor na colmeia pela manhã">
       <button class="btn grande" id="bIniciar" ${aberto || simp ? 'disabled' : ''}>Começar o bloco</button>
@@ -114,7 +116,7 @@ async function renderSimples() {
     el.innerHTML = `<div class="duas"><div class="vidro painel form"><h2>Novo bloco</h2>
       <p class="sub">Cartas de Zener (25 cartas, 5 símbolos, cada um 5 vezes: acaso de 1 em 5) ou dado virtual (acaso de 1 em 6). O alvo é trancado antes do seu palpite.</p>
       <label>Tipo</label><select id="zTipo"><option value="zener">Cartas de Zener (25)</option><option value="dado">Número do dado (30)</option></select>
-      <label>Como você está</label><select id="zCans">${I.cansaco.map(c => `<option ${c === 'normal' ? 'selected' : ''}>${c}</option>`).join('')}</select>
+      <label>Como você está</label><select id="zCans">${I.cansaco.map(c => `<option value="${esc(c)}" ${c === 'normal' ? 'selected' : ''}>${esc(labText(c))}</option>`).join('')}</select>
       <label>Hipótese (opcional)</label><input id="zHip" maxlength="300">
       <button class="btn grande" id="zIniciar" ${S.bloco ? 'disabled' : ''}>Começar</button></div>
       <div class="vidro painel"><h2>Régua do acaso</h2><p>Zener: acaso de <b>20%</b>, esperado 5 acertos em 25. O dado: <b>16,7%</b>, esperado 5 em 30. A faixa de 95% de quem só chuta aparece no resultado, calculada pela conta exata.</p>
@@ -127,14 +129,14 @@ async function renderSimples() {
     ? `<div class="zcartas">${B.opcoes.map(o => `<button type="button" class="zcarta ${S.simplesSel === o ? 'on' : ''}" data-v="${o}" aria-label="${NOME_ZENER[o]}"><svg viewBox="0 0 64 64" aria-hidden="true">${ZENER[o]}</svg><span class="sub">${NOME_ZENER[o]}</span></button>`).join('')}</div>`
     : `<div class="numdado">${B.opcoes.map(o => `<div class="dd ${S.simplesSel === o ? 'on' : ''}" data-v="${o}">${o}</div>`).join('')}</div>`;
   const ac = B.acertos || 0;
-  el.innerHTML = `<div class="zlayout"><div class="vidro painel form"><div class="linha entre"><h2>${esc(B.tipo_nome)} · tentativa ${rev ? rev.n : (prox || B.tamanho)} de ${B.tamanho}</h2><span class="sub">Placar: <b class="numero">${ac}</b> em ${B.feitas} (acaso: ${num(B.feitas * B.acaso)})</span></div>
+  el.innerHTML = `<div class="zlayout"><div class="vidro painel form"><div class="linha entre"><h2>${esc(labText(B.tipo_nome))} · tentativa ${rev ? rev.n : (prox || B.tamanho)} de ${B.tamanho}</h2><span class="sub">Placar: <b class="numero">${ac}</b> em ${B.feitas} (acaso: ${num(B.feitas * B.acaso)})</span></div>
     ${prox && !rev ? `<p class="sub">Alvo trancado. Impressão: <span class="impressao">${esc(B.tentativas.find(t => t.n === prox).impressao)}</span></p>${opcoes}
       <div class="linha zbaixo"><div><label>Confiança (1 a 5)</label><select id="zConf">${[1, 2, 3, 4, 5].map(n => `<option ${n === 3 ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
       <button class="btn grande" id="zSelar" ${S.simplesSel ? '' : 'disabled'}>Selar e revelar</button></div>` : ''}
     ${rev ? `<div class="revelado ${rev.t.acertou ? '' : 'mal'}"><b>${rev.t.acertou ? 'Acertou' : 'Errou'}</b>: você escolheu ${esc(rev.t.palpite)}, saiu ${esc(rev.t.alvo)}. O acaso daria ${pct(B.acaso)} de acerto por tentativa.
       ${B.tipo === 'zener' && ZENER[rev.t.palpite] && ZENER[rev.t.alvo] ? `<div class="zcartas zduas"><div class="zcarta"><svg viewBox="0 0 64 64">${ZENER[rev.t.palpite]}</svg><span class="sub">você</span></div><div class="zcarta ${rev.t.acertou ? 'on' : ''}"><svg viewBox="0 0 64 64">${ZENER[rev.t.alvo]}</svg><span class="sub">saiu</span></div></div>` : ''}</div><button class="btn grande" id="zProx">${B.proxima ? 'Próxima' : 'Continuar'}</button>` : ''}
-    ${!prox && !rev ? `<h3>Bloco completo</h3><label>Como você está agora</label><select id="zCansFim">${I.cansaco.map(c => `<option>${c}</option>`).join('')}</select><button class="btn grande" id="zFechar">Fechar e ver o resultado</button>` : ''}
-    <details><summary>Fechar agora, incompleto</summary><select id="zCansFim2">${I.cansaco.map(c => `<option>${c}</option>`).join('')}</select><button class="btn s" id="zFecharInc">Fechar como incompleto</button></details></div>
+    ${!prox && !rev ? `<h3>Bloco completo</h3><label>Como você está agora</label><select id="zCansFim">${I.cansaco.map(c => `<option value="${esc(c)}">${esc(labText(c))}</option>`).join('')}</select><button class="btn grande" id="zFechar">Fechar e ver o resultado</button>` : ''}
+    <details><summary>Fechar agora, incompleto</summary><select id="zCansFim2">${I.cansaco.map(c => `<option value="${esc(c)}">${esc(labText(c))}</option>`).join('')}</select><button class="btn s" id="zFecharInc">Fechar como incompleto</button></details></div>
     <p class="aviso">Um bloco curto não prova nada. A faixa exata de 95% e a conta do acaso aparecem no resultado.</p></div>`;
   $$('#aba-simples [data-v]').forEach(x => x.onclick = () => { S.simplesSel = x.dataset.v; renderSimples(); });
   if ($('#zSelar')) $('#zSelar').onclick = tentar(async () => { const r = await api('selar_simples', { dados: { n: prox, palpite: S.simplesSel, confianca: +$('#zConf').value, tempo_s: (Date.now() - S.t0) / 1000, pausas_s: 0 } }); S.tentSimples = { n: prox, t: r.tentativa }; S.simples = r.bloco; S.simplesSel = null; renderSimples(); });
@@ -169,7 +171,7 @@ async function renderPrecisao() {
     <p><span class="chip">${s.n} ${s.tipo === 'dezenas' ? 'jogos' : 'tentativas'}</span><span class="chip">${s.blocos} bloco${s.blocos === 1 ? '' : 's'}</span>
     <span class="chip">acertos: <b class="numero">${s.acertos}</b></span><span class="chip ac">o acaso daria ${num(s.esperado)}</span><span class="chip ac">faixa de 95%: ${s.faixa95[0]} a ${s.faixa95[1]}</span>
     <span class="chip ac">p (acaso, cauda superior): ${num(s.p_valor, 3)}</span></p>
-    <p>${esc(s.leitura)}</p>${s.tipo === 'dezenas' ? `<p class="sub">Média ${num(s.media_por_jogo ?? 0, 3)} acerto por jogo; o acaso daria ${num(s.esperado_por_jogo, 2)}. Para ver +0,1 por jogo de verdade: cerca de ${s.sorteios_para_ver_mais_0_1} jogos.</p>` : ''}${grafico(s)}</div>`).join('');
+    <p>${esc(labText(s.leitura))}</p>${s.tipo === 'dezenas' ? `<p class="sub">Média ${num(s.media_por_jogo ?? 0, 3)} acerto por jogo; o acaso daria ${num(s.esperado_por_jogo, 2)}. Para ver +0,1 por jogo de verdade: cerca de ${s.sorteios_para_ver_mais_0_1} jogos.</p>` : ''}${grafico(s)}</div>`).join('');
 }
 
 /* ------------------------------------------------------------------ condições: cansaço, horário, formato… com recortes corrigidos */
@@ -184,7 +186,7 @@ async function renderCondicoes() {
       return `<div class="vidro painel"><h2>${esc(nomeSerie(s.serie))}</h2>
       <p><span class="chip">${s.n} jogos</span><span class="chip">${s.recortes_olhados} recortes olhados</span><span class="chip ac">o acaso daria ${num(s.esperado_por_jogo, 2)} por jogo</span></p>
       ${s.sugestoes.length ? `<div class="revelado"><b>Sugestões que passaram na correção e se confirmaram em dados novos:</b><ul>${s.sugestoes.map(g => `<li>${esc(NOME_DIM[g.dim])}: <b>${esc(g.valor)}</b> ficou ${g.direcao} do acaso (${g.n_antigo} jogos antes, ${g.n_novo} depois; excesso ${num(g.excesso_antigo, 2)} e ${num(g.excesso_novo, 2)} por jogo).</li>`).join('')}</ul></div>` : `<div class="revelado mal"><b>Nenhuma sugestão.</b> ${esc(s.motivo_sem_sugestao)}</div>`}
-      ${Object.entries(dims).map(([d, cs]) => `<h3>${esc(NOME_DIM[d] || d)}</h3><table class="tabela"><tr><th>Recorte</th><th>Jogos</th><th>Média por jogo</th><th>Acaso daria</th><th>p (ajustado)</th><th></th></tr>${cs.map(c => `<tr style="${c.descritivo ? 'opacity:.6' : ''}"><td>${esc(c.valor)}</td><td>${c.n}</td><td>${num(c.media_por_jogo, 2)}</td><td>${num(s.esperado_por_jogo, 2)}</td><td>${num(c.p_ajustado, 3)}</td><td>${c.descritivo ? '<span class="chip">cedo para dizer (menos de 30)</span>' : c.p_ajustado <= 0.05 ? `<span class="chip ac">${esc(c.direcao)} do acaso, a confirmar</span>` : '<span class="chip">igual ao acaso</span>'}</td></tr>`).join('')}</table>`).join('')}</div>`;
+      ${Object.entries(dims).map(([d, cs]) => `<h3>${esc(NOME_DIM[d] || d)}</h3><table class="tabela"><tr><th>Recorte</th><th>Jogos</th><th>Média por jogo</th><th>Acaso daria</th><th>p (ajustado)</th><th></th></tr>${cs.map(c => `<tr style="${c.descritivo ? 'opacity:.6' : ''}"><td>${esc(c.valor)}</td><td>${c.n}</td><td>${num(c.media_por_jogo, 2)}</td><td>${num(s.esperado_por_jogo, 2)}</td><td>${num(c.p_ajustado, 3)}</td><td>${c.descritivo ? '<span class="chip">cedo para dizer (menos de 30)</span>' : c.p_ajustado <= 0.05 ? `<span class="chip ac">${esc(c.direcao)} do acaso, a confirmar</span>` : '<span class="chip">'+esc(labText('igual ao acaso'))+'</span>'}</td></tr>`).join('')}</table>`).join('')}</div>`;
     }).join('');
   acrescentaVista(el);
 }
@@ -233,14 +235,14 @@ async function renderContas() {
     $('#resMedir').innerHTML = `<div class="revelado ${r.com_diferenca ? '' : 'mal'}"><p><b>${r.com_diferenca}</b> de ${r.tecnicas_medidas} técnicas passaram na correção. ${r.com_diferenca ? 'Confirme em dados novos antes de acreditar.' : 'Nenhuma se destaca do acaso: igual ao acaso é um resultado válido.'}</p>
       <p class="sub">Olhando ${r.recortes_olhados} técnicas, a chance de ao menos uma parecer "especial" só por sorte seria ${pct(r.chance_de_ao_menos_uma_parecer_especial_so_por_sorte)} sem a correção. Concursos medidos: ${r.linhas[0] ? r.linhas[0].n : 0} (datas de ${r.datas_conhecidas}).</p>
       ${r.avisos_de_dados.length ? `<p class="aviso">Dado suspeito na fonte das datas: concursos ${r.avisos_de_dados.map(a => a.concurso_a + ' e ' + a.concurso_b + ' com a mesma data (' + a.data_a + ')').join('; ')}. O Lab não corrige a fonte.</p>` : ''}</div>
-      <table class="tabela"><tr><th>Técnica</th><th>Jogos</th><th>Acertos</th><th>Acaso daria</th><th>p</th><th>p ajustado</th><th>Leitura</th></tr>${r.linhas.map(l => `<tr><td>${esc(l.nome)}</td><td>${l.n}</td><td>${l.acertos}</td><td>${num(l.esperado, 1)}</td><td>${num(l.p, 3)}</td><td>${num(l.p_ajustado, 3)}</td><td>${l.veredito === 'igual ao acaso' ? '<span class="chip">igual ao acaso</span>' : '<span class="chip ac">' + esc(l.veredito) + '</span>'}</td></tr>`).join('')}</table>`;
+      <table class="tabela"><tr><th>Técnica</th><th>Jogos</th><th>Acertos</th><th>Acaso daria</th><th>p</th><th>p ajustado</th><th>Leitura</th></tr>${r.linhas.map(l => `<tr><td>${esc(l.nome)}</td><td>${l.n}</td><td>${l.acertos}</td><td>${num(l.esperado, 1)}</td><td>${num(l.p, 3)}</td><td>${num(l.p_ajustado, 3)}</td><td>${l.veredito === 'igual ao acaso' ? '<span class="chip">igual ao acaso</span>' : '<span class="chip ac">' + esc(labText(l.veredito)) + '</span>'}</td></tr>`).join('')}</table>`;
   });
 }
 
 /* ------------------------------------------------------------------ blocos feitos */
 async function renderBlocos() {
   const el = $('#aba-blocos'); const r = await api('blocos');
-  el.innerHTML = `<div class="duas"><div class="vidro painel"><h2>Blocos feitos</h2>${r.blocos.length ? `<table class="tabela"><tr><th>Quando</th><th>Tipo</th><th>Placar</th></tr>${r.blocos.map(b => `<tr class="lin" data-id="${esc(b.id)}" style="cursor:pointer"><td>${esc((b.criado || '').slice(0, 16))}</td><td>${esc(b.tipo_nome)}</td><td class="numero">${b.acertos} (acaso ${num(b.esperado)})</td></tr>`).join('')}</table>` : '<p class="vazio">Nenhum bloco fechado ainda.</p>'}</div>
+  el.innerHTML = `<div class="duas"><div class="vidro painel"><h2>Blocos feitos</h2>${r.blocos.length ? `<table class="tabela"><tr><th>Quando</th><th>Tipo</th><th>Placar</th></tr>${r.blocos.map(b => `<tr class="lin" data-id="${esc(b.id)}" style="cursor:pointer"><td>${esc((b.criado || '').slice(0, 16))}</td><td>${esc(labText(b.tipo_nome))}</td><td class="numero">${b.acertos} (acaso ${num(b.esperado)})</td></tr>`).join('')}</table>` : '<p class="vazio">Nenhum bloco fechado ainda.</p>'}</div>
     <div class="vidro painel" id="detalhe"><p class="vazio">Escolha um bloco à esquerda.</p></div></div>`;
   $$('#aba-blocos .lin').forEach(tr => tr.onclick = tentar(async () => mostrarDetalhe(await api('resultado', { id: tr.dataset.id }))));
   if (S.detalhe) { mostrarDetalhe(S.detalhe); S.detalhe = null; }
@@ -249,9 +251,9 @@ function mostrarDetalhe(r) {
   const el = $('#detalhe'); if (!el) return;
   const dist = r.distribuicao ? `<h3>Quantos acertos por jogo</h3><table class="tabela"><tr><th>Acertos</th><th>Seus jogos</th><th>O acaso daria</th></tr>${r.distribuicao.map(d => `<tr><td>${d.k}</td><td>${d.feitos}</td><td>${num(d.esperados)}</td></tr>`).join('')}</table>` : '';
   const tent = r.tentativas.map(t => `<tr><td>${t.n}</td><td>${Array.isArray(t.alvo) ? t.alvo.map(x => String(x).padStart(2, '0')).join(' ') : esc(t.alvo)}${t.concurso ? ` <span class="sub">(conc. ${t.concurso})</span>` : ''}</td><td>${Array.isArray(t.palpite) ? t.palpite.map(x => String(x).padStart(2, '0')).join(' ') : esc(t.palpite)}</td><td class="numero">${t.acertos ?? (t.acertou ? 'sim' : 'não')}</td></tr>`).join('');
-  el.innerHTML = `<h2>${esc(r.tipo_nome)}</h2><p><span class="chip">${esc(r.estado)}</span>${r.modo_nome ? `<span class="chip">${esc(r.modo_nome)}</span>` : ''}<span class="chip">${r.feitas} de ${r.tamanho}</span><span class="chip">antes: ${esc(r.cansaco_antes)}</span><span class="chip">depois: ${esc(r.cansaco_fim || '—')}</span></p>
+  el.innerHTML = `<h2>${esc(labText(r.tipo_nome))}</h2><p><span class="chip">${esc(labText(r.estado))}</span>${r.modo_nome ? `<span class="chip">${esc(labText(r.modo_nome))}</span>` : ''}<span class="chip">${r.feitas} de ${r.tamanho}</span><span class="chip">antes: ${esc(labText(r.cansaco_antes))}</span><span class="chip">depois: ${esc(labText(r.cansaco_fim || '—'))}</span></p>
     <div class="revelado ${r.acertos > r.faixa95[1] ? '' : 'mal'}"><p><b class="numero">${r.acertos}</b> acertos. O acaso daria <b class="numero">${num(r.esperado)}</b>, e 95% de quem só chuta fica entre <b class="numero">${r.faixa95[0]}</b> e <b class="numero">${r.faixa95[1]}</b>.</p>
-    <p>${esc(r.frase)}</p><p class="sub">Probabilidade de obter esse placar ou maior sob o modelo de acaso: ${pct(r.p_valor, 1)}.${r.chance_ao_menos_1_por_jogo ? ` Acertar ao menos 1 num jogo, só por sorte: ${pct(r.chance_ao_menos_1_por_jogo)}.` : ''}</p></div>
+    <p>${esc(labText(r.frase))}</p><p class="sub">Probabilidade de obter esse placar ou maior sob o modelo de acaso: ${pct(r.p_valor, 1)}.${r.chance_ao_menos_1_por_jogo ? ` Acertar ao menos 1 num jogo, só por sorte: ${pct(r.chance_ao_menos_1_por_jogo)}.` : ''}</p></div>
     ${r.hipotese ? `<p class="sub">Hipótese anotada antes: ${esc(r.hipotese)}</p>` : ''}${dist}
     ${r.lentidao !== null && r.lentidao !== undefined ? `<p class="sub">Tempo por jogo: ${r.lentidao > 0.2 ? 'foi ficando mais lento' : r.lentidao < -0.2 ? 'foi ficando mais rápido' : 'estável'} (${num(r.lentidao * 100, 0)}% do começo ao fim).</p>` : ''}
     <h3>Jogo a jogo</h3><table class="tabela"><tr><th>#</th><th>Saiu</th><th>Você marcou</th><th>Acertos</th></tr>${tent}</table>`;
@@ -268,7 +270,7 @@ async function renderAprendizado() {
 }
 function renderAjuda() {
   $('#aba-ajuda').innerHTML = `<div class="vidro painel ajuda"><h2>Instrução</h2>
-    <p class="aviso"><b>Antes de tudo:</b> ${esc(S.inicio.aviso)}</p>
+    <p class="aviso"><b>Antes de tudo:</b> ${esc(labText(S.inicio.aviso))}</p>
     <h3>O que este programa é</h3><p>Um treino de percepção de números. Você marca dezenas, o programa tranca um jogo antes e compara. Ao lado de cada placar sempre está o que o acaso daria.</p>
     <h3>Como treinar</h3><ol><li>No <b>Início</b>, escolha o tipo, o número de dezenas por jogo (padrão 10) e quantos jogos (padrão 20), diga como está e comece.</li>
     <li>Na <b>Mesa de marcação</b>, escolha o formato e a ordem das dezenas. Clique nas dezenas ou arraste por cima de várias.</li>
