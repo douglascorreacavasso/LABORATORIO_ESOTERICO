@@ -65,3 +65,6 @@ No catálogo do pêndulo, selecione uma das oito famílias. Em inglês, nomes, i
 
 ## RC7 — Sigilos / Sigils
 Em inglês, os títulos das receitas, moldes e camadas e as etapas catalogadas aparecem traduzidos. A frase usada para gerar o desenho continua intacta, pois a troca de letras alteraria o resultado. O JSON conserva os dados originais. / In English, procedure, template and layer titles and catalogued steps are translated. The generating phrase remains intact because changing letters would change the design. JSON retains the original data.
+
+## RC8 — Cabala / Kabbalah
+As fichas, caminhos, explicações e rótulos dos três desenhos são apresentados em português ou inglês. O motor continua recebendo português, preservando letras hebraicas e valores. / Cards, paths, explanations and labels of the three drawings follow the interface language. The engine still takes Portuguese input and preserves Hebrew letters and values.
