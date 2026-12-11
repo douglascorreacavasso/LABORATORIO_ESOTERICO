@@ -25,15 +25,15 @@ async function pnmGraficos(el) {
   const C = PNM.cat, grupos = C.grupos.concat((C.proprios || []).length ? ['Meus gráficos'] : []);
   el.innerHTML = `<div class="duas"><div class="vidro painel"><h2>${pnTodos().length} ${pnT('gráficos prontos','ready-made charts')}</h2>
     <p class="sub">Escolha um para ver, baixar ou imprimir. “Posições” é quantas respostas o gráfico admite; o acaso é a chance de acertar chutando.</p>
-    ${grupos.map(g => `<h3>${esc(pnL.group(g))}</h3><div class="linha" style="flex-wrap:wrap">${pnTodos().filter(x => x.grupo === g).map(x => `<button class="opc ${x.id === PNM.sel ? 'on' : ''}" data-g="${esc(x.id)}">${esc(pnNome(x))}</button>`).join('')}</div>`).join('')}</div>
+    ${grupos.map(g => `<h3>${esc(pnL.group(g))}</h3><div class="linha" style="flex-wrap:wrap">${pnTodos().filter(x => x.grupo === g).map(x => `<button class="opc ${x.id === PNM.sel ? 'on' : ''}" data-g="${esc(x.id)}" ${pnL.builtin(x)?'':'data-user-content'}>${esc(pnNome(x))}</button>`).join('')}</div>`).join('')}</div>
     <div class="vidro painel" id="pnmVer"><p class="vazio">carregando…</p></div></div>`;
   $$('[data-g]').forEach(b => b.onclick = () => { PNM.sel = b.dataset.g; pnmGraficos(el); });
   const r = await api('pen_grafico', { dados: { id: PNM.sel, largura: 520, claro: PNM.claro } });
   const g = r.grafico, i = r.info;
   $('#pnmVer').innerHTML = `<h2>${esc(pnNome(g))}</h2><div class="pn-desenho ${(i.regioes || i.aneis > 1) ? 'grande' : ''}">${pnL.svg(r.grafico,r.svg)}</div>
-    <p><span class="chip ac">${i.posicoes} ${pnT('posições','positions')}</span><span class="chip ac">${pnT('acaso','chance')} ${pct(i.acaso)}</span><span class="chip ac">${num(i.bits, 2)} bits</span><span class="chip ac">${pnT('setor de','sector of')} ${i.abertura_graus==null?'—':num(i.abertura_graus, 0)}°</span><span class="chip ac">${pnT('leitura','readability')} ${esc(labText(i.leitura))}</span></p>
+    <p><span class="chip ac">${i.posicoes} ${pnT('posições','positions')}</span><span class="chip ac">${pnT('acaso','chance')} ${pct(i.acaso)}</span><span class="chip ac">${num(i.bits, 2)} bits</span><span class="chip ac">${pnT('setor de','sector of')} ${i.abertura_graus==null?'—':num(i.abertura_graus, 0)}°</span><span class="chip ac">${pnT('leitura','readability')} ${esc(pnT(i.leitura,({'boa':'good','média':'medium','difícil de ler (setores estreitos)':'hard to read (narrow sectors)'})[i.leitura]||i.leitura))}</span></p>
     <p><b>${pnT("Para quê:","Purpose:")}</b> ${esc(pnL.field(g,'para_que'))}</p><p><b>${pnT("Como usar:","How to use:")}</b> ${esc(pnL.field(g,'como_usar'))}</p>${g.nota ? `<p class="sub">${esc(pnL.field(g,'nota'))}</p>` : ''}
-    <p class="sub">Para o placar mostrar o dobro do acaso no teste cego (80% de poder): cerca de <b>${i.tentativas_dobro || '—'}</b> tentativas. Para mostrar 10 pontos percentuais acima do acaso: cerca de <b>${i.tentativas_10_pontos || '—'}</b>.</p>
+    <p class="sub">${pnT("Para o placar mostrar o dobro do acaso no teste cego (80% de poder): cerca de","To detect twice the chance rate in a blind test (80% power): approximately")} <b>${i.tentativas_dobro || '—'}</b>${pnT(" tentativas. Para mostrar 10 pontos percentuais acima do acaso: cerca de"," attempts. To detect ten percentage points above chance: approximately")} <b>${i.tentativas_10_pontos || '—'}</b>.</p>
     <p class="sub">${pnT('Fonte:','Source:')} ${esc(pnL.field(g,'fonte'))} · ${pnT('confiança na fonte:','source confidence:')} <b>${esc(pnL.confidence(g.confianca))}</b>.</p>
     <div class="linha"><label class="caixinha"><input type="checkbox" id="pnmClaro" ${PNM.claro ? 'checked' : ''}> versão para imprimir (fundo claro)</label>
       <button class="btn s peq" id="pnmBaixa">Baixar SVG</button><button class="btn s peq" id="pnmImp">Imprimir</button><button class="btn s peq" id="pnmTestar">Testar este gráfico (cego)</button></div>`;
@@ -59,7 +59,7 @@ async function pnmMontar(el) {
     <div class="linha"><button class="btn s peq" id="pmExLista">Exemplo: lista longa</button><button class="btn s peq" id="pmExReg">Exemplo: por regiões</button></div>
     <button class="btn grande" id="pmPrev">Ver o desenho</button><button class="btn" id="pmSalvar">Guardar</button></div>
     <div class="vidro painel"><div id="pmDes"><p class="vazio">O desenho aparece aqui.</p></div>
-      ${P.length ? '<h3>Meus gráficos</h3>' + P.map(g => `<div class="linha entre"><span>${esc(pnNome(g))} · ${g.rotulos.length} ${pnT('posições','positions')}</span><button class="btn s peq" data-arq="${g.id}">Arquivar</button></div>`).join('') : ''}</div></div>`;
+      ${P.length ? '<h3>Meus gráficos</h3>' + P.map(g => `<div class="linha entre"><span data-user-content>${esc(pnNome(g))} · ${g.rotulos.length} ${pnT('posições','positions')}</span><button class="btn s peq" data-arq="${g.id}">Arquivar</button></div>`).join('') : ''}</div></div>`;
   const pedido = () => ({ nome: $('#pmNome').value, forma: $('#pmForma').value, rotulos: $('#pmRot').value, foto: $('#pmFoto').checked });
   const conta = () => { const t = $('#pmRot').value, reg = t.split('\n').filter(l => l.includes(':')).length >= 2; const n = (reg ? t.split('\n').map(l => l.includes(':') ? l.split(':')[1] : '').join(',') : t).split(/[,;\n]/).filter(x => x.trim()).length; $('#pmCont').textContent = n ? '· ' + n + ' palavras' + (reg ? ' em regiões' : '') : ''; };
   $('#pmRot').oninput = conta;
@@ -83,14 +83,14 @@ async function pnmTeste(el) {
   const ult = s.ultima ? `<p class="${s.ultima.acertou ? '' : 'sub'}">${pnT('Tentativa','Attempt')} ${s.ultima.n}: ${pnT('o alvo era','the target was')} <b>${esc(pnL.label(s.grafico,s.grafico.rotulos[s.ultima.alvo]))}</b>, ${pnT('você marcou','you selected')} <b>${esc(pnL.label(s.grafico,s.grafico.rotulos[s.ultima.palpite]))}</b> (${s.ultima.acertou ? pnT('acertou','hit') : pnT('errou','miss')}).</p>` : '';
   PNM.t0 = Date.now();
   el.innerHTML = `<div class="duas"><div class="vidro painel"><h2>${pnT('Tentativa','Attempt')} ${a.n} ${pnT('de','of')} ${s.tamanho}</h2>
-    <p class="sub">${esc(pnNome(s.grafico))} · ${esc(labText(s.instrumento_nome))} · o programa já sorteou e trancou a posição certa. Selo desta tentativa: <b class="numero">${esc(a.impressao)}</b>. Ela só é mostrada depois do seu palpite.</p>
+    <p class="sub">${esc(pnNome(s.grafico))} · ${esc(labText(s.instrumento_nome))} · ${pnT("o programa já sorteou e trancou a posição certa. Selo desta tentativa:","the program has drawn and sealed the target position. Attempt seal:")} <b class="numero">${esc(a.impressao)}</b>${pnT(". Ela só é mostrada depois do seu palpite.",". It is revealed only after your guess.")}</p>
     <div class="pn-desenho ${(r.info.regioes || r.info.aneis > 1) ? 'grande' : ''}">${pnL.svg(r.grafico,r.svg)}</div></div>
     <div class="vidro painel form"><h2>Seu palpite</h2>
     <p class="sub">Use o instrumento sem nenhuma pista (o alvo não está em lugar nenhum da tela) e marque a posição que ele indicou.</p>
     <div class="pn-botoes">${s.grafico.rotulos.map((x, i) => `<button class="opc" data-p="${i}">${esc(pnL.label(s.grafico,x))}</button>`).join('')}</div>
     <label class="rot" for="pnConf">Confiança (1 a 5, opcional)</label><select id="pnConf"><option value="">não informar</option>${[1, 2, 3, 4, 5].map(n => `<option>${n}</option>`).join('')}</select>
     <button class="btn grande" id="pnSelar" disabled>Selar o palpite</button>
-    ${ult}<p class="numero">Até aqui: <b>${s.acertos}</b> acertos em ${s.feitas}; o acaso daria cerca de <b>${num(s.esperado_ate_aqui)}</b>.</p>
+    ${ult}<p class="numero">${pnT("Até aqui:","So far:")} <b>${s.acertos}</b>${pnT(" acertos em "," hits in ")}${s.feitas}${pnT("; o acaso daria cerca de ","; chance would give approximately ")}<b>${num(s.esperado_ate_aqui)}</b>.</p>
     <button class="btn s peq" id="pnFechar">Parar e fechar como incompleto</button></div></div>`;
   let pal = null;
   $$('[data-p]').forEach(b => b.onclick = () => { pal = +b.dataset.p; $$('[data-p]').forEach(x => x.classList.toggle('on', x === b)); $('#pnSelar').disabled = false; });
@@ -107,7 +107,7 @@ function pnmTesteNovo(el, ultimo) {
   const F = PNM.formTeste, C = PNM.cat;
   el.innerHTML = `<div class="duas"><div class="vidro painel form"><h2>Teste cego</h2>
     <p class="sub">O programa sorteia uma posição do gráfico, tranca e mostra só um selo (impressão digital). Você usa o instrumento sem pista e escolhe uma posição. Só depois do palpite selado o alvo aparece. No fim, o placar é comparado com o que o acaso daria.</p>
-    <label class="rot" for="ptGraf">Gráfico</label><select id="ptGraf">${pnTodos().map(g => `<option value="${esc(g.id)}" ${g.id === F.grafico ? 'selected' : ''}>${esc(pnNome(g))} (${g.rotulos.length ? g.rotulos.length : '?'} ${pnT('posições','positions')})</option>`).join('')}</select>
+    <label class="rot" for="ptGraf">Gráfico</label><select id="ptGraf">${pnTodos().map(g => `<option value="${esc(g.id)}" ${pnL.builtin(g)?'':'data-user-content'} ${g.id === F.grafico ? 'selected' : ''}>${esc(pnNome(g))} (${g.rotulos.length ? g.rotulos.length : '?'} ${pnT('posições','positions')})</option>`).join('')}</select>
     <label class="rot" for="ptInst">Instrumento</label><select id="ptInst">${Object.entries(C.instrumentos).map(([k, n]) => `<option value="${k}" ${k === F.instrumento ? 'selected' : ''}>${esc(labText(n))}</option>`).join('')}</select>
     <label class="rot" for="ptTam">Tentativas (5 a 100)</label><input id="ptTam" type="number" min="5" max="100" value="${F.tamanho}">
     <label class="rot" for="ptHip">Hipótese (opcional, escreva antes)</label><input id="ptHip" maxlength="300" value="${esc(F.hipotese)}">
@@ -116,7 +116,7 @@ function pnmTesteNovo(el, ultimo) {
     <div class="vidro painel" id="ptInfo"></div></div>`;
   const info = () => {
     const g = pnTodos().find(x => x.id === $('#ptGraf').value); if (!g) return;
-    const i = g.info || {}; $('#ptInfo').innerHTML = `<h2>${esc(pnNome(g))}</h2><p class="numero">Acaso: <b>${i.acaso ? pct(i.acaso) : '—'}</b> por tentativa. Para o placar mostrar o dobro do acaso: cerca de <b>${i.tentativas_dobro || '—'}</b> tentativas.</p><p class="sub">${esc(pnL.field(g,'como_usar'))}</p>`;
+    const i = g.info || {}; $('#ptInfo').innerHTML = `<h2>${esc(pnNome(g))}</h2><p class="numero">${pnT("Acaso:","Chance:")} <b>${i.acaso ? pct(i.acaso) : '—'}</b>${pnT(" por tentativa. Para o placar mostrar o dobro do acaso: cerca de "," per attempt. To detect twice chance: approximately ")}<b>${i.tentativas_dobro || '—'}</b>${pnT(' tentativas.',' attempts.')}</p><p class="sub">${esc(pnL.field(g,'como_usar'))}</p>`;
   };
   $('#ptGraf').onchange = e => { F.grafico = e.target.value; info(); }; info();
   $('#ptInst').onchange = e => F.instrumento = e.target.value;
@@ -132,7 +132,7 @@ async function pnmComparar(el) {
   el.innerHTML = `<div class="vidro painel"><h2>Qual gráfico é melhor?</h2><p class="sub">${esc(pnT(C.leitura,'Each chart is compared by number of positions, chance probability (1/N), information in bits, sector width, and two sample-size estimates with 80% power: twice chance or ten percentage points above chance. These measures rank charts differently. Choose the reference effect before testing; there is no universally best chart.'))}</p>
     <p><span class="chip ac">mais informação por resposta: <b>${C.mais_bits.map(nome).map(esc).join(', ')}</b></span><span class="chip ac">detecta efeito com menos tentativas: <b>${C.menos_tentativas.map(nome).map(esc).join(', ')}</b></span></p>
     <div class="rolagem"><table class="tabela"><thead><tr><th>Gráfico</th><th>Forma</th><th>Posições</th><th>Acaso</th><th>Bits</th><th>Setor</th><th>Leitura</th><th>Tentativas p/ o dobro do acaso</th><th>Tentativas p/ +10 pontos</th><th>Confiança da fonte</th></tr></thead><tbody>
-    ${C.graficos.map(x => `<tr><td>${esc(pnNome(x))}</td><td>${esc(labText(x.forma))}</td><td class="numero">${x.posicoes}</td><td class="numero">${pct(x.acaso)}</td><td class="numero">${num(x.bits, 2)}</td><td class="numero">${num(x.abertura_graus, 0)}°</td><td>${esc(labText(x.leitura))}</td><td class="numero">${x.tentativas_dobro || '—'}</td><td class="numero">${x.tentativas_10_pontos || '—'}</td><td>${esc(pnL.confidence(x.confianca))}</td></tr>`).join('')}</tbody></table></div>
+    ${C.graficos.map(x => `<tr><td>${esc(pnNome(x))}</td><td>${esc(labText(x.forma))}</td><td class="numero">${x.posicoes}</td><td class="numero">${pct(x.acaso)}</td><td class="numero">${num(x.bits, 2)}</td><td class="numero">${num(x.abertura_graus, 0)}°</td><td>${esc(pnT(x.leitura,({'boa':'good','média':'medium','difícil de ler (setores estreitos)':'hard to read (narrow sectors)'})[x.leitura]||labText(x.leitura)))}</td><td class="numero">${x.tentativas_dobro || '—'}</td><td class="numero">${x.tentativas_10_pontos || '—'}</td><td>${esc(pnL.confidence(x.confianca))}</td></tr>`).join('')}</tbody></table></div>
     <p class="sub">Isto compara o que se pode contar: quantas respostas, quanta informação, quão largos são os setores, quantas tentativas um teste honesto precisaria. Não compara “qual funciona”, porque nenhum teste controlado mostrou efeito do pêndulo além do acaso.</p></div>`;
 }
 
@@ -140,9 +140,9 @@ async function pnmComparar(el) {
 async function pnmResultados(el) {
   const [H, P] = await Promise.all([api('pen_historico'), api('pen_precisao')]);
   const ult = PNM.recemFechado && H.sessoes[0] ? H.sessoes[0] : null; PNM.recemFechado = false;
-  el.innerHTML = `${ult ? `<div class="vidro painel"><h2>Teste terminado</h2><p>${esc(pnNome(ult.grafico))}: <b>${esc(labText(ult.frase))}</b></p><p class="sub">Acaso daria cerca de ${num(ult.esperado)}; faixa de quem só chuta, 95%: ${ult.faixa95[0]} a ${ult.faixa95[1]}. Chance de acertar ao menos isso só por sorte: ${pct(ult.p_valor, 1)}.</p></div>` : ''}
+  el.innerHTML = `${ult ? `<div class="vidro painel"><h2>Teste terminado</h2><p>${esc(pnNome(ult.grafico))}: <b>${esc(labText(ult.frase))}</b></p><p class="sub">${pnT("Acaso daria cerca de ","Expected by chance: approximately ")}${num(ult.esperado)}${pnT("; faixa de quem só chuta, 95%: ","; 95% chance range: ")}${ult.faixa95[0]} a ${ult.faixa95[1]}${pnT(". Chance de acertar ao menos isso só por sorte: ",". Probability of at least this many hits by chance: ")}${pct(ult.p_valor, 1)}.</p></div>` : ''}
     <div class="vidro painel"><h2>Acumulado por gráfico e instrumento</h2>${P.series.length ? `<div class="rolagem"><table class="tabela"><thead><tr><th>Gráfico</th><th>Instrumento</th><th>Blocos</th><th>Tentativas</th><th>Acertos</th><th>Acaso daria</th><th>Faixa de 95%</th><th>Leitura</th></tr></thead><tbody>
-      ${P.series.map(x => `<tr><td>${esc(pnNome({id:x.grafico_id,nome:x.grafico}))}</td><td>${esc(labText(x.instrumento))}</td><td class="numero">${x.blocos}</td><td class="numero">${x.n}</td><td class="numero">${x.acertos}</td><td class="numero">${num(x.esperado)}</td><td class="numero">${x.faixa95[0]} a ${x.faixa95[1]}</td><td>${esc(labText(x.leitura))}</td></tr>`).join('')}</tbody></table></div>` : '<p class="vazio">Ainda não há testes fechados.</p>'}</div>
+      ${P.series.map(x => `<tr><td>${esc(pnNome({id:x.grafico_id,nome:x.grafico}))}</td><td>${esc(labText(x.instrumento))}</td><td class="numero">${x.blocos}</td><td class="numero">${x.n}</td><td class="numero">${x.acertos}</td><td class="numero">${num(x.esperado)}</td><td class="numero">${x.faixa95[0]} a ${x.faixa95[1]}</td><td>${esc(pnT(x.leitura,({'boa':'good','média':'medium','difícil de ler (setores estreitos)':'hard to read (narrow sectors)'})[x.leitura]||labText(x.leitura)))}</td></tr>`).join('')}</tbody></table></div>` : '<p class="vazio">Ainda não há testes fechados.</p>'}</div>
     <div class="vidro painel"><h2>Testes feitos</h2>${H.sessoes.length ? `<table class="tabela"><thead><tr><th>Data</th><th>Gráfico</th><th>Instrumento</th><th>Placar</th><th>Leitura</th></tr></thead><tbody>
       ${H.sessoes.map(x => `<tr><td>${esc(x.criado.slice(0, 16).replace('T', ' '))}</td><td>${esc(pnNome(x.grafico))}</td><td>${esc(labText(x.instrumento_nome))}</td><td class="numero">${x.acertos}/${x.feitas}${x.estado === 'incompleta' ? pnT(' (incompleto)',' (incomplete)') : ''}</td><td>${esc(labText(x.frase))}</td></tr>`).join('')}</tbody></table>` : '<p class="vazio">Nenhum teste ainda.</p>'}</div>`;
 }
