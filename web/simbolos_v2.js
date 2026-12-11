@@ -62,36 +62,36 @@ async function simSigilos2(el) {
 async function simCabala2(el) {
   const F = await api('cabala_fichas');
   el.innerHTML = `<div class="vidro painel form"><h2>Cabala a partir do português</h2>
-    <p class="sub">Escreva em português. O Lab passa para letras hebraicas (tradução quando a palavra está no dicionário pequeno; senão, pelo som), soma a gematria, marca as letras nos caminhos da Árvore da Vida e faz três desenhos com as duas tradições.</p>
+    <p class="sub">${LabI18n.t("Escreva em português. O Lab passa para letras hebraicas (tradução quando a palavra está no dicionário pequeno; senão, pelo som), soma a gematria, marca as letras nos caminhos da Árvore da Vida e faz três desenhos com as duas tradições.","Enter Portuguese text. The Lab converts it to Hebrew (dictionary translation when available, otherwise phonetic transliteration), sums gematria, marks the Tree of Life paths and generates three drawings from the two traditions.")}</p>
     <div class="linha"><div style="flex:3;min-width:14rem"><label class="rot">Palavra ou frase</label><input id="cbTxt" maxlength="120" value="amor e paz"></div>
     <div style="flex:1;min-width:11rem"><label class="caixinha rot"><input type="checkbox" id="cbTrad" checked> usar tradução quando houver</label></div></div>
     <button class="btn grande" id="cbBtn">Converter e desenhar</button></div>
     <div id="cbRes"></div>
-    <div class="vidro painel"><h2>As 10 sefirot</h2><p class="sub">Correspondências da tradição hermética (Golden Dawn e as tabelas que ela usou). Autores e escolas divergem em vários itens; a coluna "sombra" é a face invertida (Qliphoth) que essa tradição lista para cada sefirá.</p>
+    <div class="vidro painel"><h2>As 10 sefirot</h2><p class="sub">${LabI18n.t("Correspondências da tradição hermética (Golden Dawn e as tabelas que ela usou). Autores e escolas divergem em vários itens; a coluna \"sombra\" é a face invertida (Qliphoth) que essa tradição lista para cada sefirá.","Correspondences from Hermetic tradition (Golden Dawn and its reference tables). Authors and schools differ on various details; the shadow field lists the inverted aspect (Qliphoth) associated with each sefirah in this tradition.")}</p>
     <div class="cb-fichas">${F.sefirot.map(fichaSefira).join('')}</div></div>
-    <details class="vidro painel" open><summary><b>Os 22 caminhos</b></summary><table class="tabela"><tr><th>Caminho</th><th>Letra</th><th>Valor</th><th>Liga</th><th>Tipo</th><th>Astro</th><th>Arcano do tarô</th></tr>${F.caminhos.map(c => `<tr><td>${c.caminho}</td><td style="font-size:1.4rem">${c.letra} <span class="sub">${esc(c.letra_nome)}</span></td><td>${c.valor}</td><td>${esc(c.de)} – ${esc(c.para)}</td><td>${c.tipo}</td><td>${esc(c.astro)}</td><td>${esc(c.taro)}</td></tr>`).join('')}</table>
+    <details class="vidro painel" open><summary><b>Os 22 caminhos</b></summary><table class="tabela"><tr><th>Caminho</th><th>Letra</th><th>Valor</th><th>Liga</th><th>Tipo</th><th>Astro</th><th>Arcano do tarô</th></tr>${F.caminhos.map(c => `<tr><td>${c.caminho}</td><td style="font-size:1.4rem">${c.letra} <span class="sub">${esc(c.letra_nome)}</span></td><td>${c.valor}</td><td>${esc(c.de)} – ${esc(c.para)}</td><td>${esc(LabCabalaLocale.text(c.tipo))}</td><td>${esc(LabCabalaLocale.text(c.astro))}</td><td>${esc(LabCabalaLocale.text(c.taro))}</td></tr>`).join('')}</table>
     <p class="sub">Atribuição da Golden Dawn. Na escola de Crowley, He (caminho 15) e Tsadi (28) trocam de arcano: O Imperador e A Estrela.</p></details>`;
   const ger = tentar(async () => {
     const r = await api('cabala_pt', { dados: { texto: $('#cbTxt').value, traducao: $('#cbTrad').checked } });
     $('#cbRes').innerHTML = `<div class="vidro painel"><h2 style="direction:rtl;text-align:center;font-size:2.4rem;margin:.2rem 0">${esc(r.hebraico)}</h2>
-      <table class="tabela"><tr><th>Palavra</th><th>Hebraico usado</th><th>Como saiu</th><th>Gematria</th></tr>${r.palavras.map(p => `<tr><td>${esc(p.palavra)}</td><td style="font-size:1.5rem;direction:rtl">${esc(p.hebraico)}</td><td>${p.usada === 'tradução' ? `tradução (pelo som seria <span style="direction:rtl">${esc(p.transliteracao)}</span>)` : `pelo som: ${p.passos.map(s => `${esc(s.de)}→${esc(s.para)}`).join(' ')}`}</td><td>${p.gematria}</td></tr>`).join('')}</table>
-      <p>Gematria total <b class="numero" style="font-size:1.4rem">${r.gematria.total}</b> → reduzido <b>${r.gematria.reduzido}</b> → sefirá <b>${esc(r.sefira_numero.nome)}</b> (${esc(labText(r.sefira_numero.pt))}). A sefirá mais tocada pelos caminhos das letras: <b>${esc(r.sefira_centro.nome)}</b>.</p>
-      <div class="cx">${r.letras.map(l => `<span class="j"><b style="font-size:1.2rem">${l.letra}</b> ${esc(l.nome)} = ${l.valor} · caminho ${l.caminho} (${esc(l.liga)}) · ${esc(l.taro)}</span>`).join('')}</div>
-      <div class="cb-des"><figure>${r.svg_arvore}<figcaption>Árvore da Vida: caminhos das letras em dourado, número = ordem da letra; tracejado = o traço do nome.</figcaption></figure>
-      <figure>${r.svg_rosa}<figcaption>Rosa de 22 pétalas: mães no centro, duplas no meio, simples fora; o nome traçado de pétala em pétala.</figcaption></figure>
-      <figure>${r.svg_quadrado}<figcaption>Quadrado de ${esc(r.planeta)}: as letras pelos seus valores (${r.valores_no_quadrado.join(', ')}).</figcaption></figure></div>
-      <ol class="sub">${r.explicacao.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
-      <div class="linha">${baixarSvg('arvore.svg', r.svg_arvore, 'Baixar a Árvore')}${baixarSvg('rosa.svg', r.svg_rosa, 'Baixar a rosa')}${baixarSvg('quadrado.svg', r.svg_quadrado, 'Baixar o quadrado')}</div>
+      <table class="tabela"><tr><th>Palavra</th><th>Hebraico usado</th><th>Como saiu</th><th>Gematria</th></tr>${r.palavras.map(p => `<tr><td>${esc(p.palavra)}</td><td style="font-size:1.5rem;direction:rtl">${esc(p.hebraico)}</td><td>${p.usada === 'tradução' ? `${LabI18n.t("tradução (pelo som seria ","translation (phonetic form would be ")}<span style="direction:rtl">${esc(p.transliteracao)}</span>)` : `${LabI18n.t("pelo som: ","phonetic: ")}${p.passos.map(s => `${esc(s.de)}→${esc(s.para)}`).join(' ')}`}</td><td>${p.gematria}</td></tr>`).join('')}</table>
+      <p>${LabI18n.t("Gematria total ","Total gematria ")}<b class="numero" style="font-size:1.4rem">${r.gematria.total}</b>${LabI18n.t(" → reduzido "," → reduced ")}<b>${r.gematria.reduzido}</b>${LabI18n.t(" → sefirá "," → sefirah ")}<b>${esc(r.sefira_numero.nome)}</b> (${esc(LabCabalaLocale.text(r.sefira_numero.pt))})${LabI18n.t(". A sefirá mais tocada pelos caminhos das letras: ",". Sefirah most touched by the letter paths: ")}<b>${esc(r.sefira_centro.nome)}</b>.</p>
+      <div class="cx">${r.letras.map(l => `<span class="j"><b style="font-size:1.2rem">${l.letra}</b> ${esc(l.nome)} = ${l.valor}${LabI18n.t(" · caminho "," · path ")}${l.caminho} (${esc(l.liga)}) · ${esc(LabCabalaLocale.text(l.taro))}</span>`).join('')}</div>
+      <div class="cb-des"><figure>${LabCabalaLocale.svg(r.svg_arvore)}<figcaption>${LabI18n.t("Árvore da Vida: caminhos das letras em dourado, número = ordem da letra; tracejado = o traço do nome.","Tree of Life: gold letter paths; numbers indicate letter order; dashed line traces the name.")}</figcaption></figure>
+      <figure>${LabCabalaLocale.svg(r.svg_rosa)}<figcaption>${LabI18n.t("Rosa de 22 pétalas: mães no centro, duplas no meio, simples fora; o nome traçado de pétala em pétala.","22-petal rose: mothers at the center, doubles in the middle, simples outside; the name traced petal by petal.")}</figcaption></figure>
+      <figure>${LabCabalaLocale.svg(r.svg_quadrado)}<figcaption>${LabI18n.t("Quadrado de ","Square of ")}${esc(LabCabalaLocale.text(r.planeta))}${LabI18n.t(": as letras pelos seus valores (",": letters by their values (")}${r.valores_no_quadrado.join(', ')}).</figcaption></figure></div>
+      <ol class="sub">${r.explicacao.map(t => `<li>${esc(LabCabalaLocale.text(t))}</li>`).join('')}</ol>
+      <div class="linha">${baixarSvg('arvore.svg', LabCabalaLocale.svg(r.svg_arvore), 'Baixar a Árvore')}${baixarSvg('rosa.svg', LabCabalaLocale.svg(r.svg_rosa), 'Baixar a rosa')}${baixarSvg('quadrado.svg', LabCabalaLocale.svg(r.svg_quadrado), 'Baixar o quadrado')}</div>
       <h3>Sefirá do número</h3><div class="cb-fichas">${fichaSefira(r.sefira_numero)}${r.sefira_centro.n !== r.sefira_numero.n ? fichaSefira(r.sefira_centro) : ''}</div>
-      <p class="aviso">${esc(r.aviso)}</p></div>`;
+      <p class="aviso">${esc(LabCabalaLocale.text(r.aviso))}</p></div>`;
   });
   $('#cbBtn').onclick = ger; ger();
 }
 function fichaSefira(s) {
   const L = [['Número', s.numero], ['Nome divino', s.nome_divino], ['Arcanjo', s.arcanjo], ['Coro de anjos', s.anjos], ['Planeta', s.planeta], ['Dia', s.dia], ['Pedra', s.pedra],
     ['Planta', s.planta], ['Metal', s.metal], ['Cor', s.cor], ['Sombra', s.sombra], ['Caminhos', s.caminhos.join(', ')]];
-  return `<div class="cb-ficha"><h3>${s.n}. ${esc(s.nome)} <span class="sub">· ${esc(labText(s.pt))}</span></h3><p><i>Na vida:</i> ${esc(s.vida)}</p>
-    <div class="cb-lista">${L.map(([k, v]) => `<div class="cb-lin"><span class="cb-k">${k}</span><span>${esc(String(v))}</span></div>`).join('')}</div></div>`;
+  return `<div class="cb-ficha"><h3>${s.n}. ${esc(s.nome)} <span class="sub">· ${esc(LabCabalaLocale.text(s.pt))}</span></h3><p><i>${LabI18n.t("Na vida:","In life:")}</i> ${esc(LabCabalaLocale.text(s.vida))}</p>
+    <div class="cb-lista">${L.map(([k, v]) => `<div class="cb-lin"><span class="cb-k">${esc(LabCabalaLocale.text(k))}</span><span>${esc(LabCabalaLocale.text(String(v)))}</span></div>`).join('')}</div></div>`;
 }
 
 /* ---------------------------------------------------------------- Runas: sigilo e lista */
