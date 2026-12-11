@@ -1,0 +1,77 @@
+name: Verificar e compilar Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s testes -p 'teste_*.py'
+      - run: python main.py --self-test relatorios/autoteste-ci.json
+      - run: python testes/ciclos_ataque.py --ciclos 100000 --saida relatorios/ciclos-ci.json
+      - run: python testes/ciclos_v12.py --ciclos 100000 --saida relatorios/ciclos-v12-ci.json
+      - run: python testes/ciclos_v13.py --ciclos 100000 --saida relatorios/ciclos-v13-ci.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-ci
+          path: relatorios/*ci.json
+  windows:
+    needs: verificar
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Instalar Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress; if ($LASTEXITCODE) { exit $LASTEXITCODE } }
+      - name: Gerar EXE e instalador
+        shell: pwsh
+        run: ./scripts/build_windows.ps1
+      - name: Verificar instalação e atualização
+        shell: pwsh
+        run: |
+          $setup = (Resolve-Path dist/LaboratorioEsoterico-Setup-win-x64.exe).Path
+          $dir = Join-Path $env:RUNNER_TEMP 'LaboratorioInstalado'
+          $report = Join-Path $env:RUNNER_TEMP 'laboratorio-autoteste.json'
+          foreach ($i in 1..2) {
+            $p = Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART', ('/DIR="'+$dir+'"')) -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "Falha instalação $i" }
+            $p = Start-Process (Join-Path $dir 'LaboratorioEsoterico.exe') -ArgumentList @('--self-test', ('"'+$report+'"')) -Wait -PassThru
+            if ($p.ExitCode -ne 0 -or -not ((Get-Content $report -Raw | ConvertFrom-Json).ok)) { throw 'Falha autoteste instalado' }
+          }
+          Copy-Item $report dist/autoteste-instalado.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LaboratorioEsoterico-Windows-x64
+          path: |
+            dist/*.exe
+            dist/*.zip
+            dist/*.json
+            dist/SHA256SUMS.txt
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: LaboratorioEsoterico-Windows-x64
+          path: release
+      - run: gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,115 @@
+=== teste_astral_textos ===
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 3.600s
+
+OK
+
+
+=== teste_celular ===
+/mnt/data/lab_v12_work/LABORATORIO_ESOTERICO_GITHUB/testes/teste_celular.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/data/lab_v12_work/LABORATORIO_ESOTERICO_GITHUB/INICIAR_CELULAR.bat' mode='r' encoding='utf-8'>
+  self.assertIn("--celular", open(os.path.join(RAIZ, "INICIAR_CELULAR.bat"), encoding="utf-8").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.s./mnt/data/lab_v12_work/LABORATORIO_ESOTERICO_GITHUB/testes/teste_celular.py:152: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/data/lab_v12_work/LABORATORIO_ESOTERICO_GITHUB/web/index.html' mode='r' encoding='utf-8'>
+  h = open(os.path.join(RAIZ, "web", "index.html"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./mnt/data/lab_v12_work/LABORATORIO_ESOTERICO_GITHUB/testes/teste_celular.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/data/lab_v12_work/LABORATORIO_ESOTERICO_GITHUB/web/manifest.json' mode='r' encoding='utf-8'>
+  m = json.load(open(os.path.join(RAIZ, "web", "manifest.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./mnt/data/lab_v12_work/LABORATORIO_ESOTERICO_GITHUB/testes/teste_celular.py:137: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/lab_cel_t_nuimyb8_/dados/CELULAR_ENDERECO.txt' mode='r' encoding='utf-8'>
+  txt = open(os.path.join(self.dados, "CELULAR_ENDERECO.txt"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........
+----------------------------------------------------------------------
+Ran 13 tests in 4.228s
+
+OK (skipped=1)
+
+
+=== teste_condicoes ===
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 17.408s
+
+OK
+
+
+=== teste_contas ===
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 33.196s
+
+OK
+
+
+=== teste_extras ===
+..s.....
+----------------------------------------------------------------------
+Ran 8 tests in 17.740s
+
+OK (skipped=1)
+
+
+=== teste_lab ===
+.../mnt/data/lab_v12_work/LABORATORIO_ESOTERICO_GITHUB/testes/teste_lab.py:285: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpxlj6qzg3/x.csv' mode='w' encoding='utf-8'>
+  open(ruim, "w", encoding="utf-8").write("concurso;d1;d2;d3;d4;d5;d6\n1;1;2;3;4;5;6\n3;1;2;3;4;5;6\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/lab_v12_work/LABORATORIO_ESOTERICO_GITHUB/testes/teste_lab.py:288: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpxlj6qzg3/x.csv' mode='w' encoding='utf-8'>
+  open(ruim, "w", encoding="utf-8").write("concurso;d1;d2;d3;d4;d5;d6\n1;1;2;3;4;5;5\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./mnt/data/lab_v12_work/LABORATORIO_ESOTERICO_GITHUB/testes/teste_lab.py:261: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/lab_t_sn3na3y9/mega_resultados.origem.json' mode='r' encoding='utf-8'>
+  meta = json.load(open(os.path.join(self.pasta, "mega_resultados.origem.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........................s......................
+----------------------------------------------------------------------
+Ran 51 tests in 7.784s
+
+OK (skipped=1)
+
+
+=== teste_mesa_livre ===
+s...........
+----------------------------------------------------------------------
+Ran 12 tests in 1.471s
+
+OK (skipped=1)
+
+
+=== teste_mesas ===
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 3.535s
+
+OK
+
+
+=== teste_regressao_v11 ===
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.548s
+
+OK
+
+
+=== teste_regressao_v12 ===
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.610s
+
+OK
+
+
+=== teste_simbolos ===
+................ss..........
+----------------------------------------------------------------------
+Ran 28 tests in 21.097s
+
+OK (skipped=2)
+
+
+=== teste_simbolos_v2 ===
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 2.415s
+
+OK

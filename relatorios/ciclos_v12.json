@@ -1,0 +1,21 @@
+{
+  "tipo": "ciclos automatizados de propriedades e transições; não agentes IA independentes",
+  "seed": 20261212,
+  "ciclos_executados": 100000,
+  "verificacoes": 702000,
+  "por_bancada": {
+    "binomial_normalizacao": 100000,
+    "binomial_momento": 100000,
+    "binomial_oraculo": 100000,
+    "json_roundtrip": 100000,
+    "json_adversarial": 100000,
+    "sessao_transicoes": 100000,
+    "pin_bloqueio_recuperacao": 100000,
+    "historico_extenso": 1000,
+    "alvos_e_selos": 1000
+  },
+  "falhas": 0,
+  "amostras_falhas": [],
+  "duracao_segundos": 9.631,
+  "ok": true
+}

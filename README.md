@@ -1,0 +1,102 @@
+# Laboratório Esotérico — 1.4.0
+
+Aplicativo local de experimentação, treinamento de percepção, análise estatística e construção de técnicas simbólicas. Preserva os motores e as telas de PROGRAMA_V1, com execução independente, novas proteções e navegação móvel. Não prevê sorteios nem comprova capacidades paranormais: resultados devem ser comparados ao acaso.
+
+## Windows: instalação normal
+
+1. Obtenha `LaboratorioEsoterico-Setup-win-x64.exe` na release ou no artefato do GitHub Actions **após uma compilação bem-sucedida**. Este pacote de fontes não contém o EXE compilado.
+2. Execute o instalador. Ele cria atalhos e instala por usuário, em `%LOCALAPPDATA%\Programs\LaboratorioEsoterico`. Se o WebView2 não estiver instalado, pode precisar de internet para instalar o runtime oficial Microsoft.
+3. Abra Laboratório Esotérico pelo menu Iniciar ou atalho. A janela é própria do aplicativo (WebView2 incorporado); não abre uma aba do navegador. Depois da instalação, o núcleo funciona localmente sem internet.
+4. Atualizações devem usar o mesmo instalador. O histórico permanece em `%LOCALAPPDATA%\LaboratorioEsoterico\DADOS`, e os resultados exportados em `SAIDA` no mesmo diretório de dados. Desinstalar não apaga esses dados.
+
+Há também uma distribuição portátil ZIP produzida pelo build. Extraia todos os arquivos juntos antes de abrir `LaboratorioEsoterico.exe`. Não execute o EXE isolado de suas dependências. A variante portátil usa o mesmo armazenamento local por usuário. A versão não está assinada digitalmente pelo autor; confira o SHA-256 publicado junto dos binários, e não desative proteções do Windows.
+
+## Publicar no GitHub
+
+Extraia o ZIP do projeto. A pasta `LABORATORIO_ESOTERICO_GITHUB` é a raiz; `README.md`, `main.py` e `.github` devem estar diretamente na raiz do repositório. Crie um repositório privado vazio (recomendado até revisar direitos dos materiais, privacidade e licença) e adicione esta pasta pelo GitHub Desktop, ou execute:
+
+```sh
+git init
+git add .
+git commit -m "Laboratorio Esoterico 1.4.0"
+git branch -M main
+git remote add origin https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
+git push -u origin main
+```
+
+Se o repositório já existir, utilize uma branch e faça backup antes de mesclar. Não sobrescreva seu histórico com force push. Não publique históricos pessoais. Em **Actions > Verificar e compilar Windows**, execute o fluxo (`Run workflow`) se não iniciar automaticamente. Após sucesso, abra o artefato `LaboratorioEsoterico-Windows-x64`: contém instalador, distribuição portátil, SHA-256 e relatórios de autoteste. Um push da tag `v1.4.0` também aciona a criação de release, condicionada aos testes e ao build. O workflow ainda não foi executado no GitHub nesta entrega.
+
+## Compilar no próprio Windows
+
+Pré-requisitos: Python 3.12 x64, Inno Setup 6, PowerShell e acesso à internet para baixar dependências de compilação. Na raiz:
+
+```powershell
+py -3.12 -m venv .venv
+.\scripts\build_windows.ps1
+```
+
+O script instala dependências de build, empacota com PyInstaller, verifica o executável com autoteste, gera ZIP portátil e instalador, verifica assinatura Microsoft do bootstrapper WebView2 e calcula SHA-256. Os resultados ficam em `dist`. O workflow verifica também instalação e reinstalação no Windows. Compilação e instalação reais ainda não executadas nesta auditoria Linux.
+
+## Celular
+
+1. Abra o programa no PC e conecte o PC e o celular à mesma rede Wi-Fi privada.
+2. Em **Instrução**, ative **Usar no celular**, selecione o perfil no PC, e utilize QR Code/endereço e PIN mostrados.
+3. Abra o endereço no navegador do celular. O menu compacto dá acesso às 13 áreas; a tela se adapta à orientação e largura disponíveis.
+4. Em **Histórico local**, sincronize, visualize ou exporte os resumos de sessões concluídas (até 2.000 por origem do navegador). Não são armazenados PIN, alvos futuros ou frases privadas nessa cópia.
+5. Desative o acesso móvel no PC ao terminar. Se necessário, autorize a porta apenas em rede privada no firewall. Não exponha essa porta à internet, não redirecione portas do roteador.
+
+O PC deve permanecer em execução para abrir a interface e realizar novos exercícios. O histórico local é uma cópia persistente dos resumos, não um aplicativo móvel offline independente. Alterar IP/porta muda a origem do navegador; limpar dados do site também apaga a cópia local. Exporte o JSON para preservar os resumos. O banco completo permanece no PC. A conexão LAN usa HTTP, não TLS; use exclusivamente rede privada confiável. O PIN limita o acesso ao perfil escolhido, mas não substitui contas com senha individual no PC.
+
+## Backup e migração da versão anterior
+
+Feche o programa. Faça cópia de todo o diretório antigo `DADOS` e do novo `%LOCALAPPDATA%\LaboratorioEsoterico\DADOS` antes de migrar. Em uma instalação nova e vazia, copie os dados pessoais da versão anterior para o diretório novo, sem substituir arquivos já existentes antes de compará-los. Preserve os originais. Não mescle JSON manualmente se houver registros diferentes nos dois lados. Para testes em separado, utilize `LAB_HOME` ou `LAB_DADOS` apontando a uma cópia. O instalador nunca deve sobrescrever históricos; dados iniciais só são copiados quando ausentes.
+
+## Desenvolvimento e verificação
+
+```sh
+python -m unittest discover -s testes -p 'teste_*.py'
+python main.py --self-test relatorios/autoteste.json
+python testes/ciclos_ataque.py --ciclos 100000 --saida relatorios/ciclos.json
+```
+
+Para desenvolvimento headless apenas: `python main.py --sem-janela` (localhost:47875). A execução Windows normal é o EXE com janela própria. Os testes de interface em navegador ainda precisam ser realizados em ambiente sem bloqueio administrativo. Consulte `relatorios/RELATORIO_VALIDACAO.md` e `CHANGELOG.md`.
+
+## Dados iniciais e integrações
+
+O pacote contém a base de 3.094 concursos fornecida pelo projeto, catálogo e dados técnicos. Os cinco concursos 3090–3094 não têm data confirmada nos arquivos recebidos; cálculos que dependem de data devem excluí-los até confirmação. Não atualizamos ou inventamos resultados. O grafo SQLite local é um fallback, não o GEP completo. Os motores originais de integração permanecem disponíveis, com caminhos configuráveis conforme seu ambiente:
+
+- Tarô: `LAB_TARO_DIR`, `LAB_TARO_DADOS`.
+- ASTRAL: `LAB_ASTRAL_DIR`, `LAB_DATAS_ASTRAL`.
+- MCR: `LAB_MEGA_CSV`, `LAB_DATAS_MCR`, `LAB_NUCLEO_MCR`, `LAB_PY_NUMPY`.
+- GEP externo: `LAB_GEP_EXTERNO=1`, `LAB_NUCLEO_GEP`, `LAB_GEP_DIR`.
+
+Integrações externas completas dependem dos programas originais e ainda exigem homologação; os fallbacks não reproduzem toda a capacidade dos produtos externos.
+
+## Organização
+
+- `main.py`, `runtime_local.py`: entrada, janela própria, API local e rede móvel.
+- `lab/`: motores originais, estatística, regras, persistência e fallbacks.
+- `web/`: interface existente ampliada, ícones, navegação e histórico móvel.
+- `DADOS/`, `SAIDA/`: base inicial e exemplos técnicos.
+- `assets/`, `instalador/`, `scripts/`: identidade e compilação.
+- `testes/`, `relatorios/`: suítes, ataques automatizados e resultados da auditoria.
+- `.github/workflows/`: pipeline Windows e releases.
+- `DESENHO.md`, `ESTADO.md`, `LEIAME.md`, `MANUAL_LABORATORIO_ESOTERICO.docx`, `docs/`: documentação original e índice de materiais. Documentos históricos podem mencionar os caminhos e versões anteriores.
+
+Este ZIP é a versão ativa do programa, não uma cópia dos três RARs: backups históricos, imagens de documentação e o acervo bruto de pesquisa externo não foram duplicados. Os RARs originais continuam intactos. Não há licença de redistribuição escolhida nesta entrega; preserve o repositório privado até o responsável autorizar.
+
+
+## Nova rodada V1.2
+Execute `python testes/ciclos_v12.py --ciclos 100000` para repetir a bancada; a anterior continua em `testes/ciclos_ataque.py`. Consulte `relatorios/RELATORIO_V12.md`. O modo móvel expira sessões e oferece encerramento na aba Histórico local. A binomial agora usa recorrência numericamente estável. O treino balanceado clássico continua disponível, mas sua referência binomial deve ser lida como descritiva, não como evidência de capacidade.
+
+## V1.3 — Experimentos controlados
+Na aba **Experimentos**, escolha cores, formas, direções ou números; fixe hipótese e quantidade (10 a 1.000). O motor sela o plano, os alvos e um controle de respostas aleatórias independentes antes da coleta. Não há feedback intermediário; ao concluir, há taxa de acertos, referência ao acaso, intervalo de Wilson, p unilateral e erro quadrático da confiança (Brier binário). Interrupções ficam registradas sem p confirmatório. O resultado não comprova capacidades paranormais nem prevê sorteios. O controle é simulado, não um grupo humano nem um protocolo duplo-cego independente.
+
+A base SQLite `experimentos_v1.sqlite` é criada na pasta de dados do usuário; encerre o programa antes de copiá-la para backup. O exportador da aba salva a revelação e o plano em JSON. O selo pode ser recalculado por `lab.experimentos.selo(plano, alvos, controle, sal)`; não é assinatura digital nem proteção contra quem controla o computador. O celular mantém somente resumos dos experimentos concluídos/interrompidos (sincronização dos 50 mais recentes), sem hipóteses nem alvos. A coleta ainda depende do PC.
+
+A nova bancada é executável com `python testes/ciclos_v13.py --ciclos 100000`. Veja `relatorios/RELATORIO_V13.md`. O manual Word anterior e suas funções foram preservados; esta seção complementa suas instruções. O EXE e o instalador continuam dependentes da compilação Windows prevista em Actions.
+
+## V1.4 — ajuda e ensino opcionais
+A aplicação abre diretamente na tela de trabalho. No cabeçalho, **Como funciona?** (F1) abre o catálogo de instruções, tutoriais e acesso ao manual/celular. **Modo aula** abre o catálogo separado de 13 módulos, 26 questões e 13 atividades práticas simuladas. Feche com Esc ou Voltar ao programa. Nenhuma aula é pré-requisito; o catálogo não inicia experimentos nem modifica o histórico real. XP por atividade única (10 leitura, 20 questão, 30 prática), 100 XP por nível, revisão livre sem duplicar pontuação. Progresso por perfil no armazenamento local do navegador/WebView, sem sincronização entre dispositivos; visitante usa memória da sessão. Ao limpar os dados do navegador, o progresso pode ser perdido. Se iniciar um tutorial visual ou abrir o manual, a interface real pode navegar para outra aba: termine rascunhos antes.
+
+Teste de interface: `python -m pip install playwright`, `python -m playwright install chromium`, `python testes/interface_educacao.py`. Para ambiente com navegação bloqueada, `--inline` injeta o documento e usa ponte HTTP e armazenamento em memória; não equivale à homologação do armazenamento persistente real.

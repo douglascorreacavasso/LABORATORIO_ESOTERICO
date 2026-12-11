@@ -1,0 +1,271 @@
+{
+ "gerado_em": "2026-12-06 17:30:27",
+ "ataques": {
+  "1_caminhos_proibidos": {
+   "passou": true,
+   "testados": 13,
+   "vazou": []
+  },
+  "2_corpo_ruim": {
+   "passou": true,
+   "respostas": {
+    "json_invalido": 400,
+    "lista": 400,
+    "numero": 400,
+    "vazio": 400,
+    "rota_errada": 400,
+    "acao_vazia": 400,
+    "acao_lista": 400,
+    "utf8_quebrado": 400
+   }
+  },
+  "2b_corpo_gigante_declarado": {
+   "passou": true,
+   "status": 413
+  },
+  "3_bloco_aberto_nao_vaza": {
+   "passou": true,
+   "vazados": [],
+   "resultado_do_aberto": 400
+  },
+  "3b_selar_fora_de_ordem": {
+   "passou": true,
+   "status": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  "4_corrida_de_selagem": {
+   "passou": true,
+   "ok": 1,
+   "recusadas": 39,
+   "erro500": 0
+  },
+  "4b_um_bloco_aberto_por_perfil": {
+   "passou": true,
+   "status": [
+    400
+   ]
+  },
+  "5_chute_para_o_passado_recusado": {
+   "passou": true,
+   "status": [
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  "5b_resultado_colado_so_o_proximo": {
+   "passou": true,
+   "status": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  "5c_chute_selado_nao_edita": {
+   "passou": true
+  },
+  "5d_simbolos_entradas_ruins": {
+   "passou": true,
+   "status": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  "5e_simbolos_entradas_boas": {
+   "passou": true,
+   "status": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  "5f_frase_gigante_nao_derruba": {
+   "passou": true,
+   "status": 200
+  },
+  "5g_nascimento_nao_e_guardado": {
+   "passou": true,
+   "numerologia": 200,
+   "medida": 200,
+   "ruins": [
+    400,
+    400,
+    400,
+    400
+   ],
+   "achado_em": []
+  },
+  "5h_minha_tecnica_entradas_ruins": {
+   "passou": true,
+   "status": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  "5i_minha_tecnica_entradas_boas": {
+   "passou": true,
+   "status": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "recortes_antes": 99,
+   "recortes_depois": 100
+  },
+  "5j_manual_existe_e_abre": {
+   "passou": true,
+   "status": 200
+  },
+  "5k_mesas_entradas_ruins": {
+   "passou": true,
+   "status": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400
+   ]
+  },
+  "5k2_arquivar_inexistente_nao_apaga_nada": {
+   "passou": true,
+   "respostas": [
+    [
+     200,
+     {
+      "ok": false
+     }
+    ],
+    [
+     200,
+     {
+      "ok": false
+     }
+    ]
+   ]
+  },
+  "5l_visitante_nao_grava_nas_mesas": {
+   "passou": true,
+   "status": [
+    400,
+    400,
+    400
+   ]
+  },
+  "5m_mesas_entradas_boas": {
+   "passou": true,
+   "status": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  "5n_pendulo_alvo_nao_vaza": {
+   "passou": true,
+   "vazou": []
+  },
+  "5o_pendulo_corrida_de_selagem": {
+   "passou": true,
+   "ok": 1,
+   "recusadas": 39,
+   "erro500": 0
+  },
+  "5p_frase_gigante_nas_mesas": {
+   "passou": true,
+   "status": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  "6_fuzz_sem_erro_500": {
+   "passou": true,
+   "chamadas": 6000,
+   "respostas_500": 0,
+   "respostas_200": 2657,
+   "respostas_400": 3252,
+   "respostas_outro": 0,
+   "segundos": 28.5
+  },
+  "6b_fuzz_nao_vaza_alvo": {
+   "passou": true,
+   "exemplos": []
+  },
+  "7_arquivos_integros": {
+   "passou": true,
+   "blocos_lab.json": "ok",
+   "chutes.json": "ok",
+   "sigilos_biblioteca.json": "ok",
+   "pendulo_blocos.json": "ok",
+   "tmp_sobrando": []
+  },
+  "8_nenhum_selado_inconsistente": {
+   "passou": true,
+   "blocos": 1,
+   "errados": []
+  }
+ },
+ "log_do_servidor_tem_traceback": false,
+ "erros_distintos_no_log": [],
+ "tudo_passou": true
+}

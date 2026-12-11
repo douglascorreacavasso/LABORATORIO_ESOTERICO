@@ -1,0 +1,36 @@
+................./mnt/data/LABORATORIO_ESOTERICO_GITHUB/testes/teste_celular.py:158: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/data/LABORATORIO_ESOTERICO_GITHUB/INICIAR_CELULAR.bat' mode='r' encoding='utf-8'>
+  self.assertIn("--celular", open(os.path.join(RAIZ, "INICIAR_CELULAR.bat"), encoding="utf-8").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.s./mnt/data/LABORATORIO_ESOTERICO_GITHUB/testes/teste_celular.py:152: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/data/LABORATORIO_ESOTERICO_GITHUB/web/index.html' mode='r' encoding='utf-8'>
+  h = open(os.path.join(RAIZ, "web", "index.html"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./mnt/data/LABORATORIO_ESOTERICO_GITHUB/testes/teste_celular.py:148: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/data/LABORATORIO_ESOTERICO_GITHUB/web/manifest.json' mode='r' encoding='utf-8'>
+  m = json.load(open(os.path.join(RAIZ, "web", "manifest.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./mnt/data/LABORATORIO_ESOTERICO_GITHUB/testes/teste_celular.py:137: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/lab_cel_t_1fh42r2b/dados/CELULAR_ENDERECO.txt' mode='r' encoding='utf-8'>
+  txt = open(os.path.join(self.dados, "CELULAR_ENDERECO.txt"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.................................s......../mnt/data/LABORATORIO_ESOTERICO_GITHUB/testes/teste_lab.py:285: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp6bd3nruf/x.csv' mode='w' encoding='utf-8'>
+  open(ruim, "w", encoding="utf-8").write("concurso;d1;d2;d3;d4;d5;d6\n1;1;2;3;4;5;6\n3;1;2;3;4;5;6\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/LABORATORIO_ESOTERICO_GITHUB/testes/teste_lab.py:288: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp6bd3nruf/x.csv' mode='w' encoding='utf-8'>
+  open(ruim, "w", encoding="utf-8").write("concurso;d1;d2;d3;d4;d5;d6\n1;1;2;3;4;5;5\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./mnt/data/LABORATORIO_ESOTERICO_GITHUB/testes/teste_lab.py:261: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/lab_t_q_clcfql/mega_resultados.origem.json' mode='r' encoding='utf-8'>
+  meta = json.load(open(os.path.join(self.pasta, "mega_resultados.origem.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........................s......................s...............................<frozen codecs>:322: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa7ad253f10>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen codecs>:322: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa7ad253b50>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen codecs>:322: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa7ad2534c0>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen codecs>:322: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa7ad252e30>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<frozen codecs>:322: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fa7ad252f20>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...................ss............................
+----------------------------------------------------------------------
+Ran 193 tests in 76.077s
+
+OK (skipped=6)

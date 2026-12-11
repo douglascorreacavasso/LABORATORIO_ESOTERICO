@@ -1,0 +1,36 @@
+# V1.2.0 — nova rodada
+
+- Binomial estável em históricos extensos.
+- JSON HTTP estrito: duplicatas, números não finitos, UTF-8 inválido e profundidade excessiva.
+- Sessões móveis expiradas/revogáveis, limite global de tentativas, revalidação antes de chamadas.
+- Backup atômico, arquivos temporários exclusivos e gravação sem NaN.
+- Identificadores/sais maiores, validação explícita de selos.
+- Correção de associação de histórico durante troca de perfil e captura de sessões completas de pêndulo.
+- Melhoria de foco, toque e reflow; indicação correta de p-valor.
+- Nova bancada de 100 mil ciclos e inclusão no CI.
+
+# Histórico de alterações
+
+## 1.1.0 — revisão local
+- Preservação por inventário de 80 ações API, 12 abas e 28 módulos originais; inclusão de 2 ações, 1 aba e 3 módulos.
+- Runtime autônomo, janela incorporada WebView2, dados persistentes separados, acesso LAN opt-in com PIN e limitação de tentativas.
+- Fallbacks de treino, numerologia e grafo local; configuração das integrações externas.
+- Correções de privacidade e concorrência na biblioteca de sigilos, validação de propriedade de bloco, armazenamento atômico com backup e erro explícito na corrupção dupla.
+- Correções de variância zero, base ausente, datas incompletas, cache geométrico e casos extremos de atraso histórico.
+- Layout responsivo, navegação compacta, histórico móvel local, exportação e ícone derivado do símbolo visual existente.
+- Pipeline GitHub Actions, compilação PyInstaller, instalador Inno Setup, autoteste e 100 mil ciclos automatizados reprodutíveis.
+- Pendências: build/instalação reais Windows, teste visual em navegador/celular, dependências externas, validação de datas faltantes e auditorias adicionais de segurança.
+
+## 1.3.0 — Experimentos controlados
+- Nova aba e cinco ações de API, sem remoção das anteriores.
+- Plano e alvos selados antes da coleta; quatro modalidades, controle aleatório, resultado somente ao término, encerramento explícito sem inferência confirmatória.
+- Persistência SQLite isolada por perfil, restrição de um protocolo aberto e resposta idempotente.
+- Intervalo Wilson, p binomial unilateral, Brier binário, exportação JSON e instrução integrada; histórico móvel de resumos.
+- Oito testes novos, terceira bancada de 100 mil cenários e autoteste HTTP ampliado.
+- Homologação visual, EXE Windows, celular físico e regressão completa de contas permanecem pendentes nesta rodada.
+
+## 1.4.0 — Interface normal e ensino sob demanda
+- Tela operacional direta, dois atalhos no cabeçalho; ajuda legada preservada, acessível pelo catálogo e F1 redirecionado ao guia.
+- 13 guias por área, 12 tours (6 legados e 6 novos); catálogo separado com 13 aulas, 26 questões, 13 práticas e XP sem duplicação, revisão livre e progresso por perfil/dispositivo.
+- Cabeçalho responsivo, diálogo acessível por teclado, sem aviso de tutorial automático; correção de corrida e reposicionamento do tour.
+- 94 verificações de interface em cinco dimensões, via documento injetado no Chromium e ponte HTTP real; 8 testes do motor experimental. Não representa nova rodada de 100 mil ciclos nem homologação Windows.

@@ -1,0 +1,30 @@
+{
+  "arquivos_v11": 129,
+  "arquivos_v11_ausentes": [],
+  "alterados": [
+    ".github/workflows/windows.yml",
+    "CHANGELOG.md",
+    "README.md",
+    "SECURITY.md",
+    "instalador/LaboratorioEsoterico.iss",
+    "lab/__init__.py",
+    "lab/armazem.py",
+    "lab/estatistica.py",
+    "lab/pendulo_mesa.py",
+    "lab/treino_lab.py",
+    "lab/treino_local.py",
+    "runtime_local.py",
+    "web/app.js",
+    "web/historico_local.js",
+    "web/responsivo_v2.css"
+  ],
+  "acoes_v11": 82,
+  "acoes_v12": 82,
+  "acoes_ausentes": [],
+  "abas_v11": 13,
+  "abas_v12": 13,
+  "abas_ausentes": [],
+  "modulos_v11": 31,
+  "modulos_v12": 33,
+  "modulos_ausentes": []
+}

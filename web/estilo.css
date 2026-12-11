@@ -1,0 +1,200 @@
+/* LABORATÓRIO ESOTÉRICO (projeto 30) · Claude, 01/12/2026. Conforto visual do doug: fundo cinza-azulado, texto suave, cores pastel,
+   nada de neon, nada pisca, nada gira. Letra grande por padrão; o botão A+ aumenta mais dois passos. */
+:root{--a:#9fbbd8;--a2:#d9c9a0;--txt:#e9edf2;--sub:#aeb9c6;--vidro:rgba(255,255,255,.055);--borda:rgba(159,187,216,.26);
+ --fundo1:#1c2127;--fundo2:#252d37;--ok:#a9d6bd;--ruim:#e5b3b3;--meio:#e6d49b;--acaso:#c9b6e4;--marca:#8fb3d9}
+*{box-sizing:border-box}
+html{font-size:17px;background:#1c2127;min-height:100%}
+html:has(body.letra-1){font-size:20px}html:has(body.letra-2){font-size:23px}
+body{margin:0;min-height:100vh;font-family:'Segoe UI Variable','Segoe UI',sans-serif;color:var(--txt);
+ background:radial-gradient(1000px 600px at 10% 0%,rgba(159,187,216,.10),transparent 60%),linear-gradient(150deg,var(--fundo1),var(--fundo2));background-attachment:scroll}
+h1,h2,h3{font-family:Constantia,'Palatino Linotype',Georgia,serif;font-weight:500;color:var(--a2);margin:.2rem 0 .7rem}
+h2{font-size:1.4rem}h3{font-size:1.08rem}
+button,input,select,textarea{font:inherit;color:inherit}
+.fita{display:flex;align-items:center;gap:.3rem;padding:.4rem .8rem;background:rgba(255,255,255,.04);border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.fita nav{display:flex;gap:.2rem;flex-wrap:wrap;flex:1}
+.marca{display:flex;align-items:center;gap:.5rem;margin-right:.8rem;font-family:Constantia,Georgia,serif;font-size:1.2rem;color:var(--a2);white-space:nowrap}
+.marca i{font-style:normal;width:1.7rem;height:1.7rem;border-radius:.5rem;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--a2));color:#222a33}
+.b{padding:.5rem .75rem;border-radius:.6rem;border:0;background:none;color:var(--sub);cursor:pointer;font-size:.98rem}
+.b:hover{background:var(--vidro);color:#fff}.b.on{background:rgba(159,187,216,.16);color:#fff;box-shadow:inset 0 -2px 0 var(--a2)}
+.b:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--a2);outline-offset:2px}
+.letra{border:1px solid var(--borda);font-weight:700;color:var(--a2)}
+.selo{font-size:.85rem;padding:.25rem .6rem;border-radius:99px;border:1px solid var(--borda);color:var(--sub);margin-right:.4rem;white-space:nowrap}
+.selo.ok{color:var(--ok);border-color:rgba(169,214,189,.5)}
+.acaso{display:flex;gap:.6rem;align-items:center;padding:.35rem 1rem;background:rgba(201,182,228,.10);border-bottom:1px solid rgba(201,182,228,.28);font-size:.88rem;color:#d6cbe8}
+.acaso b{color:#e6dcf5}
+main{padding:1rem 1.2rem 3rem;max-width:1560px;margin:0 auto}
+.aba{display:none}.aba.on{display:block}
+.duas{display:grid;grid-template-columns:minmax(300px,390px) 1fr;gap:1rem;align-items:start}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+@media (max-width:1000px){.duas{grid-template-columns:1fr}}
+.vidro{background:var(--vidro);border:1px solid var(--borda);border-radius:1rem;box-shadow:0 8px 26px rgba(0,0,0,.2)}
+.painel{padding:1rem 1.2rem;margin-bottom:1rem}
+.form label{display:block;margin:.8rem 0 .3rem;color:var(--sub);font-size:.95rem}
+input,select,textarea{width:100%;padding:.55rem .7rem;border-radius:.6rem;border:1px solid var(--borda);background:rgba(8,12,18,.38)}
+select option{background:#27303b}
+.caixinha{display:flex!important;align-items:center;gap:.5rem}.caixinha input{width:auto}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1rem;border-radius:.7rem;border:0;cursor:pointer;font-weight:600;
+ background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 55%,var(--a2)));color:#1f2730;margin:.3rem .3rem .3rem 0}
+.btn.s{background:rgba(255,255,255,.07);border:1px solid var(--borda);color:var(--txt);font-weight:500}
+.btn.grande{width:100%;justify-content:center;padding:.8rem;font-size:1.08rem;margin-top:1rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.linha{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.linha.entre{justify-content:space-between}
+.linha select,.linha input{width:auto;min-width:9rem}
+.sub,.vazio{color:var(--sub)}.vazio{padding:2rem;text-align:center}
+.aviso{color:var(--sub);font-size:.9rem;border-left:3px solid var(--acaso);padding-left:.6rem;margin:.6rem 0}
+.numero{font-variant-numeric:tabular-nums}
+/* mesa */
+.palco{background:rgba(8,12,18,.35);border:1px solid var(--borda);border-radius:1rem;padding:.4rem;touch-action:none}
+.palco svg{width:100%;height:auto;display:block;user-select:none}
+.dz circle{fill:rgba(159,187,216,.10);stroke:rgba(159,187,216,.45);stroke-width:.003;cursor:pointer;transition:fill .12s}
+.dz text{fill:#dfe6ee;font-size:.027px;font-family:'Segoe UI',sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.dz:hover circle{fill:rgba(159,187,216,.24)}
+.dz.marc circle{fill:rgba(120,165,214,.85);stroke:#e1edf9;stroke-width:.006}
+.dz.marc text{fill:#10161d;font-weight:700}
+.dz.acertou circle{fill:rgba(169,214,189,.72);stroke:#e6f6ec;stroke-width:.006}
+.dz.acertou text{fill:#10201a;font-weight:700}
+.dz.alvo circle{stroke:var(--a2);stroke-width:.007;stroke-dasharray:.012 .008;fill:rgba(217,201,160,.18)}
+.dz.errou circle{fill:rgba(229,179,179,.30);stroke:rgba(229,179,179,.7)}
+.traco{fill:none;stroke:rgba(217,201,160,.55);stroke-width:.012;stroke-linecap:round;stroke-linejoin:round}
+.cx{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0}
+.cx .j{padding:.25rem .5rem;border-radius:.5rem;background:rgba(255,255,255,.05);border:1px solid var(--borda);font-size:.88rem;font-variant-numeric:tabular-nums}
+.ref{font-size:.88rem;margin:.1rem 0}.ref span{color:var(--sub);display:inline-block;min-width:6.2rem}
+.contador-m{font-size:1.5rem;font-variant-numeric:tabular-nums;color:var(--a2)}
+.impressao{font-family:Consolas,monospace;font-size:.9rem;color:var(--acaso);letter-spacing:.04em}
+.revelado{padding:.7rem .9rem;border-radius:.8rem;background:rgba(169,214,189,.10);border:1px solid rgba(169,214,189,.35);margin:.6rem 0}
+.revelado.mal{background:rgba(229,179,179,.08);border-color:rgba(229,179,179,.3)}
+.tabela{width:100%;border-collapse:collapse;font-size:.92rem}
+.tabela th,.tabela td{padding:.4rem .5rem;border-bottom:1px solid rgba(159,187,216,.14);text-align:left;font-variant-numeric:tabular-nums}
+.tabela th{color:var(--sub);font-weight:500}
+.serie{padding:.9rem 1.1rem;margin-bottom:1rem}
+.serie h3{margin:0 0 .3rem}
+.graf{width:100%;height:auto;display:block;margin-top:.5rem}
+.graf .lacaso{stroke:var(--acaso);stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.graf .faixa{fill:rgba(201,182,228,.14)}
+.graf .linhaserie{stroke:var(--marca);stroke-width:2;fill:none}
+.graf text{fill:var(--sub);font-size:11px}
+.graf .eixo{stroke:rgba(159,187,216,.3);stroke-width:1}
+.chip{display:inline-block;padding:.1rem .55rem;border-radius:99px;border:1px solid var(--borda);font-size:.82rem;color:var(--sub);margin-right:.3rem}
+.chip.ac{border-color:rgba(201,182,228,.5);color:#d9cdec}
+.toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:#2d3744;border:1px solid var(--borda);padding:.6rem 1rem;border-radius:.8rem;z-index:20;max-width:90vw}
+.toast.mal{border-color:rgba(229,179,179,.6)}
+.escondido{display:none!important}
+.simbolos{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.simbolo{padding:.6rem;border-radius:.8rem;border:1px solid var(--borda);background:rgba(255,255,255,.04);cursor:pointer;text-align:center}
+.simbolo.on{background:rgba(159,187,216,.25);border-color:var(--a)}
+.simbolo svg{width:100%;max-width:64px;height:auto}
+.simbolo svg *{fill:none;stroke:#dfe6ee;stroke-width:3}
+.numdado{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
+.dd{padding:.8rem 0;font-size:1.3rem;border-radius:.7rem;border:1px solid var(--borda);background:rgba(255,255,255,.04);cursor:pointer;text-align:center}
+.dd.on{background:rgba(159,187,216,.25);border-color:var(--a)}
+details{margin-top:.8rem}summary{cursor:pointer;color:var(--sub)}
+.bal{position:relative}
+.ajuda h3{margin-top:1.1rem}
+.ajuda li{margin:.4rem 0;line-height:1.5}
+kbd{background:rgba(255,255,255,.1);padding:.05rem .4rem;border-radius:.3rem;border:1px solid var(--borda);font-size:.85em}
+
+/* mesa no jeito da tela original */
+.mesa-grid{display:grid;grid-template-columns:74px minmax(560px,1fr) 390px;gap:1rem;align-items:start}
+@media (max-width:1250px){.mesa-grid{grid-template-columns:74px 1fr}.mesa-grid .lado{grid-column:1/-1}}
+.cores{display:flex;flex-direction:column;gap:.5rem;padding:.6rem .4rem;align-items:stretch}
+.vbtn{position:relative;display:block;width:100%;padding:.7rem .2rem;border-radius:.5rem;border:2px solid var(--borda);background:rgba(255,255,255,.06);color:var(--txt);font-size:.62rem;
+ font-weight:700;line-height:1.35;text-align:center;word-break:break-all;cursor:pointer;overflow:hidden}
+.vbtn.peq{padding:.35rem .2rem;font-weight:500}
+.vbtn.ativo{box-shadow:inset 0 0 0 2px var(--a2);background:rgba(217,201,160,.16)}
+.vbtn input[type=color]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;padding:0;border:0}
+.cartao rect{cursor:pointer}.cartao text{text-anchor:middle;dominant-baseline:central;pointer-events:none;font-family:Arial,sans-serif}
+.cartao:hover rect{filter:brightness(1.18)}
+.palco{border-radius:.7rem;padding:.3rem}
+.fmt{margin-top:.5rem}.fmt select{min-width:12rem}
+.rd{display:inline-flex;gap:.3rem;align-items:center;font-size:.9rem;white-space:nowrap}.rd input{width:auto}
+.sub-abas{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.5rem}
+.opc{padding:.45rem .7rem;border-radius:.6rem;border:1px solid var(--borda);background:rgba(255,255,255,.04);cursor:pointer;font-size:.9rem;color:var(--sub)}
+.opc.on{background:rgba(159,187,216,.22);color:#fff;border-color:var(--a)}
+.rot{display:block;margin:.7rem 0 .25rem;color:var(--sub);font-size:.92rem}
+.item{padding:.5rem .1rem;border-bottom:1px solid rgba(159,187,216,.14)}
+.item.jg{cursor:pointer}.item.jg:hover{background:var(--vidro)}
+.btn.peq{padding:.3rem .6rem;font-size:.85rem}
+
+.linha .rd input,.rd input[type=radio]{min-width:0;width:auto;margin:0}
+.fmt .rd{margin-right:.4rem}
+
+/* tour guiado (padrão comum dos programas): cores suaves, sem piscar */
+:root{--tour-bg:#e9edf2;--tour-fg:#1c2127;--tour-acc:#d9c9a0}
+#bTour{border:1px solid var(--borda);color:var(--a2)}
+
+/* mesas de sigilos e pêndulo (06/12): tons pastel, sem brilho e sem movimento */
+.sg-desenho,.pn-desenho{max-width:460px;margin:.4rem auto}
+.sg-desenho svg,.pn-desenho svg{width:100%;height:auto;display:block}
+.sg-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
+.sg-cartao{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.5rem;border-radius:.7rem;border:1px solid var(--borda);background:rgba(255,255,255,.03);color:var(--sub);font:inherit;cursor:pointer;text-align:center}
+.sg-cartao:hover{border-color:var(--a)}
+.sg-cartao span{display:block;width:100%}
+.sg-cartao svg{width:100%;height:auto;display:block}
+.sg-cartao small{font-size:.8rem}
+.pn-botoes{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+.pn-botoes .opc{min-width:3.2rem;min-height:2.6rem;font-size:1rem}
+.rolagem{overflow-x:auto}
+.caixinha input[type=checkbox],.caixinha input[type=radio]{min-width:0;width:auto;margin:0}
+@media (min-width:1251px){.fita{flex-wrap:wrap;row-gap:.1rem}.fita .marca{margin-right:auto}.fita nav{order:3;flex:1 0 100%}.fita nav .b{padding:.4rem .6rem;font-size:.95rem}}
+
+/* 06/12 noite (feedback do doug): miniaturas dos formatos, botão de expandir, jogos que só piscam */
+.minis{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;margin-top:.35rem;width:100%}
+.mini{padding:2px;border:1px solid var(--borda);border-radius:4px;background:rgba(255,255,255,.04);cursor:pointer;line-height:0;min-height:0;min-width:0;width:100%}
+.mini svg{width:100%;height:auto;display:block}.mini circle{fill:#9fb0c3}
+.mini:hover{border-color:#d9c9a0}.mini.on{border-color:#a9d6bd;background:rgba(169,214,189,.18)}.mini.on circle{fill:#a9d6bd}
+.mesa-grid.grande{grid-template-columns:74px 1fr}.mesa-grid.grande .lado{grid-column:1/-1}
+.mesa-grid.grande .palco svg{max-height:82vh;margin:0 auto}
+.pisca{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}.pisca .btn{min-width:2.4rem}
+#svgMesa .cartao rect{transition:fill .08s ease,stroke .08s ease}
+
+/* 06/12 noite: cartas Zener grandes, todas do mesmo tamanho, em fileira embaixo; o desenho tem a mesma caixa em todas */
+.zlayout{display:block}
+.zcartas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.5rem,1.6vw,1.2rem);margin:.8rem 0}
+.zcarta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;aspect-ratio:3/4;width:100%;min-width:0;padding:.6rem;
+  border:2px solid var(--borda);border-radius:.9rem;background:rgba(255,255,255,.05);color:#dfe8f2;cursor:pointer}
+.zcarta svg{width:72%;height:auto;aspect-ratio:1/1;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.zcarta .sub{font-size:1rem}
+.zcarta:hover{border-color:#d9c9a0}.zcarta.on{border-color:#a9d6bd;background:rgba(169,214,189,.16)}
+.zbaixo{align-items:flex-end;justify-content:space-between}.zbaixo select{min-width:6rem}
+
+.zcartas.zduas{grid-template-columns:repeat(2,minmax(0,12rem));justify-content:center}
+.pn-desenho.grande{max-width:860px}
+/* 07/12 sigilos motor 2.0 */
+.sg2campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.4rem .8rem;margin:.4rem 0}
+.sg2campos .sg2larga{grid-column:1/-1}
+.sg2grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.8rem;margin:.8rem 0}
+.sg2des svg,.sg2mini svg{width:100%;height:auto;display:block}
+.sg2card h3{margin:.1rem 0 .3rem}
+.sg2.anim polyline,.sg2.anim line{stroke-dasharray:1;stroke-dashoffset:1;animation:sg2t .45s ease forwards;animation-delay:calc(min(var(--d,0),160) * 22ms)}
+@keyframes sg2t{to{stroke-dashoffset:0}}
+.sg2linha{display:grid;grid-template-columns:minmax(160px,1.2fr) repeat(4,1fr);gap:.5rem;align-items:center;border-top:1px solid rgba(255,255,255,.08);padding:.5rem 0}
+.sg2lt{display:flex;flex-direction:column;gap:.2rem}
+.sg2c0{border-color:#a9d6bd}.sg2c1{border-color:#c9b2e0}.sg2c2{border-color:#e5c3a3}.sg2c3{border-color:#9fc6e0}.sg2c4{border-color:#e0b2c9}.sg2c5{border-color:#c9d69f}
+@media (max-width:700px){.sg2linha{grid-template-columns:1fr 1fr}.sg2lt{grid-column:1/-1}}
+
+/* aba Símbolos v2 (07/12) */
+.cb-fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.8rem}
+.cb-ficha{border:1px solid var(--borda,#3a4652);border-radius:10px;padding:.7rem .9rem;background:rgba(255,255,255,.02)}
+.cb-ficha h3{margin:.1rem 0 .4rem}
+.cb-ficha table.mini{width:100%;border-collapse:collapse;font-size:.92rem}
+.cb-ficha table.mini td{padding:.18rem .3rem;border-top:1px solid rgba(255,255,255,.06);vertical-align:top}
+.cb-ficha table.mini td:first-child{color:#aeb9c6;width:34%}
+.cb-des{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:flex-start;margin:.8rem 0}
+.cb-des figure{margin:0;max-width:440px;text-align:center}
+.cb-des figure svg{max-width:100%;height:auto}
+.cb-des figcaption{font-size:.88rem;color:#aeb9c6;margin-top:.3rem}
+.rn-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.7rem}
+.rn-ficha{display:flex;gap:.7rem;align-items:flex-start;border:1px solid var(--borda,#3a4652);border-radius:10px;padding:.6rem}
+.rn-svg svg{width:48px;height:64px}
+.ic-moedas{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+.ic-moedas p{flex-basis:100%;margin:.2rem 0}
+.ic-moeda{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;text-align:center;font-weight:700;line-height:1.1;animation:icgira .6s ease-out}
+.ic-moeda.cara{background:#d9c9a0;color:#2b2410}
+.ic-moeda.coroa{background:#7f8c99;color:#10161c}
+@keyframes icgira{from{transform:rotateY(540deg) scale(.6);opacity:.3}to{transform:none;opacity:1}}
+[data-chute].on{outline:2px solid #e8c77a}
+#aba-simbolos svg{max-width:100%;height:auto}
+.cb-lista{display:flex;flex-direction:column;font-size:.92rem}
+.cb-lin{display:grid;grid-template-columns:7.5rem 1fr;gap:.5rem;padding:.2rem 0;border-top:1px solid rgba(255,255,255,.07);line-height:1.35}
+.cb-k{color:#aeb9c6}
+.rn-svg svg{width:56px;height:74px}

@@ -1,0 +1,146 @@
+{
+  "modo": "DOM Chromium injetado + HTTP real via ponte; armazenamento em memória",
+  "janelas": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "checks": [
+        "abertura direta normal",
+        "dois botoes visiveis",
+        "sem aula na navegacao normal",
+        "cabecalho sem sobreposicao",
+        "guia 13 areas",
+        "guia contextual",
+        "rascunho intacto",
+        "aula separada 13 areas",
+        "dialogo dentro da tela",
+        "erro explica",
+        "pratica invalida rejeitada",
+        "80 XP",
+        "sem XP duplicado",
+        "retorno sem perder rascunho",
+        "progresso reaberto",
+        "F1 abre guia opcional",
+        "pratica mesa",
+        "pratica simples",
+        "pratica precisao",
+        "pratica condicoes",
+        "pratica contas",
+        "pratica simbolos",
+        "pratica sigilos",
+        "pratica pendulo",
+        "pratica blocos",
+        "pratica experimentos",
+        "pratica aprendizado",
+        "pratica historico-local",
+        "13 aulas completas e 1040 XP",
+        "sem erro JS"
+      ],
+      "erros": []
+    },
+    {
+      "viewport": [
+        1024,
+        680
+      ],
+      "checks": [
+        "abertura direta normal",
+        "dois botoes visiveis",
+        "sem aula na navegacao normal",
+        "cabecalho sem sobreposicao",
+        "guia 13 areas",
+        "guia contextual",
+        "rascunho intacto",
+        "aula separada 13 areas",
+        "dialogo dentro da tela",
+        "erro explica",
+        "pratica invalida rejeitada",
+        "80 XP",
+        "sem XP duplicado",
+        "retorno sem perder rascunho",
+        "progresso reaberto",
+        "sem erro JS"
+      ],
+      "erros": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": [
+        "abertura direta normal",
+        "dois botoes visiveis",
+        "sem aula na navegacao normal",
+        "cabecalho sem sobreposicao",
+        "guia 13 areas",
+        "guia contextual",
+        "rascunho intacto",
+        "aula separada 13 areas",
+        "dialogo dentro da tela",
+        "erro explica",
+        "pratica invalida rejeitada",
+        "80 XP",
+        "sem XP duplicado",
+        "retorno sem perder rascunho",
+        "progresso reaberto",
+        "sem erro JS"
+      ],
+      "erros": []
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "checks": [
+        "abertura direta normal",
+        "dois botoes visiveis",
+        "sem aula na navegacao normal",
+        "cabecalho sem sobreposicao",
+        "guia 13 areas",
+        "guia contextual",
+        "rascunho intacto",
+        "aula separada 13 areas",
+        "dialogo dentro da tela",
+        "erro explica",
+        "pratica invalida rejeitada",
+        "80 XP",
+        "sem XP duplicado",
+        "retorno sem perder rascunho",
+        "progresso reaberto",
+        "sem erro JS"
+      ],
+      "erros": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "checks": [
+        "abertura direta normal",
+        "dois botoes visiveis",
+        "sem aula na navegacao normal",
+        "cabecalho sem sobreposicao",
+        "guia 13 areas",
+        "guia contextual",
+        "rascunho intacto",
+        "aula separada 13 areas",
+        "dialogo dentro da tela",
+        "erro explica",
+        "pratica invalida rejeitada",
+        "80 XP",
+        "sem XP duplicado",
+        "retorno sem perder rascunho",
+        "progresso reaberto",
+        "sem erro JS"
+      ],
+      "erros": []
+    }
+  ],
+  "total": 94,
+  "ok": true
+}

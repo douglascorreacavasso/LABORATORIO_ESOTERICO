@@ -1,0 +1,68 @@
+{
+ "quando": "2026-12-07 07:04",
+ "fracao": 1.0,
+ "total_ciclos": 100000,
+ "total_falhas": 0,
+ "minutos": 56.3,
+ "categorias": {
+  "fusao_letras": {
+   "ciclos": 15000,
+   "falhas": 0,
+   "exemplos": [],
+   "segundos": 12.0
+  },
+  "monogramas_varias_palavras": {
+   "ciclos": 10000,
+   "falhas": 0,
+   "exemplos": [],
+   "segundos": 61.6
+  },
+  "roda_letras": {
+   "ciclos": 15000,
+   "falhas": 0,
+   "exemplos": [],
+   "segundos": 1.2
+  },
+  "conexoes": {
+   "ciclos": 10000,
+   "falhas": 0,
+   "exemplos": [],
+   "segundos": 6.7
+  },
+  "quadrados_planetarios": {
+   "ciclos": 15000,
+   "falhas": 0,
+   "exemplos": [],
+   "segundos": 3.0
+  },
+  "pontos_avancados": {
+   "ciclos": 15000,
+   "falhas": 0,
+   "exemplos": [],
+   "segundos": 305.1
+  },
+  "integracao_quatro_motores": {
+   "ciclos": 15000,
+   "falhas": 0,
+   "exemplos": [],
+   "segundos": 2593.3
+  },
+  "exportacao_reconstrucao": {
+   "ciclos": 5000,
+   "falhas": 0,
+   "exemplos": [],
+   "segundos": 396.1
+  }
+ },
+ "criterios": {
+  "matrizes_validas_pct": 100.0,
+  "sequencia_preservada_pct": 100.0,
+  "origem_preservada_pct": 100.0,
+  "cruzamentos_acidentais_no_otimizado": 0,
+  "elementos_cortados": 0,
+  "repetibilidade_pct": 100.0,
+  "tracos_redundantes": 0,
+  "reconstrucao_pct": 100.0,
+  "atribuicoes_religiosas_inventadas": 0
+ }
+}

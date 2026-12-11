@@ -1,0 +1,50 @@
+{
+ "gerado_em": "2026-12-06 17:41:49",
+ "sessoes_por_caso": 150,
+ "tentativas_por_sessao": 20,
+ "casos": {
+  "sim_nao:aleatorio": {
+   "posicoes": 3,
+   "acerto_medio": 0.334,
+   "acaso": 0.3333,
+   "testes_chamados_acima_do_acaso": 0.02,
+   "passou": true
+  },
+  "sim_nao:sempre_a_primeira": {
+   "posicoes": 3,
+   "acerto_medio": 0.3423,
+   "acaso": 0.3333,
+   "testes_chamados_acima_do_acaso": 0.0133,
+   "passou": true
+  },
+  "numeros_0a9:aleatorio": {
+   "posicoes": 10,
+   "acerto_medio": 0.1057,
+   "acaso": 0.1,
+   "testes_chamados_acima_do_acaso": 0.0667,
+   "passou": true
+  },
+  "numeros_0a9:sempre_a_primeira": {
+   "posicoes": 10,
+   "acerto_medio": 0.098,
+   "acaso": 0.1,
+   "testes_chamados_acima_do_acaso": 0.0333,
+   "passou": true
+  },
+  "alfabeto:aleatorio": {
+   "posicoes": 26,
+   "acerto_medio": 0.034,
+   "acaso": 0.0385,
+   "testes_chamados_acima_do_acaso": 0.0333,
+   "passou": true
+  },
+  "alfabeto:sempre_a_primeira": {
+   "posicoes": 26,
+   "acerto_medio": 0.035,
+   "acaso": 0.0385,
+   "testes_chamados_acima_do_acaso": 0.0667,
+   "passou": true
+  }
+ },
+ "tudo_passou": true
+}

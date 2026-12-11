@@ -1,0 +1,20 @@
+{
+  "ciclos": 100000,
+  "seed": 1302026,
+  "verificacoes": 900000,
+  "por_bancada": {
+    "ocultacao": 100000,
+    "primeira_resposta": 100000,
+    "idempotencia": 100000,
+    "rejeita_alteracao": 100000,
+    "rejeita_salto": 100000,
+    "sem_inferencia_parcial": 50000,
+    "selo": 100000,
+    "controle_e_calibracao": 100000,
+    "wilson_limites": 100000,
+    "binomial_referencia": 50000
+  },
+  "falhas": 0,
+  "segundos": 5.562,
+  "escopo": "propriedades do motor experimental; não são agentes de IA nem auditoria visual"
+}

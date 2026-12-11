@@ -1,0 +1,200 @@
+{
+ "gerado_em": "2026-12-07 05:58:30",
+ "janelas": [
+  {
+   "largura": 1440,
+   "altura": 900,
+   "tours": {
+    "principal": {
+     "passos": 12,
+     "problemas": []
+    },
+    "mesa": {
+     "passos": 14,
+     "problemas": []
+    },
+    "contas": {
+     "passos": 7,
+     "problemas": []
+    },
+    "simbolos": {
+     "passos": 7,
+     "problemas": []
+    },
+    "sigilos_mesa": {
+     "passos": 6,
+     "problemas": []
+    },
+    "pendulo": {
+     "passos": 6,
+     "problemas": []
+    }
+   },
+   "botoes_ok": true,
+   "erros_de_pagina": []
+  },
+  {
+   "largura": 1024,
+   "altura": 680,
+   "tours": {
+    "principal": {
+     "passos": 12,
+     "problemas": []
+    },
+    "mesa": {
+     "passos": 14,
+     "problemas": []
+    },
+    "contas": {
+     "passos": 7,
+     "problemas": []
+    },
+    "simbolos": {
+     "passos": 7,
+     "problemas": []
+    },
+    "sigilos_mesa": {
+     "passos": 6,
+     "problemas": []
+    },
+    "pendulo": {
+     "passos": 6,
+     "problemas": []
+    }
+   },
+   "botoes_ok": true,
+   "erros_de_pagina": []
+  },
+  {
+   "largura": 915,
+   "altura": 412,
+   "tours": {
+    "principal": {
+     "passos": 12,
+     "problemas": []
+    },
+    "mesa": {
+     "passos": 14,
+     "problemas": []
+    },
+    "contas": {
+     "passos": 7,
+     "problemas": []
+    },
+    "simbolos": {
+     "passos": 7,
+     "problemas": []
+    },
+    "sigilos_mesa": {
+     "passos": 6,
+     "problemas": []
+    },
+    "pendulo": {
+     "passos": 6,
+     "problemas": []
+    }
+   },
+   "botoes_ok": true,
+   "erros_de_pagina": []
+  },
+  {
+   "largura": 844,
+   "altura": 390,
+   "tours": {
+    "principal": {
+     "passos": 12,
+     "problemas": []
+    },
+    "mesa": {
+     "passos": 14,
+     "problemas": []
+    },
+    "contas": {
+     "passos": 7,
+     "problemas": []
+    },
+    "simbolos": {
+     "passos": 7,
+     "problemas": []
+    },
+    "sigilos_mesa": {
+     "passos": 6,
+     "problemas": []
+    },
+    "pendulo": {
+     "passos": 6,
+     "problemas": []
+    }
+   },
+   "botoes_ok": true,
+   "erros_de_pagina": []
+  },
+  {
+   "largura": 740,
+   "altura": 360,
+   "tours": {
+    "principal": {
+     "passos": 12,
+     "problemas": []
+    },
+    "mesa": {
+     "passos": 14,
+     "problemas": []
+    },
+    "contas": {
+     "passos": 7,
+     "problemas": []
+    },
+    "simbolos": {
+     "passos": 7,
+     "problemas": []
+    },
+    "sigilos_mesa": {
+     "passos": 6,
+     "problemas": []
+    },
+    "pendulo": {
+     "passos": 6,
+     "problemas": []
+    }
+   },
+   "botoes_ok": true,
+   "erros_de_pagina": []
+  },
+  {
+   "largura": 667,
+   "altura": 375,
+   "tours": {
+    "principal": {
+     "passos": 12,
+     "problemas": []
+    },
+    "mesa": {
+     "passos": 14,
+     "problemas": []
+    },
+    "contas": {
+     "passos": 7,
+     "problemas": []
+    },
+    "simbolos": {
+     "passos": 7,
+     "problemas": []
+    },
+    "sigilos_mesa": {
+     "passos": 6,
+     "problemas": []
+    },
+    "pendulo": {
+     "passos": 6,
+     "problemas": []
+    }
+   },
+   "botoes_ok": true,
+   "erros_de_pagina": []
+  }
+ ],
+ "falhas": [],
+ "tudo_passou": true,
+ "total_de_passos_conferidos": 312
+}

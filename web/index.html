@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Laboratório Esotérico · Treino de Números</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="celular_base.css">
+<link rel="stylesheet" href="celular.css">
+<link rel="stylesheet" href="responsivo_v2.css">
+<link rel="stylesheet" href="educacao.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1c2127">
+</head>
+<body>
+<header class="fita">
+  <div class="marca"><img src="icon.svg" alt=""><b>LABORATÓRIO ESOTÉRICO</b></div>
+  <nav id="abas">
+    <button class="b on" data-aba="inicio">Início</button>
+    <button class="b" data-aba="mesa">Mesa de marcação</button>
+    <button class="b" data-aba="simples">Zener e dado</button>
+    <button class="b" data-aba="precisao">Precisão</button>
+    <button class="b" data-aba="condicoes">Condições</button>
+    <button class="b" data-aba="contas">Banco de contas</button>
+    <button class="b" data-aba="simbolos">Símbolos</button>
+    <button class="b" data-aba="sigilos">Sigilos e pontos</button>
+    <button class="b" data-aba="pendulo">Pêndulo</button>
+    <button class="b" data-aba="blocos">Blocos feitos</button>
+    <button class="b" data-aba="experimentos">Experimentos</button>
+    <button class="b" data-aba="aprendizado">Aprendizado</button>
+    <button class="b" data-aba="historico-local">Histórico local</button>
+    <button class="b" data-aba="ajuda" hidden>Instrução (F1)</button>
+  </nav>
+  <div class="atalhos-educacao"><button class="b" id="bTour" title="Instruções opcionais e passo a passo (F1)" aria-haspopup="dialog">Como funciona?</button><button class="b" id="bAula" aria-haspopup="dialog" title="Aulas e exercícios opcionais">Modo aula</button></div>
+  <span id="selo" class="selo" title="Aprendizado em grafo (contrato GEP V1)">…</span>
+  <select id="perfil" title="Quem está à mesa" style="width:auto"></select>
+  <button class="b letra" id="bLetra" title="Letra maior ou menor">A+</button>
+</header>
+<div class="acaso"><b>Aviso do acaso:</b> <span id="avisoAcaso">Treino de percepção e de contas simbólicas. O resultado esperado, enquanto os dados não disserem o contrário, é igual ao acaso.</span></div>
+
+<main>
+  <section id="aba-inicio" class="aba on"></section>
+  <section id="aba-mesa" class="aba"></section>
+  <section id="aba-simples" class="aba"></section>
+  <section id="aba-precisao" class="aba"></section>
+  <section id="aba-condicoes" class="aba"></section>
+  <section id="aba-contas" class="aba"></section>
+  <section id="aba-simbolos" class="aba"></section>
+  <section id="aba-sigilos" class="aba"></section>
+  <section id="aba-pendulo" class="aba"></section>
+  <section id="aba-blocos" class="aba"></section>
+  <section id="aba-experimentos" class="aba"></section>
+  <section id="aba-aprendizado" class="aba"></section>
+  <section id="aba-historico-local" class="aba"></section>
+  <section id="aba-ajuda" class="aba"></section>
+</main>
+<script src="app.js"></script>
+<script src="mesa.js"></script>
+<script src="simbolos.js"></script>
+<script src="sigilos_mesa.js"></script>
+<script src="sigilos_v2.js"></script>
+<script src="simbolos_v2.js"></script>
+<script src="pendulo_mesa.js"></script>
+<script src="extra.js"></script>
+<script src="celular.js"></script>
+<script src="tour.js"></script>
+<script src="tour_lab.js"></script>
+<script src="experimentos.js"></script>
+<script src="historico_local.js"></script>
+<dialog id="labEducacao" aria-labelledby="eduTitulo"><div class="edu-top"><div><span class="edu-kicker">LABORATÓRIO ESOTÉRICO</span><h2 id="eduTitulo"></h2></div><button type="button" class="btn s" id="eduFechar">Voltar ao programa</button></div><div id="eduCorpo"></div></dialog>
+<script src="educacao_dados.js"></script>
+<script src="educacao.js"></script>
+</body>
+</html>

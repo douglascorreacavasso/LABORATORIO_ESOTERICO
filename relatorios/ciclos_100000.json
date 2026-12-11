@@ -1,0 +1,24 @@
+{
+  "tipo": "ciclos automatizados de invariantes; não são rodadas de agentes IA com edição por ciclo",
+  "seed": 20261211,
+  "ciclos_executados": 100000,
+  "verificacoes": 1002000,
+  "por_bancada": {
+    "probabilidade_normalizacao": 100000,
+    "probabilidade_media": 100000,
+    "probabilidade_caudas": 100000,
+    "ordem_mesa": 100000,
+    "regras_tecnicas": 100000,
+    "entrada_limites": 100000,
+    "entrada_adversarial": 100000,
+    "iching": 100000,
+    "selo_integridade": 100000,
+    "variancia_zero": 100000,
+    "geometria_mesa": 1000,
+    "svg_sigilos": 1000
+  },
+  "falhas": 0,
+  "amostras_falhas": [],
+  "duracao_segundos": 8.15,
+  "ok": true
+}

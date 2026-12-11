@@ -1,0 +1,17 @@
+{
+  "versao": "1.4.0",
+  "checks": {
+    "html": true,
+    "icone": true,
+    "manual": true,
+    "base": true,
+    "treino": true,
+    "sigilo": true,
+    "numerologia": true,
+    "grafo": true,
+    "experimento_oculto": true,
+    "experimento_concluido": true
+  },
+  "ok": true,
+  "ambiente": "posix"
+}

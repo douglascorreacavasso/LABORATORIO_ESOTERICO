@@ -1,0 +1,93 @@
+{
+ "gerado_em": "2026-12-01 12:28:47",
+ "origem_dos_dados": "simulacao_propria",
+ "cenarios": {
+  "1_chute_puro": {
+   "blocos": 10000,
+   "jogos_por_bloco": 20,
+   "m": 10,
+   "faixa95": [
+    13,
+    28
+   ],
+   "media_de_acertos": 20.019,
+   "esperado": 20.0,
+   "fracao_acima_da_faixa": 0.0173,
+   "fracao_abaixo_da_faixa": 0.0241,
+   "fracao_p_ate_5pct": 0.031,
+   "criterio": "fracao_acima_da_faixa <= 0,05",
+   "passou": true,
+   "segundos": 1.5
+  },
+  "2_recortes_BH": {
+   "sessoes": 6000,
+   "recortes_por_sessao": 14,
+   "jogos_por_recorte": 30,
+   "achou_algo_especial_sem_correcao": 0.4488,
+   "achou_algo_especial_com_BH": 0.0463,
+   "teoria_sem_correcao_se_continuo": 0.5123,
+   "criterio": "com BH <= 0,05; sem correção deve mostrar o perigo (bem acima de 0,05)",
+   "passou": true,
+   "segundos": 17.4
+  },
+  "3_efeito_injetado": {
+   "repeticoes": 1000,
+   "jogos": 100,
+   "m": 10,
+   "efeito_medido_por_jogo": 0.296,
+   "faixa95": [
+    83,
+    117
+   ],
+   "detectado": 0.903,
+   "criterio": "detectado >= 0,80",
+   "passou": true,
+   "segundos": 0.7
+  },
+  "4_espiar_e_parar": {
+   "repeticoes": 1500,
+   "ate_jogos": 200,
+   "olhando_a_cada_jogo_e_parando_quando_p_ate_5pct": 0.21,
+   "n_fixo_no_contrato": 0.0433,
+   "leitura": "espiar e parar infla o falso positivo; por isso o n do bloco é fixado antes e blocos incompletos continuam contando",
+   "passou": true,
+   "segundos": 8.3
+  },
+  "5_motor_real": {
+   "blocos": 300,
+   "jogos": 6000,
+   "acima_da_faixa": 4,
+   "fracao": 0.0133,
+   "series": [
+    {
+     "serie": "dezenas|sistema|m10",
+     "n": 3000,
+     "media_por_jogo": 1.015,
+     "leitura": "Dentro da faixa do acaso: por enquanto, igual a chutar."
+    },
+    {
+     "serie": "dezenas|passado|m10",
+     "n": 3000,
+     "media_por_jogo": 0.984,
+     "leitura": "Dentro da faixa do acaso: por enquanto, igual a chutar."
+    }
+   ],
+   "passou": true,
+   "segundos": 391.5
+  },
+  "6_condicoes_sugestoes": {
+   "conjuntos_sem_efeito": 1000,
+   "com_sugestao_sem_efeito": 0.001,
+   "conjuntos_com_efeito": 300,
+   "efeito_injetado": "formato hexagonal, +0,5 por jogo em metade dos jogos, 3000 jogos",
+   "achou_o_formato_certo": 0.9867,
+   "sugeriu_outro_recorte_alem": 0.0533,
+   "criterio": "sem efeito <= 0,08; com efeito >= 0,80",
+   "passou": true,
+   "sessoes": 1300,
+   "segundos": 47.3
+  }
+ },
+ "tudo_passou": true,
+ "total_de_cenarios_simulados": 20100
+}

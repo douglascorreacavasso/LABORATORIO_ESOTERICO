@@ -1,0 +1,29 @@
+{
+  "acoes": {
+    "original": 80,
+    "atual": 82,
+    "ausentes": [],
+    "novos": [
+      "celular_desligar",
+      "celular_ligar"
+    ]
+  },
+  "abas": {
+    "original": 12,
+    "atual": 13,
+    "ausentes": [],
+    "novos": [
+      "historico-local"
+    ]
+  },
+  "modulos": {
+    "original": 28,
+    "atual": 31,
+    "ausentes": [],
+    "novos": [
+      "grafo_local.py",
+      "numerologia_local.py",
+      "treino_local.py"
+    ]
+  }
+}

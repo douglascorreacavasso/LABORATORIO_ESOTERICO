@@ -1,0 +1,2 @@
+# Apenas o desktop Windows necessita desta dependência. O servidor e motores usam stdlib.
+pywebview>=5.4,<7

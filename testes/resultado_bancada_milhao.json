@@ -1,0 +1,59 @@
+{
+ "gerado_em": "2026-12-01 12:29:49",
+ "origem_dos_dados": "simulacao_propria",
+ "cenarios": {
+  "1_chute_puro": {
+   "blocos": 1000000,
+   "jogos_por_bloco": 20,
+   "m": 10,
+   "faixa95": [
+    13,
+    28
+   ],
+   "media_de_acertos": 20.006,
+   "esperado": 20.0,
+   "fracao_acima_da_faixa": 0.0178,
+   "fracao_abaixo_da_faixa": 0.0225,
+   "fracao_p_ate_5pct": 0.031,
+   "criterio": "fracao_acima_da_faixa <= 0,05",
+   "passou": true,
+   "segundos": 139.9
+  },
+  "2_recortes_BH": {
+   "sessoes": 100000,
+   "recortes_por_sessao": 14,
+   "jogos_por_recorte": 30,
+   "achou_algo_especial_sem_correcao": 0.4415,
+   "achou_algo_especial_com_BH": 0.0464,
+   "teoria_sem_correcao_se_continuo": 0.5123,
+   "criterio": "com BH <= 0,05; sem correção deve mostrar o perigo (bem acima de 0,05)",
+   "passou": true,
+   "segundos": 276.2
+  },
+  "3_efeito_injetado": {
+   "repeticoes": 100000,
+   "jogos": 100,
+   "m": 10,
+   "efeito_medido_por_jogo": 0.3,
+   "faixa95": [
+    83,
+    117
+   ],
+   "detectado": 0.8993,
+   "criterio": "detectado >= 0,80",
+   "passou": true,
+   "segundos": 65.6
+  },
+  "4_espiar_e_parar": {
+   "repeticoes": 20000,
+   "ate_jogos": 200,
+   "olhando_a_cada_jogo_e_parando_quando_p_ate_5pct": 0.2017,
+   "n_fixo_no_contrato": 0.0492,
+   "leitura": "espiar e parar infla o falso positivo; por isso o n do bloco é fixado antes e blocos incompletos continuam contando",
+   "passou": true,
+   "segundos": 70.1
+  }
+ },
+ "tudo_passou": true,
+ "total_de_cenarios_simulados": 1220000
+}
