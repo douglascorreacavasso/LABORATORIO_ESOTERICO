@@ -62,3 +62,6 @@ RC5: pesquise pelo nome de um controle e use Mostrar na tela para começar diret
 
 ## RC6 — Gráficos / Charts
 No catálogo do pêndulo, selecione uma das oito famílias. Em inglês, nomes, instruções, fontes e setores dos gráficos prontos aparecem traduzidos, inclusive no SVG baixado. Os gráficos personalizados mantêm os rótulos digitados. A língua não muda o número de posições nem a chance de acerto. / Select a chart from one of eight families. In English, built-in chart names, instructions, sources and sectors are localized, including downloaded SVG files. Custom charts retain entered labels. Language does not change position count or chance probability. A legibilidade de todos os SVGs ainda requer homologação visual. / All SVGs still require visual validation.
+
+## RC7 — Sigilos / Sigils
+Em inglês, os títulos das receitas, moldes e camadas e as etapas catalogadas aparecem traduzidos. A frase usada para gerar o desenho continua intacta, pois a troca de letras alteraria o resultado. O JSON conserva os dados originais. / In English, procedure, template and layer titles and catalogued steps are translated. The generating phrase remains intact because changing letters would change the design. JSON retains the original data.
