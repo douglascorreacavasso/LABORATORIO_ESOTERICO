@@ -184,3 +184,70 @@ aprendizado:[
 ['#hlLimpar','Limpar cópia|Clear copy','Remove apenas a cópia do perfil neste navegador, após confirmação.|Removes only this profile’s copy in this browser, after confirmation.'],
 ['#hlSair','Sair|Sign out','No telefone, revoga a sessão móvel; exige novo PIN para entrar.|On the phone, revokes the mobile session; a new PIN is required to enter.']]
 };
+
+// Supplementary coverage for conditional and generated controls discovered in the source audit.
+Object.entries({
+ inicio:[
+ ['#navCompacta','Menu compacto|Compact menu','Escolha qualquer área no celular; o menu substitui as abas largas.|Choose any area on mobile; this menu replaces the wide tabs.'],
+ ['#abas','Abas|Tabs','Clique na área desejada para trabalhar diretamente, sem aulas obrigatórias.|Select the desired area to work directly, without mandatory lessons.'],
+ ['#bContinuarS','Retomar Zener/dado|Resume Zener/die','Continua o bloco simples que já está aberto.|Resumes the simple block already open.']],
+ mesa:[
+ ['#bIr','Ir ao início|Go to Home','Sem bloco ativo, abra a configuração do próximo bloco.|Without an active block, open the next block setup.','treino'],
+ ['#ladoCorpo [data-pj]','Jogo anterior|Previous draw','Exibe um dos jogos de referência na matriz, sem alterar o alvo.|Displays one reference draw on the board without changing the target.','treino'],
+ ['#sCansFim','Cansaço final|Final fatigue','Informe a condição após concluir o bloco.|Enter your condition after completing the block.','treino'],
+ ['#bFechar','Fechar completo|Close completed block','Finaliza o bloco após todas as tentativas e mostra o resultado.|Finalizes the block after all attempts and shows results.','treino'],
+ ['#sCansFim2','Condição ao interromper|Condition on interruption','Registre a condição ao encerrar antes do planejado.|Record your condition when ending before the planned count.','treino'],
+ ['#listaT [data-ab]','Abrir técnica|Open technique','Carrega os números da técnica salva na matriz.|Loads saved technique numbers on the board.','tecnica'],
+ ['#listaT [data-ar]','Arquivar técnica|Archive technique','Retira a técnica da lista ativa; use apenas quando desejar.|Removes the technique from the active list; use only when intended.','tecnica'],
+ ['#listaC [data-arq]','Arquivar chute|Archive guess','Arquiva o item; não altera o registro selado.|Archives the item; does not alter its sealed record.','chute'],
+ ['#ladoCorpo [data-d]','Jogo individual|Individual draw','Exibe apenas o jogo escolhido na matriz.|Displays only the selected draw on the board.','jogos']],
+ simples:[
+ ['#aba-simples [data-v]','Resposta|Response','Escolha o símbolo ou número da tentativa atual antes de selar.|Choose the current attempt’s symbol or number before sealing.'],
+ ['#zCansFim2','Cansaço ao interromper|Fatigue on interruption','Informe a condição final do bloco incompleto.|Enter the final condition of the incomplete block.']],
+ contas:[['#nmPart','Partículas do nome|Name particles','Define se partículas como da, de, do e e entram no cálculo.|Controls whether name particles such as da, de, do and e count in the calculation.']],
+ simbolos:[['#aba-simbolos [data-chute]','Escolher linha|Choose line','Escolha linha inteira, partida ou sem palpite antes das moedas.|Choose solid, broken or no guess before the coin toss.','iching']],
+ sigilos:[
+ ['#s2Fin','Intenção pronta|Preset intention','Escolha uma intenção de exemplo ou Escrever a minha para usar uma frase própria.|Choose a preset or Write my own to use a custom phrase.','criar'],
+ ['#s2Modo','Segmentação|Segmentation','Compare conceitos semânticos, palavras literais ou a composição combinada.|Compare semantic concepts, literal words or combined composition.','criar'],
+ ['#s2Comp','Complexidade|Complexity','Ajuste a densidade visual do desenho; isso não altera o valor espiritual comprovado.|Adjust visual density; this does not establish spiritual effectiveness.','criar'],
+ ['#s2Rec','Receita|Procedure','Selecione a regra de composição integrada ou use a associada à intenção.|Select the integrated composition procedure or use the intention default.','criar'],
+ ['#s2Mol','Molde|Template','Escolha a estrutura geométrica externa que organiza os módulos.|Choose the outer geometric structure organizing the modules.','criar'],
+ ['#s2Pla','Planeta|Planet','Escolha o quadrado planetário tradicional que fornece a matriz.|Choose the traditional planetary square that provides the matrix.','criar'],
+ ['#s2Cont','Contorno|Outline','Escolha círculo, onda ou padrão da intenção.|Choose circle, wave or intention default.','criar'],
+ ['#s2Nuc','Núcleo|Core','Escolha automático, letra-síntese ou monograma principal.|Choose automatic, synthesis letter or main monogram.','criar'],
+ ['#s2Geo','Geometria|Geometry','Escolha a geometria associada à intenção ou à redução simbólica da frase.|Choose geometry associated with intention or symbolic phrase reduction.','criar'],
+ ['#s2Var','Variações|Variations','Selecione 1, 3, 5 ou 10 candidatos a avaliar pela composição gráfica.|Select 1, 3, 5 or 10 candidates to evaluate visually.','criar'],
+ ['#s2Roda','Padrão da roda|Wheel pattern','Escolha a disposição das letras no método de roda.|Choose letter arrangement in the wheel method.','criar'],
+ ['#s2Qp','Receita do quadrado|Square procedure','Selecione o método de percurso do quadrado planetário.|Select the planetary-square path method.','criar'],
+ ['.s2Mot','Motores da composição|Composition engines','Marque ao menos um motor que contribui para a composição integrada.|Select at least one engine contributing to integrated composition.','criar'],
+ ['#s2Res [data-rec]','Ver receita|View procedure','Abre a sequência de construção do candidato correspondente.|Opens the construction sequence of the corresponding candidate.','criar'],
+ ['#s2Res [data-cams]','Ver camadas|View layers','Mostra os controles de visibilidade das camadas.|Shows layer visibility controls.','criar'],
+ ['#s2Res [data-cam]','Visibilidade|Visibility','Marque ou desmarque uma camada para inspecioná-la; o resultado salvo não muda.|Toggle a layer to inspect it; the saved result does not change.','criar'],
+ ['#s2Res [data-anim]','Animação|Animation','Reproduz a construção por etapas.|Plays the construction in stages.','criar'],
+ ['#s2Res [data-bx="svg"]','Baixar colorido|Download color','Exporta o candidato atual em SVG colorido.|Exports the current candidate as color SVG.','criar'],
+ ['#s2Res [data-bx="svg_mono"]','Impressão|Print version','Exporta o candidato em versão monocromática para impressão.|Exports the candidate in monochrome for printing.','criar'],
+ ['#sgmFin','Intenção legada|Legacy intention','Escolha o exemplo de intenção do motor antigo.|Choose the legacy engine’s intention example.','v1'],
+ ['#sgmSem','Simetria|Symmetry','Ajuste a opção de simetria do método quando disponível.|Adjust the method’s symmetry setting when available.','v1'],
+ ['#sgmOutra','Outra variação|Another variation','Avança para outra variação do desenho.|Moves to another drawing variation.','v1'],
+ ['#sgmVog','Vogais|Vowels','Escolha se as vogais são retiradas da construção.|Choose whether vowels are removed from the construction.','v1'],
+ ['#sgmPla','Planeta legado|Legacy planet','Selecione o quadrado planetário do motor antigo.|Select the legacy engine’s planetary square.','v1'],
+ ['#sgmLin','Linha do ponto|Drawing line','Escolha o estilo de linha do ponto riscado.|Choose the ritual drawing line style.','v1'],
+ ['#sgmNome','Nome na biblioteca|Library name','Identifique o desenho que será guardado.|Name the drawing to be saved.','v1'],
+ ['#sgmEsc','Ocultar frase|Hide phrase','Marque para ocultar a frase na listagem da biblioteca.|Select to hide the phrase in the library listing.','v1'],
+ ['#sgmSalvar','Guardar|Save','Guarda o desenho e parâmetros no perfil.|Stores the drawing and parameters in the profile.','v1'],
+ ['#sgmBaixaE','SVG escuro|Dark SVG','Baixa a versão de fundo escuro.|Downloads the dark-background version.','v1'],
+ ['#sgmBaixaC','SVG claro|Light SVG','Baixa a versão adequada para impressão.|Downloads the print-friendly version.','v1'],
+ ['#sgmCorpo [data-ver]','Abrir salvo|Open saved','Abre um desenho guardado para consulta.|Opens a saved drawing for review.','biblioteca'],
+ ['#sgmCorpo [data-arq]','Arquivar desenho|Archive drawing','Retira o item da biblioteca ativa.|Removes the item from the active library.','biblioteca']],
+ pendulo:[
+ ['#pnmCorpo [data-g]','Escolher gráfico|Choose chart','Escolha um modelo para visualizar suas posições.|Choose a model to preview its positions.','graficos'],
+ ['#pmCont','Contorno|Outline','Configure o contorno do gráfico quando a opção estiver disponível.|Configure the chart outline when the option is available.','montar'],
+ ['#pnmCorpo [data-arq]','Arquivar gráfico|Archive chart','Arquiva um gráfico personalizado da lista ativa.|Archives a custom chart from the active list.','montar'],
+ ['#pnmCorpo [data-p]','Escolher posição|Choose position','Selecione seu palpite antes de selar.|Select your guess before sealing.','teste']],
+ experimentos:[
+ ['#aba-experimentos [data-exp]','Abrir experimento|Open experiment','Selecione um registro para consultar ou retomar se ainda aberto.|Select a record to review or resume if still open.'],
+ ['#expAtivo [data-escolha]','Escolher resposta|Choose response','Clique na opção escolhida; a resposta é registrada sem revelar o alvo.|Select your option; the answer is recorded without revealing the target.']],
+ 'historico-local':[
+ ['#alternarCelular','Ativar ou desligar|Enable or disable','No diálogo Celular, ative o PIN ou desligue o acesso para revogar sessões.|In the Mobile dialog, enable the PIN or disable access to revoke sessions.'],
+ ['#celularFechar','Fechar diálogo|Close dialog','Volta à tela anterior sem apagar o rascunho de trabalho.|Returns to the previous screen without deleting the work draft.']]
+}).forEach(([id,steps])=>window.LabControlGuides[id].push(...steps));
