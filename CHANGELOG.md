@@ -1,3 +1,10 @@
+# V1.6.0 RC5 — tradução e guias (não homologado)
+
+- Tradução dos textos originais de 64 hexagramas, 24 runas e oito trigramas; tradução de mensagens dinâmicas e opções sem alteração dos valores internos.
+- 245 instruções, pesquisa e salto direto para o controle; ampliação da orientação de resultados e estados condicionais.
+- Manual histórico em inglês (14 capítulos e 20 legendas) em Markdown, original Word preservado.
+- Evidência RC4: Windows e navegador aprovados, macOS reprovado. RC5 aguardando testes. Sem release final.
+
 # V1.6.0 RC4 — 11/12/2026 (não homologado)
 
 - Seletor PT-BR/EN persistente; 377 rótulos e 86 textos fixos catalogados, autenticação móvel e ensino bilíngues.
