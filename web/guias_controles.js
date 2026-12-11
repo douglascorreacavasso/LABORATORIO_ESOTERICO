@@ -433,3 +433,42 @@ window.LabControlGuides.pendulo.push(...[
     "graficos"
   ]
 ]);
+
+window.LabControlGuides.sigilos.push(...[
+  [
+    "#s2Res [data-col=\"letras_condensadas\"]",
+    "Letras condensadas|Condensed letters",
+    "Abra Ver receita e confira as letras que restaram, as fusões e o monograma. A frase original permanece no idioma digitado.|Open View procedure and inspect retained letters, fusions and the monogram. The original phrase remains in the entered language.",
+    "criar"
+  ],
+  [
+    "#s2Res [data-col=\"roda_de_letras\"]",
+    "Roda de letras|Letter wheel",
+    "Acompanhe a sequência de letras, os retornos ao mesmo nó e os laços; use Animar para ver a ordem dos traços.|Follow letter sequence, repeated nodes and loops; use Animate to inspect stroke order.",
+    "criar"
+  ],
+  [
+    "#s2Res [data-col=\"quadrado_planetario\"]",
+    "Quadrado planetário|Planetary square",
+    "Confira a conversão das letras, o percurso e a soma da matriz; mudar a tradução não muda a matriz.|Inspect letter conversion, path and matrix sum; changing language does not change the matrix.",
+    "criar"
+  ],
+  [
+    "#s2Res [data-col=\"composicao_integrada\"]",
+    "Composição integrada|Integrated composition",
+    "Leia as etapas de contorno, núcleo, módulos, conexões e terminações. Compare Q e penalidade P como indicadores gráficos, não espirituais.|Read outline, core, modules, connections and endpoints. Compare Q and penalty P as drawing metrics, not spiritual measures.",
+    "criar"
+  ],
+  [
+    "#s2Res details",
+    "Módulos e matrizes|Modules and matrices",
+    "Abra os detalhes para conferir as matrizes e exportar JSON; o arquivo conserva as chaves e dados originais para reprodução.|Open details to inspect matrices and export JSON; the file retains original keys and data for reproduction.",
+    "criar"
+  ],
+  [
+    "#sgmOpcoes .sgmEl",
+    "Elementos manuais|Manual elements",
+    "No motor antigo selecione Estudo de ponto riscado e abra os elementos. As formas são estudos de composição, não reprodução de ritual.|In the legacy engine choose Study of ponto riscado and open the elements. Shapes are composition studies, not reproductions of ritual.",
+    "v1"
+  ]
+]);
