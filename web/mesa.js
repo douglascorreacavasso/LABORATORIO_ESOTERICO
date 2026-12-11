@@ -23,7 +23,7 @@ async function renderMesa() {
   S.mesa = await api('mesa', { formato: S.formato, ordem: S.ordem, semente: 1 });
   const orig = I.formatos_originais || [];
   if (!M.mini) { try { M.mini = (await api('formatos')).miniaturas; } catch (e) { M.mini = {}; } }
-  const minis = Object.keys(I.formatos).map(k => `<button type="button" class="mini ${k === S.formato ? 'on' : ''}" data-f="${k}" title="${esc(I.formatos[k])}" aria-label="${esc(I.formatos[k])}">${miniSvg(k)}</button>`).join('');
+  const minis = Object.keys(I.formatos).map(k => `<button type="button" class="mini ${k === S.formato ? 'on' : ''}" data-f="${k}" title="${esc(labText(I.formatos[k]))}" aria-label="${esc(labText(I.formatos[k]))}">${miniSvg(k)}</button>`).join('');
   el.innerHTML = `<div class="mesa-grid ${M.grande ? 'grande' : ''}">
     <aside class="cores vidro">
       <label class="vbtn" id="lMarc" style="background:${M.cor.marc};color:${corTexto(M.cor.marc)}" title="Cor da marcação">M A R C A Ç Ã O<input type="color" id="cMarc" value="${M.cor.marc}"></label>
@@ -37,8 +37,8 @@ async function renderMesa() {
       <div class="vidro painel"><div class="linha entre"><h3>Matriz de Números <span class="sub" id="chipModo"></span></h3><button type="button" class="btn s peq" id="bExpandir" title="Aumentar ou diminuir a área da matriz" aria-pressed="${M.grande ? 'true' : 'false'}">${M.grande ? '⤡ Diminuir' : '⤢ Expandir'}</button></div>
         <div class="palco" id="palco" style="background:${M.cor.fundo}"><svg id="svgMesa" viewBox="0 0 ${S.mesa.largura} ${S.mesa.altura}" role="img" aria-label="Matriz com as 60 dezenas"></svg></div>
         <div class="linha fmt"><span class="sub">Formato:</span>
-          <select id="sFormato" title="Todos os formatos">${Object.entries(I.formatos).map(([k, v]) => `<option value="${k}" ${k === S.formato ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
-        <div class="linha fmt"><span class="sub">Ordem das dezenas:</span><select id="sOrdem">${Object.entries(I.ordens).map(([k, v]) => `<option value="${k}" ${k === S.ordem ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>
+          <select id="sFormato" title="Todos os formatos">${Object.entries(I.formatos).map(([k, v]) => `<option value="${k}" ${k === S.formato ? 'selected' : ''}>${esc(labText(v))}</option>`).join('')}</select></div>
+        <div class="linha fmt"><span class="sub">Ordem das dezenas:</span><select id="sOrdem">${Object.entries(I.ordens).map(([k, v]) => `<option value="${k}" ${k === S.ordem ? 'selected' : ''}>${esc(labText(v))}</option>`).join('')}</select>
           <span id="grupoTam" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:.4rem"><span class="sub">Tamanho dos números:</span>${['P', 'M', 'G'].map(t => `<label class="rd"><input type="radio" name="tam" value="${t}" ${M.tam === t ? 'checked' : ''}> ${t}</label>`).join('')}</span></div>
         <div class="linha fmt"><span class="sub">Acender os 10 últimos jogos:</span><input type="range" id="vel" min="0.04" max="2" step="0.01" value="${M.vel || 0.8}" style="width:9rem"><span class="sub" id="velTxt">${velTxt(M.vel || 0.8)}</span>
           <button class="btn s" id="bPlay">▶ Reproduzir</button><span class="sub" id="playTxt"></span></div>
@@ -58,7 +58,7 @@ async function renderMesa() {
   $('#cLinha').oninput = e => { M.cor.linha = e.target.value; $('#bLinha').style.borderColor = M.cor.linha; };
   $('#cFundo').oninput = e => { M.cor.fundo = e.target.value; $('#palco').style.background = M.cor.fundo; desenharMesa(); };
   $('#bLinha').onclick = () => { M.modoLinha = !M.modoLinha; toast(M.modoLinha ? 'Modo linha: arraste na matriz para desenhar uma linha reta.' : 'Modo linha desligado.'); $('#bLinha').classList.toggle('ativo', M.modoLinha); $('#bLinha').textContent = M.modoLinha ? 'L I N H A (ativo)' : 'L I N H A'; ligarDesenho($('#svgMesa')); };
-  $('#bLimpar').onclick = () => { if (!M.marc.length && !M.linhas.length || confirm('Limpar todas as marcações e linhas?')) { M.marc = []; M.cliques = []; M.linhas = []; M.tClique = null; desenharMesa(); atualizaMarcas(); } };
+  $('#bLimpar').onclick = () => { if (!M.marc.length && !M.linhas.length || confirm(labText('Limpar todas as marcações e linhas?'))) { M.marc = []; M.cliques = []; M.linhas = []; M.tClique = null; desenharMesa(); atualizaMarcas(); } };
   $('#vel').oninput = e => { M.vel = +e.target.value; $('#velTxt').textContent = velTxt(M.vel); };
   $('#bPlay').onclick = tentar(reproduzir);
   $$('#subL .opc').forEach(b => b.onclick = () => { M.lado = b.dataset.l; M.ladoEscolhido = true; $$('#subL .opc').forEach(x => x.classList.toggle('on', x === b)); renderLado(); });
@@ -190,14 +190,14 @@ function ladoTreino(el) {
   const B = S.bloco, I = S.inicio, t = tentAtual(), rev = S.revelado, fim = B && !t && !rev && B.estado === 'aberto' || (B && B.estado === 'completo_aguardando_cansaco' && !rev);
   if (!B) { el.innerHTML = `<h3>Treino selado</h3><p class="sub">Nenhum bloco aberto. No treino, o programa tranca um jogo antes e compara com o que você marcar, contra o acaso.</p><button class="btn" id="bIr">Começar um bloco</button>`; $('#bIr').onclick = () => irPara('inicio'); return; }
   const refs = (B.referencia || []).length ? `<div class="pisca">${(B.referencia || []).map((j, i) => `<button type="button" class="btn s peq" data-pj="${j.dezenas.join(',')}" title="Acender este jogo na matriz">${i + 1}</button>`).join('')}</div><p class="sub">Toque num número para ele piscar na matriz.</p>` : '';
-  el.innerHTML = `<div class="linha entre"><h3>Jogo ${rev ? rev.n : (t ? t.n : B.tamanho)} de ${B.tamanho}</h3><span class="chip">${esc(B.modo_nome)}</span></div>
+  el.innerHTML = `<div class="linha entre"><h3>Jogo ${rev ? rev.n : (t ? t.n : B.tamanho)} de ${B.tamanho}</h3><span class="chip">${esc(labText(B.modo_nome))}</span></div>
     ${t && !rev ? `<p class="sub">Alvo trancado. Impressão: <span class="impressao">${esc(t.impressao)}</span></p>` : ''}
     <div class="linha"><span class="contador-m numero" id="cM">${rev ? rev.tentativa.palpite.length : M.marc.length}</span><span class="sub">de ${B.m} dezenas marcadas</span></div>
     ${t && !rev ? `<label class="rot">Confiança (1 a 5)</label><select id="sConf">${[1, 2, 3, 4, 5].map(n => `<option ${n === 3 ? 'selected' : ''}>${n}</option>`).join('')}</select><label class="rot">Anotação (opcional)</label><input id="sNota" maxlength="300">
       <div class="linha"><button class="btn" id="bSelar" disabled>Selar e revelar</button><button class="btn s" id="bPausa">Pausar</button></div><p class="aviso">Depois de selar não dá para trocar.</p>` : ''}
     ${rev ? painelRevelado(rev, B) : ''}
-    ${fim ? `<h3>Bloco completo</h3><p>Como você está agora?</p><select id="sCansFim">${I.cansaco.map(c => `<option>${c}</option>`).join('')}</select><button class="btn grande" id="bFechar">Fechar o bloco e ver o resultado</button>` : ''}
-    <details><summary>Fechar agora, incompleto</summary><select id="sCansFim2">${I.cansaco.map(c => `<option>${c}</option>`).join('')}</select><button class="btn s" id="bFecharInc">Fechar como incompleto</button></details>
+    ${fim ? `<h3>Bloco completo</h3><p>Como você está agora?</p><select id="sCansFim">${I.cansaco.map(c => `<option value="${esc(c)}">${esc(labText(c))}</option>`).join('')}</select><button class="btn grande" id="bFechar">Fechar o bloco e ver o resultado</button>` : ''}
+    <details><summary>Fechar agora, incompleto</summary><select id="sCansFim2">${I.cansaco.map(c => `<option value="${esc(c)}">${esc(labText(c))}</option>`).join('')}</select><button class="btn s" id="bFecharInc">Fechar como incompleto</button></details>
     <h3 style="margin-top:1rem">${B.modo === 'passado' ? 'Os 10 jogos antes do escondido' : 'Os 10 últimos jogos reais'}</h3><div>${refs || '<p class="sub">—</p>'}</div>
     <p class="aviso">Placar até aqui: <b class="numero">${B.acertos_total}</b> acertos em ${B.feitas} jogos; o acaso daria cerca de <b class="numero">${num(B.esperado_ate_aqui)}</b>.</p>`;
   $$('#ladoCorpo [data-pj]').forEach(b => b.onclick = () => acender(b.dataset.pj.split(',').map(Number), 900));
@@ -258,7 +258,7 @@ function ladoChute(el) {
     <p class="sub">Chute para um concurso que <b>ainda não saiu</b>. Depois de selado não edita nem apaga; quando o resultado entra, o programa só confere e mostra, ao lado do que o acaso daria.</p>
     <label class="rot">Concurso alvo</label><input id="chAlvo" type="number" value="${I.proximo_concurso}" min="${I.proximo_concurso}">
     <label class="rot">Chute (de 6 a 30 dezenas; marque na matriz ou digite)</label><input id="chNums" value="${marcados().join(', ')}" placeholder="ex.: 1, 10, 20, 30, 40, 50">
-    <div class="linha"><div style="flex:1"><label class="rot">Como você está</label><select id="chCans">${I.cansaco.map(c => `<option ${c === 'normal' ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+    <div class="linha"><div style="flex:1"><label class="rot">Como você está</label><select id="chCans">${I.cansaco.map(c => `<option value="${esc(c)}" ${c === 'normal' ? 'selected' : ''}>${esc(labText(c))}</option>`).join('')}</select></div>
     <div style="flex:1"><label class="rot">Estresse (1 a 5)</label><select id="chEst"><option value="0">não informar</option>${[1, 2, 3, 4, 5].map(n => `<option>${n}</option>`).join('')}</select></div></div>
     <label class="rot">Nome da técnica / anotação</label><input id="chNota" maxlength="300">
     <button class="btn" id="bChute">Selar chute</button><p class="aviso" id="chAcaso"></p>
