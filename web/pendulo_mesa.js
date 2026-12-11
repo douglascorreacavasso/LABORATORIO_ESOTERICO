@@ -79,7 +79,7 @@ async function pnmTeste(el) {
   const ult = s.ultima ? `<p class="${s.ultima.acertou ? '' : 'sub'}">Tentativa ${s.ultima.n}: o alvo era <b>${esc(s.grafico.rotulos[s.ultima.alvo])}</b>, você marcou <b>${esc(s.grafico.rotulos[s.ultima.palpite])}</b> (${s.ultima.acertou ? 'acertou' : 'errou'}).</p>` : '';
   PNM.t0 = Date.now();
   el.innerHTML = `<div class="duas"><div class="vidro painel"><h2>Tentativa ${a.n} de ${s.tamanho}</h2>
-    <p class="sub">${esc(s.grafico.nome)} · ${esc(s.instrumento_nome)} · o programa já sorteou e trancou a posição certa. Selo desta tentativa: <b class="numero">${esc(a.impressao)}</b>. Ela só é mostrada depois do seu palpite.</p>
+    <p class="sub">${esc(s.grafico.nome)} · ${esc(labText(s.instrumento_nome))} · o programa já sorteou e trancou a posição certa. Selo desta tentativa: <b class="numero">${esc(a.impressao)}</b>. Ela só é mostrada depois do seu palpite.</p>
     <div class="pn-desenho ${(r.info.regioes || r.info.aneis > 1) ? 'grande' : ''}">${r.svg}</div></div>
     <div class="vidro painel form"><h2>Seu palpite</h2>
     <p class="sub">Use o instrumento sem nenhuma pista (o alvo não está em lugar nenhum da tela) e marque a posição que ele indicou.</p>
@@ -128,7 +128,7 @@ async function pnmComparar(el) {
   el.innerHTML = `<div class="vidro painel"><h2>Qual gráfico é melhor?</h2><p class="sub">${esc(C.leitura)}</p>
     <p><span class="chip ac">mais informação por resposta: <b>${C.mais_bits.map(nome).map(esc).join(', ')}</b></span><span class="chip ac">detecta efeito com menos tentativas: <b>${C.menos_tentativas.map(nome).map(esc).join(', ')}</b></span></p>
     <div class="rolagem"><table class="tabela"><thead><tr><th>Gráfico</th><th>Forma</th><th>Posições</th><th>Acaso</th><th>Bits</th><th>Setor</th><th>Leitura</th><th>Tentativas p/ o dobro do acaso</th><th>Tentativas p/ +10 pontos</th><th>Confiança da fonte</th></tr></thead><tbody>
-    ${C.graficos.map(x => `<tr><td>${esc(x.nome)}</td><td>${esc(x.forma)}</td><td class="numero">${x.posicoes}</td><td class="numero">${pct(x.acaso)}</td><td class="numero">${num(x.bits, 2)}</td><td class="numero">${num(x.abertura_graus, 0)}°</td><td>${esc(x.leitura)}</td><td class="numero">${x.tentativas_dobro || '—'}</td><td class="numero">${x.tentativas_10_pontos || '—'}</td><td>${esc(x.confianca)}</td></tr>`).join('')}</tbody></table></div>
+    ${C.graficos.map(x => `<tr><td>${esc(x.nome)}</td><td>${esc(x.forma)}</td><td class="numero">${x.posicoes}</td><td class="numero">${pct(x.acaso)}</td><td class="numero">${num(x.bits, 2)}</td><td class="numero">${num(x.abertura_graus, 0)}°</td><td>${esc(labText(x.leitura))}</td><td class="numero">${x.tentativas_dobro || '—'}</td><td class="numero">${x.tentativas_10_pontos || '—'}</td><td>${esc(x.confianca)}</td></tr>`).join('')}</tbody></table></div>
     <p class="sub">Isto compara o que se pode contar: quantas respostas, quanta informação, quão largos são os setores, quantas tentativas um teste honesto precisaria. Não compara “qual funciona”, porque nenhum teste controlado mostrou efeito do pêndulo além do acaso.</p></div>`;
 }
 
@@ -136,11 +136,11 @@ async function pnmComparar(el) {
 async function pnmResultados(el) {
   const [H, P] = await Promise.all([api('pen_historico'), api('pen_precisao')]);
   const ult = PNM.recemFechado && H.sessoes[0] ? H.sessoes[0] : null; PNM.recemFechado = false;
-  el.innerHTML = `${ult ? `<div class="vidro painel"><h2>Teste terminado</h2><p>${esc(ult.grafico.nome)}: <b>${esc(ult.frase)}</b></p><p class="sub">Acaso daria cerca de ${num(ult.esperado)}; faixa de quem só chuta, 95%: ${ult.faixa95[0]} a ${ult.faixa95[1]}. Chance de acertar ao menos isso só por sorte: ${pct(ult.p_valor, 1)}.</p></div>` : ''}
+  el.innerHTML = `${ult ? `<div class="vidro painel"><h2>Teste terminado</h2><p>${esc(ult.grafico.nome)}: <b>${esc(labText(ult.frase))}</b></p><p class="sub">Acaso daria cerca de ${num(ult.esperado)}; faixa de quem só chuta, 95%: ${ult.faixa95[0]} a ${ult.faixa95[1]}. Chance de acertar ao menos isso só por sorte: ${pct(ult.p_valor, 1)}.</p></div>` : ''}
     <div class="vidro painel"><h2>Acumulado por gráfico e instrumento</h2>${P.series.length ? `<div class="rolagem"><table class="tabela"><thead><tr><th>Gráfico</th><th>Instrumento</th><th>Blocos</th><th>Tentativas</th><th>Acertos</th><th>Acaso daria</th><th>Faixa de 95%</th><th>Leitura</th></tr></thead><tbody>
-      ${P.series.map(x => `<tr><td>${esc(x.grafico)}</td><td>${esc(x.instrumento)}</td><td class="numero">${x.blocos}</td><td class="numero">${x.n}</td><td class="numero">${x.acertos}</td><td class="numero">${num(x.esperado)}</td><td class="numero">${x.faixa95[0]} a ${x.faixa95[1]}</td><td>${esc(x.leitura)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="vazio">Ainda não há testes fechados.</p>'}</div>
+      ${P.series.map(x => `<tr><td>${esc(x.grafico)}</td><td>${esc(labText(x.instrumento))}</td><td class="numero">${x.blocos}</td><td class="numero">${x.n}</td><td class="numero">${x.acertos}</td><td class="numero">${num(x.esperado)}</td><td class="numero">${x.faixa95[0]} a ${x.faixa95[1]}</td><td>${esc(labText(x.leitura))}</td></tr>`).join('')}</tbody></table></div>` : '<p class="vazio">Ainda não há testes fechados.</p>'}</div>
     <div class="vidro painel"><h2>Testes feitos</h2>${H.sessoes.length ? `<table class="tabela"><thead><tr><th>Data</th><th>Gráfico</th><th>Instrumento</th><th>Placar</th><th>Leitura</th></tr></thead><tbody>
-      ${H.sessoes.map(x => `<tr><td>${esc(x.criado.slice(0, 16).replace('T', ' '))}</td><td>${esc(x.grafico.nome)}</td><td>${esc(x.instrumento_nome)}</td><td class="numero">${x.acertos}/${x.feitas}${x.estado === 'incompleta' ? ' (incompleto)' : ''}</td><td>${esc(x.frase)}</td></tr>`).join('')}</tbody></table>` : '<p class="vazio">Nenhum teste ainda.</p>'}</div>`;
+      ${H.sessoes.map(x => `<tr><td>${esc(x.criado.slice(0, 16).replace('T', ' '))}</td><td>${esc(x.grafico.nome)}</td><td>${esc(labText(x.instrumento_nome))}</td><td class="numero">${x.acertos}/${x.feitas}${x.estado === 'incompleta' ? ' (incompleto)' : ''}</td><td>${esc(labText(x.frase))}</td></tr>`).join('')}</tbody></table>` : '<p class="vazio">Nenhum teste ainda.</p>'}</div>`;
 }
 
 /* ------------------------------------------------------------ Sobre */
