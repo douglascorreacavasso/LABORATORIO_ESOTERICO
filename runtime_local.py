@@ -66,7 +66,7 @@ class Programa:
                     with p._auth_lock: return p._sessoes.validar(token,time.monotonic())
                 except Exception: return False
             def _login(self,err='',status=200):
-                body=f'<!doctype html><html lang="pt-BR"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratório · PIN</title><h1>Laboratório Esotérico</h1><p>{err}</p><form method="post" action="/entrar"><label>PIN da janela do PC <input name="pin" inputmode="numeric" maxlength="6" required autocomplete="off"></label><button>Entrar</button></form></html>'
+                body=f'<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratório · PIN</title><h1>Laboratório Esotérico</h1><p>{err}</p><form method="post" action="/entrar"><label>PIN da janela do PC <input name="pin" inputmode="numeric" maxlength="6" required autocomplete="off"></label><button>Entrar</button></form></html>'
                 return self._send(status,body.encode(),'text/html; charset=utf-8')
             def do_GET(self):
                 if not self._allowed(): return self._send(403,{'erro':'Origem não autorizada'})
@@ -87,7 +87,10 @@ class Programa:
                     root=(p.raiz/'docs').resolve(); relativo=unquote(path[len('/ref/'):])
                 f=(root/relativo).resolve()
                 if not f.is_relative_to(root) or not f.is_file(): return self._send(404,{'erro':'Arquivo não encontrado'})
-                return self._send(200,f.read_bytes(),mimetypes.guess_type(f.name)[0] or 'application/octet-stream')
+                tipo=mimetypes.guess_type(f.name)[0] or 'application/octet-stream'
+                if tipo.startswith('text/') or tipo in ('application/javascript','application/json','image/svg+xml'):
+                    tipo += '; charset=utf-8'
+                return self._send(200,f.read_bytes(),tipo)
             def do_POST(self):
                 if not self._allowed() or self.headers.get('Sec-Fetch-Site') in ('cross-site','same-site'): return self._send(403,{'erro':'Origem não autorizada'})
                 if self.headers.get('Transfer-Encoding') or len(self.headers.get_all('Content-Length',[]))!=1: return self._send(400,{'erro':'Enquadramento inválido'})
