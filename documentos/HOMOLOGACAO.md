@@ -1,5 +1,13 @@
 # Homologação consolidada — Laboratório Esotérico
 **Idealização e desenvolvimento: Douglas Corrêa Cavasso.**
+## 1.6.0-rc6 — tradução da radiestesia — NÃO HOMOLOGADO
+
+- RC5: [Actions 48857851831](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions/runs/48857851831), jobs navegador, continuidade, verificar e Windows aprovados; macOS reprovado. Evidências: 114/114 verificações de interface em cinco resoluções, 1.233 comparações de tradução e três resoluções de troca de idioma com XP preservado.
+- RC6: 37/37 identificadores de gráficos de catálogo com tradução dos quatro campos principais (nome, finalidade, instruções, fonte); 207 entradas de rótulos e distinções de contexto (Sol musical/solar, O da bússola/alfabeto). 716 verificações diretas de catálogo e funções de tradução executadas no motor JS, sem falhas. Novos testes de navegador e de regressão enviados ao CI.
+- SVG de catálogo localizado por transformação de elementos de texto, sem alterar caminhos e setores; tamanho de fonte reduzido proporcionalmente quando o texto cresce. Esta estimativa não substitui inspeção visual e ainda não foi homologada em todos os gráficos. Exportação/impressão preservam os textos dos gráficos pessoais.
+- 253 instruções bilíngues no total (39 pêndulo). Adicionadas oito orientações por família de gráficos.
+- Escopo limitado à tradução e tutoriais. Não se declara toda interface dinâmica traduzida: permanecem descrições de sigilos/Cabala, resultados gerados, manual Word ilustrado e revisão visual exaustiva. Nenhuma modificação deliberada dos motores ou banco de dados; release definitiva bloqueada.
+
 ## 1.6.0-rc5 — tradução e guias — NÃO HOMOLOGADO
 - RC4 [Actions 48831617494](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions/runs/48831617494): navegador, verificar, continuidade e Windows aprovados; macOS: 201 testes, 3 erros de rede, 7 ignorados. Os 114 checks de interface e a troca de idioma em três resoluções passaram.
 - RC5: 357 traduções de conteúdo simbólico (64 hexagramas, 24 runas, oito trigramas e termos auxiliares), 512 entradas dinâmicas exatas incluindo as simbólicas, 13 padrões e oito prefixos; valores canônicos, exportações e selos preservados por tradução apenas de exibição. 245 guias de controles e resultados, busca e salto ao passo.
