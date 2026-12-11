@@ -1,3 +1,10 @@
+# V1.6.0 RC6 — tradução da radiestesia (não homologado)
+
+- 37 gráficos de catálogo com metadados bilíngues, 207 entradas de rótulos e tradução contextual.
+- SVG de catálogo localizado em tela, download e impressão; dados e gráficos pessoais preservados.
+- 253 instruções, incluindo 39 do pêndulo; novas verificações automatizadas.
+- RC5: Windows, Linux e navegador aprovados; macOS reprovado. RC6 ainda aguarda homologação.
+
 # V1.6.0 RC5 — tradução e guias (não homologado)
 
 - Tradução dos textos originais de 64 hexagramas, 24 runas e oito trigramas; tradução de mensagens dinâmicas e opções sem alteração dos valores internos.
