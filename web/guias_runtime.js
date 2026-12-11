@@ -1,0 +1,51 @@
+/* Detailed bilingual tours and contextual descriptions. These do not execute experimental actions. */
+'use strict';
+(()=>{
+ const {lang,t}=window.LabI18n, en=lang==='en';
+ const part=(s)=>s.split('|')[en?1:0];
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const original=window.LabCursos;
+ const english=new Map(window.LabEnglishCourses.map(c=>[c.id,c]));
+ if(en)window.LabCursos=original.map(c=>({...c,...english.get(c.id),tour:c.tour,pratica:c.pratica}));
+ const courses=window.LabCursos;
+ const groups=window.LabControlGuides;
+ const subtabs={mesa:['#subL','data-l'],simbolos:['#subSim','data-s'],sigilos:['#subSgm','data-s'],pendulo:['#subPnm','data-s']};
+ async function prepare(aba,sub){
+   if(S.aba!==aba){irPara(aba);await sleep(450);}
+   if(!sub)return;
+   const [root,attr]=subtabs[aba]||[];
+   if(!root)return;
+   for(let i=0;i<15;i++){
+     const b=document.querySelector(root+' ['+attr+'="'+sub+'"]');
+     if(b){if(!b.classList.contains('on')){b.click();await sleep(450);}return;}
+     await sleep(100);
+   }
+ }
+ const unavailable=t('Este controle aparece apenas quando existe uma sessão, resultado ou integração correspondente. O guia não cria registros reais para exibi-lo.','This control appears only when its session, result or integration is available. The guide does not create real records to show it.');
+ for(const course of courses){
+   const steps=groups[course.id]||[];
+   course.controles=steps.map(([alvo,titulo,texto,sub])=>({alvo,titulo:part(titulo),texto:part(texto),sub}));
+   course.tourDetalhado='controles-'+course.id+'-'+lang;
+   Tour.registrar({nome:course.tourDetalhado,titulo:course.titulo,passos:course.controles.map(p=>({
+     alvo:p.alvo,titulo:p.titulo,texto:p.texto,semAlvo:unavailable,antes:()=>prepare(course.id,p.sub)
+   }))});
+ }
+ // Expose help on real controls, including controls rendered after startup.
+ const selector='button,input,select,textarea,[role=button]';
+ function help(){
+   const area=typeof S!=='undefined'?S.aba:'inicio';
+   const c=courses.find(c=>c.id===area);
+   const list=[...(c?.controles||[]),...courses.find(c=>c.id==='inicio').controles.filter(p=>['#perfil','#bTour','#bAula','#bLetra','#labIdioma'].includes(p.alvo))];
+   for(const p of list){
+     for(const el of document.querySelectorAll(p.alvo)){
+       if(!el.matches(selector))continue;
+       if(!el.dataset.labHelp){el.dataset.labHelp='1';el.title=p.titulo+' — '+p.texto;el.setAttribute('aria-description',p.texto);}
+     }
+   }
+ }
+ let pending=false;
+ const observer=new MutationObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;help();});}});
+ observer.observe(document.body,{childList:true,subtree:true});
+ help();
+ window.LabGuideCoverage={courses,help,groups};
+})();
