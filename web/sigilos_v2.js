@@ -87,7 +87,7 @@ function sg2Mostrar() {
         <p class="sub">${sgT('Nota','Score')} Q = ${nota.Q.toFixed(3)} − ${sgT('penalidade','penalty')} ${nota.P.toFixed(3)} = <b>${nota.Qf.toFixed(3)}</b>
         <span title="legibilidade, unidade, fidelidade, semântica, hierarquia, reprodutibilidade">(L ${nota.L} · U ${nota.U} · F ${nota.F} · S ${nota.S} · H ${nota.H} · R ${nota.R})</span>
         · ${sgT('cruzamentos acidentais','accidental crossings')} ${nota.intersecoes} · ${sgT('traços duplicados','duplicate strokes')} ${nota.duplicados} · ${sgT('pontos cortados','clipped points')} ${nota.pontos_fora}</p>` : `<p class="sub">${esc(sgT(txt,({'letras_condensadas':'One monogram per word; compatible strokes fused.','roda_de_letras':'One path per word on a 26-letter wheel, linked by minimum cost.','quadrado_planetario':'One path per word through Agrippa’s square; the original matrix is unchanged.','composicao_integrada':'Outline, axes, sacred geometry, core, modules, connections and endpoints.'})[k]))}</p>`;
-      return `<div class="vidro painel sg2card" data-col="${k}"><h3>${esc(sgText(tit))}</h3><div class="sg2des">${c.svg}</div>${extra}
+      return `<div class="vidro painel sg2card" data-col="${k}"><h3>${esc(sgText(tit))}</h3><div class="sg2des">${LabSigilLocale.svg(c.svg)}</div>${extra}
         <div class="linha" style="flex-wrap:wrap"><button class="btn s peq" data-rec>Ver receita</button><button class="btn s peq" data-cams>Ver camadas</button>
           <button class="btn s peq" data-anim>Animar a construção</button><button class="btn s peq" data-bx="svg">Baixar colorido</button><button class="btn s peq" data-bx="svg_mono">Baixar para imprimir</button></div>
         <ol class="sub sg2rec" hidden>${(c.passos || []).map(p => `<li>${esc(sgText(p))}</li>`).join('')}</ol>
@@ -103,7 +103,7 @@ function sg2Mostrar() {
     card.querySelector('[data-cams]').onclick = () => { const o = card.querySelector('.sg2cams'); o.hidden = !o.hidden; };
     card.querySelectorAll('[data-cam]').forEach(cb => cb.onchange = () => card.querySelectorAll('.cam-' + cb.dataset.cam).forEach(e => e.style.display = cb.checked ? '' : 'none'));
     card.querySelector('[data-anim]').onclick = () => { const s = card.querySelector('svg'); s.classList.remove('anim'); void s.getBoundingClientRect(); s.classList.add('anim'); };
-    card.querySelectorAll('[data-bx]').forEach(b => b.onclick = () => pnBaixar(`sigilo_${k}${b.dataset.bx === 'svg' ? '' : '_imprimir'}.svg`, c[b.dataset.bx] || c.svg));
+    card.querySelectorAll('[data-bx]').forEach(b => b.onclick = () => pnBaixar(`sigilo_${k}${b.dataset.bx === 'svg' ? '' : '_imprimir'}.svg`, LabSigilLocale.svg(c[b.dataset.bx] || c.svg)));
   });
   $('#s2Json').onclick = () => { const a = document.createElement('a'); a.download = 'sigilo_modulos.json'; a.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify({ interpretacao: r.interpretacao, config: r.config, modulos: r.modulos }, null, 1)); document.body.appendChild(a); a.click(); a.remove(); };
 }
@@ -119,7 +119,7 @@ async function sgmProntosV2(el) {
     const linha = document.createElement('div');
     linha.className = 'sg2linha';
     linha.innerHTML = `<div class="sg2lt"><b>${esc(sgText(f.nome))}</b><span class="sub">${esc(f.frase)}</span><span class="sub">${it.conceitos.map(c => esc(c.texto) + ' (' + sgText(SG2_PAPEL[c.papel] || c.papel) + ')').join(' · ')}</span>
-      <button class="btn s peq">Abrir</button></div>${SG2_COLS.map(([k]) => `<div class="sg2mini">${r.colunas[k].svg}</div>`).join('')}`;
+      <button class="btn s peq">Abrir</button></div>${SG2_COLS.map(([k]) => `<div class="sg2mini">${LabSigilLocale.svg(r.colunas[k].svg)}</div>`).join('')}`;
     linha.querySelector('button').onclick = () => { SG2.form.finalidade = f.id; SG2.form.frase = f.frase; SG2.res = null; SGM.sub = 'criar'; renderSigilosMesa(); };
     g.appendChild(linha);
   }
