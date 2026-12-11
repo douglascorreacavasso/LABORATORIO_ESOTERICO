@@ -52,8 +52,9 @@
    const all=courses.flatMap(c=>c.controles);
    const visible=el=>el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
    const rows=[...root.querySelectorAll(selector)].filter(el=>visible(el)&&!el.closest('#eduDialog,#labEducacao,.tour-bal')&&!el.matches('input[type=hidden]')).map(el=>{
-     const matched=all.filter(p=>{try{return el.matches(p.alvo)||!!el.closest(p.alvo);}catch{return false;}});
-     return {tag:el.tagName,id:el.id||null,selector:el.id?'#'+el.id:null,covered:matched.length>0,guide:matched.map(p=>p.alvo)};
+     const matched=all.filter(p=>{try{return el.matches(p.alvo);}catch{return false;}});
+     const parent=all.filter(p=>{try{return !el.matches(p.alvo)&&!!el.closest(p.alvo);}catch{return false;}});
+     return {tag:el.tagName,id:el.id||null,selector:el.id?'#'+el.id:null,covered:matched.length>0,guide:matched.map(p=>p.alvo),groupGuide:parent.map(p=>p.alvo)};
    });
    return {area:S.aba,total:rows.length,covered:rows.filter(r=>r.covered).length,unmatched:rows.filter(r=>!r.covered)};
  }
