@@ -21,7 +21,9 @@
     const atualizar = () => { botao.hidden = !S.inicio || !!S.inicio.celular; };
     // A API inicial é assíncrona; não exiba o controle de administração no celular.
     const timer = setInterval(() => { atualizar(); if (S.inicio) clearInterval(timer); }, 200);
-    botao.onclick = () => { irPara('ajuda'); setTimeout(() => document.querySelector('#boxCelular')?.scrollIntoView({block:'start'}), 250); };
+    const dlg=document.querySelector('#labCelular'), corpo=document.querySelector('#celularCorpo');
+    document.querySelector('#celularFechar').onclick=()=>dlg.close();
+    botao.onclick=tentar(async()=>{if(!S.inicio || S.inicio.celular)return;corpo.textContent='Consultando rede…';dlg.showModal();await painelCelular(corpo);});
     atualizar();
   }
   const ra = window.renderAjuda;
@@ -49,6 +51,6 @@
         </div></div>`
         : `<p><b>Acesso do celular: desligado.</b> ${esc(r.como_ligar)}</p>`}
       <ul>${(r.avisos || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul><button class="btn" id="alternarCelular">${r.ligado?'Desligar acesso':'Ativar acesso por PIN'}</button>`;
-    caixa.querySelector('#alternarCelular').onclick=tentar(async()=>{await api(r.ligado?'celular_desligar':'celular_ligar');painelCelular(caixa);});
+    caixa.querySelector('#alternarCelular').onclick=tentar(async()=>{const b=caixa.querySelector('#alternarCelular');b.disabled=true;try{await api(r.ligado?'celular_desligar':'celular_ligar');await painelCelular(caixa);}finally{b.disabled=false;}});
   }
 })();
