@@ -54,3 +54,8 @@ The PC must remain running for new mobile exercises. Browser storage retains sum
 
 ## Status da tradução / Translation status
 The new educational curriculum and catalogued control instructions are bilingual. The operational interface has a curated set of translations for fixed labels and explanatory prose. Legacy manual illustrations, backend-generated technical descriptions and source material may still be in Portuguese; full UI string coverage has not yet been established. / O currículo e as instruções de controles catalogados são bilíngues. A interface utiliza traduções explícitas de rótulos e textos fixos. O manual ilustrado antigo, mensagens e descrições geradas pelos motores e materiais de referência ainda podem conter português; a cobertura integral de todos os estados não foi homologada.
+
+## Manual histórico / Historical manual
+[English translation of the original 14 chapters and 20 captions](MANUAL_ORIGINAL_EN.md). Original Word and screenshots remain preserved in Portuguese. / Tradução textual integral do manual histórico; imagens permanecem no Word original.
+
+RC5: pesquise pelo nome de um controle e use Mostrar na tela para começar diretamente naquele passo. / Search for a control name and select Show on screen to start at that step.
