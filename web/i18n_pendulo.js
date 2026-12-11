@@ -485,5 +485,27 @@ window.LabPendulumLocale=(()=>{
  const label=(g,value)=>{if(!en()||!builtin(g))return value;if(g.id==='notas')return notes[value]??value;if(g.id==='direcoes'||g.id==='direcoes_16')return direction[value]??value;return Object.hasOwn(labels,value)?labels[value]:value;};
  const group=value=>en()?(groups[value]??value):value;
  const confidence=value=>en()?(conf[value]??value):value;
- return {rows,labels,charts,groups,conf,direction,notes,builtin,field,label,group,confidence,warning,bodyWarning};
+ // SVG transformation touches only display text, never sector paths, order, IDs or stored data.
+ function svg(g,original){
+   if(!en()||!builtin(g)||typeof original!=='string')return original;
+   const doc=new DOMParser().parseFromString(original,'image/svg+xml');
+   const root=doc.documentElement;
+   if(root.localName!=='svg'||doc.querySelector('parsererror'))return original;
+   root.setAttribute('aria-label',field(g,'nome'));
+   for(const el of root.querySelectorAll('text')){
+     const before=el.textContent;
+     let after=label(g,before);
+     if(before==='foto do')after='client';
+     if(before==='consulente')after='photo';
+     if(g.id==='bovis'&&before==='6500 (referência citada)')after='6500 (cited reference)';
+     if(after===before)continue;
+     el.textContent=after;
+     // Do not expand beyond the original estimated text footprint.
+     const fs=Number(el.getAttribute('font-size'));
+     if(Number.isFinite(fs)&&fs>0&&after.length>before.length)
+       el.setAttribute('font-size',String(Math.round(fs*before.length/after.length*100)/100));
+   }
+   return new XMLSerializer().serializeToString(root);
+ }
+ return {rows,labels,charts,groups,conf,direction,notes,builtin,field,label,group,confidence,warning,bodyWarning,svg};
 })();
