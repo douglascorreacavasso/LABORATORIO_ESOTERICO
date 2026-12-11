@@ -1,3 +1,10 @@
+# V1.6.0 RC4 — 11/12/2026 (não homologado)
+
+- Seletor PT-BR/EN persistente; 377 rótulos e 86 textos fixos catalogados, autenticação móvel e ensino bilíngues.
+- 13 módulos traduzidos, 52 passos, 26 perguntas e 13 práticas; 225 instruções de controles, guias e tooltips; preservação de IDs e XP.
+- Testes de catálogo e navegador, correção de espera incompatível com CSP; manual PT-BR/EN.
+- Cobertura de conteúdo gerado pelo backend e de estados dinâmicos não integralmente homologada. Consulte documentos/HOMOLOGACAO.md.
+
 # V1.6.0 RC3 — 11/12/2026 (não homologado)
 
 - CI RC2: 206 testes por sistema, 7 ignorados; EXE/instalador compilados e duas instalações executadas. Janela não confirmada, distribuição bloqueada.
