@@ -1,4 +1,4 @@
-# Laboratório Esotérico — 1.6.0 RC3
+# Laboratório Esotérico — 1.6.0 RC4
 
 > **CANDIDATO NÃO HOMOLOGADO.** A entrega final está bloqueada. O repositório contém fontes e automação de desenvolvimento, não um instalador aprovado. Consulte [página de apresentação](index.html), [homologação consolidada](documentos/HOMOLOGACAO.md) e [Actions](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions). Não compile no PC do usuário final. As seções anteriores abaixo são histórico técnico da V1.4; qualquer referência a release/artefato descreve o processo antigo, não disponibilidade atual.
 
@@ -7,6 +7,12 @@
 **English:** local experimental laboratory with optional tutorials and mobile LAN access. Windows x64 release is blocked until native installation and execution tests pass. Linux/macOS/ARM64 are not validated. No approved binary is advertised.
 
 Aplicativo local de experimentação, treinamento de percepção, análise estatística e construção de técnicas simbólicas. Preserva os motores e as telas de PROGRAMA_V1, com execução independente, novas proteções e navegação móvel. Não prevê sorteios nem comprova capacidades paranormais: resultados devem ser comparados ao acaso.
+
+## Tradução e tutoriais — RC4
+
+O programa continua abrindo na tela normal. Selecione PT-BR ou EN no cabeçalho. **Como funciona?** oferece 13 módulos, 52 passos de leitura e 225 instruções de controles reais/condicionais. **Modo aula** mantém as 52 atividades, com currículo, gabaritos, feedback e práticas traduzidos; XP e identificadores permanecem compartilhados entre idiomas. A troca de idioma recarrega a tela, com aviso para salvar rascunhos. Consulte [Manual operacional PT-BR/EN](documentos/MANUAL.md). O catálogo de rótulos possui 377 entradas e o de textos fixos, 86. Ainda não há evidência de tradução integral de todas as mensagens do backend, dados simbólicos e manual Word.
+
+**English:** The normal workspace opens first. Choose PT-BR or EN in the header. How does it work? provides 13 modules, 52 original steps and 225 detailed control instructions. Lesson mode includes the same 52 activities with translated readings, answers, feedback and practice. XP persists across languages. Switching languages reloads the workspace after confirmation. See the [bilingual user guide](documentos/MANUAL.md). The candidate is not a final release; not all generated backend and legacy content is translated.
 
 ## Validação RC3
 
