@@ -15,7 +15,7 @@ async function api(acao, extra = {}) {
   const perfilPedido = extra.perfil ?? S.perfil;
   const r = await fetch('/api/lab', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ acao, perfil: S.perfil, ...extra }) });
   const j = await r.json().catch(() => ({ erro: 'resposta inválida' }));
-  if (r.status === 401 && S.inicio?.celular) { location.assign('/entrar'); throw new Error('Sessão encerrada.'); }
+  if (r.status === 401) { location.assign('/entrar'); throw new Error('Sessão encerrada.'); }
   if (!r.ok) throw new Error(j.erro || ('erro ' + r.status));
   if (window.LabHistorico) window.LabHistorico.registrar(acao, perfilPedido, j);
   if (perfilPedido !== S.perfil) throw new Error('O perfil mudou durante a solicitação. Atualize a tela.');
