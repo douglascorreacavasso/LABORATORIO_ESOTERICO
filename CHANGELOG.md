@@ -1,3 +1,9 @@
+# V1.6.0 RC9 — contas e numerologia (não homologado)
+
+- Tradução dos 99 nomes de técnicas, 43 entradas de catálogo e apresentação dos resultados. 314 comparações diretas aprovadas.
+- 267 instruções bilíngues, quatro novas de contas e numerologia.
+- RC8: navegador, Linux e Windows aprovados; macOS reprovado. RC9 ainda requer homologação.
+
 # V1.6.0 RC8 — Cabala e SVG (não homologado)
 
 - 157 traduções exatas, três padrões de explicação, dez sefirot e 22 caminhos; quatro novos guias (263 no total).
