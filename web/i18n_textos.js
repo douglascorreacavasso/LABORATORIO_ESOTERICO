@@ -1,6 +1,7 @@
 /* Exact translations of fixed UI prose. No translation of user-entered text. */
 'use strict';
 window.LabI18nTextos=[
+['Escreva um texto ou escolha uma data e calcule.','Enter text or select a date and calculate.'],['Tradição simbólica, calculada assim. Não indica dezena, não prevê sorteio e não promete nada.','Symbolic tradition, calculated as shown. It does not recommend numbers, predict draws or promise anything.'],
 ['Escolha um para ver, baixar ou imprimir. “Posições” é quantas respostas o gráfico admite; o acaso é a chance de acertar chutando.','Choose a chart to view, download or print. Positions are the possible responses; chance is the probability of a correct guess.'],
 ['De 2 a 120 palavras, sem repetir (até 24 letras cada). Leque é meia-lua; rosa é círculo inteiro. Acima de 32 palavras o desenho usa anéis. Para agrupar por regiões, escreva uma região por linha no formato','Use 2–120 distinct labels (up to 24 letters each). Fan is a semicircle; rose is a full circle. Above 32 labels the drawing uses rings. To group by region, write one region per line using the format'],
 ['O desenho aparece aqui.','The drawing appears here.'],
