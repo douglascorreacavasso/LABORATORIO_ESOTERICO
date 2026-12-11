@@ -12,10 +12,18 @@
   const gira = document.createElement('div'); gira.id = 'giraAviso';
   gira.innerHTML = '<span>Fica melhor com o celular deitado.</span><button type="button">Entendi</button>';
   document.body.insertBefore(gira, document.querySelector('.acaso'));
-  if (!sessionStorage.getItem('lab_gira_ok')) gira.classList.add('on');
-  gira.querySelector('button').onclick = () => { sessionStorage.setItem('lab_gira_ok', '1'); gira.classList.remove('on'); };
+  try { if (!sessionStorage.getItem('lab_gira_ok')) gira.classList.add('on'); } catch { gira.classList.add('on'); }
+  gira.querySelector('button').onclick = () => { try { sessionStorage.setItem('lab_gira_ok', '1'); } catch {} gira.classList.remove('on'); };
 
   // Instrução: no celular não há "abrir o manual no Word"; no PC há o painel do celular
+  const botao = document.querySelector('#bCelular');
+  if (botao) {
+    const atualizar = () => { botao.hidden = !S.inicio || !!S.inicio.celular; };
+    // A API inicial é assíncrona; não exiba o controle de administração no celular.
+    const timer = setInterval(() => { atualizar(); if (S.inicio) clearInterval(timer); }, 200);
+    botao.onclick = () => { irPara('ajuda'); setTimeout(() => document.querySelector('#boxCelular')?.scrollIntoView({block:'start'}), 250); };
+    atualizar();
+  }
   const ra = window.renderAjuda;
   window.renderAjuda = function () {
     ra();
