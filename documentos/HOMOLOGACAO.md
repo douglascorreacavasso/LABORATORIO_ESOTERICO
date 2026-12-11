@@ -1,5 +1,12 @@
 # Homologação consolidada — Laboratório Esotérico
 **Idealização e desenvolvimento: Douglas Corrêa Cavasso.**
+## 1.6.0-rc5 — tradução e guias — NÃO HOMOLOGADO
+- RC4 [Actions 48831617494](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions/runs/48831617494): navegador, verificar, continuidade e Windows aprovados; macOS: 201 testes, 3 erros de rede, 7 ignorados. Os 114 checks de interface e a troca de idioma em três resoluções passaram.
+- RC5: 357 traduções de conteúdo simbólico (64 hexagramas, 24 runas, oito trigramas e termos auxiliares), 512 entradas dinâmicas exatas incluindo as simbólicas, 13 padrões e oito prefixos; valores canônicos, exportações e selos preservados por tradução apenas de exibição. 245 guias de controles e resultados, busca e salto ao passo.
+- Manual histórico: 14 capítulos e 20 legendas traduzidos para Markdown; não é DOCX traduzido. Imagens portuguesas no Word original.
+- Verificações executadas nesta revisão via motor JS: 1.233 comparações de catálogo/dicionário/padrões; 13 arquivos JS com sintaxe validada antes da última extensão; 245 registros de guias com estrutura conferida. Testes adicionais de navegador e catálogo-fonte Python acrescentados ao CI, ainda sem resultado.
+- Tradução integral de todas as descrições geradas, catálogos de pêndulo/sigilos/Cabala e imagens não homologada; nenhuma mudança nos motores. Não confundir contagem de guias com cobertura de todos os estados. Release bloqueada.
+
 ## 1.6.0-rc4 — 11/12/2026 — rodada de tradução e tutoriais
 - 13 módulos PT-BR/EN, 52 passos originais, 26 questões com gabaritos idênticos, 13 práticas e 13 leituras (52 atividades mantidas).
 - 225 instruções bilíngues de controles, incluindo estados condicionais; 377 rótulos e 86 textos fixos catalogados. Não equivalem a cobertura de toda string ou de todos os estados dinâmicos.
