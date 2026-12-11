@@ -24,6 +24,7 @@ jobs:
       - run: python testes/ciclos_v12.py --ciclos 100000 --saida relatorios/ciclos-v12-ci.json
       - run: python testes/ciclos_v13.py --ciclos 100000 --saida relatorios/ciclos-v13-ci.json
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: relatorios-ci
           path: relatorios/*ci.json
@@ -73,33 +74,20 @@ jobs:
             if (-not (Test-Path $report) -or -not ((Get-Content $report -Raw -Encoding UTF8 | ConvertFrom-Json).ok)) { throw 'Autoteste instalado falhou' }
             if ((Get-FileHash $sentinel).Hash -ne $expected) { throw 'Dados alterados na instalação' }
           }
-          $env:LAB_PORTA = '49765'
-          $p = Start-Process -FilePath (Join-Path $dir 'LaboratorioEsoterico.exe') -PassThru
+          $desktopReport = Join-Path (Get-Location) 'dist\janela.json'
+          Remove-Item $desktopReport -ErrorAction SilentlyContinue
           try {
-            $deadline = (Get-Date).AddSeconds(90)
-            $window = $false
-            do {
-              Start-Sleep -Seconds 2
-              $p.Refresh()
-              if ($p.HasExited) { throw "Janela encerrou antes da verificação: $($p.ExitCode)" }
-              if ($p.MainWindowHandle -ne 0) {
-                try {
-                  $health = Invoke-RestMethod 'http://127.0.0.1:49765/health' -TimeoutSec 3
-                  $window = $health.programa -eq 'laboratorio'
-                } catch { }
-              }
-            } until ($window -or (Get-Date) -gt $deadline)
-            if (-not $window) { throw 'Janela desktop/servidor não confirmados' }
-            @{window=$window;health=$health;nota='Smoke test de janela e HTTP, não homologação visual completa'} | ConvertTo-Json | Set-Content dist/janela.json -Encoding UTF8
+            Run-Checked (Join-Path $dir 'LaboratorioEsoterico.exe') @('--desktop-test',('"'+$desktopReport+'"')) 120
+            if (-not (Test-Path $desktopReport) -or -not ((Get-Content $desktopReport -Raw -Encoding UTF8 | ConvertFrom-Json).ok)) { throw 'Renderizador desktop não aprovado' }
           } finally {
-            if (-not $p.HasExited) {
-              $null = $p.CloseMainWindow()
-              if (-not $p.WaitForExit(15000)) { $p.Kill(); throw 'Janela não fechou normalmente' }
-            }
+            if (Test-Path $desktopReport) { Get-Content $desktopReport -Raw -Encoding UTF8 }
+            $runtimeLog = Join-Path $env:LAB_HOME 'runtime.log'
+            if (Test-Path $runtimeLog) { Copy-Item $runtimeLog dist/runtime.log -Force }
           }
           Run-Checked (Join-Path $dir 'unins000.exe') @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') 180
           if (Test-Path (Join-Path $dir 'LaboratorioEsoterico.exe')) { throw 'Executável não removido' }
           if ((Get-FileHash $sentinel).Hash -ne $expected) { throw 'Dados alterados na desinstalação' }
+          @{installations=2;nativeRenderer=$true;uninstalled=$true;dataPreserved=$true} | ConvertTo-Json | Set-Content dist/instalacao-verificada.json -Encoding UTF8
       - uses: actions/upload-artifact@v4
         if: always()
         with:
