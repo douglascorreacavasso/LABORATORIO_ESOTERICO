@@ -1,3 +1,9 @@
+# V1.6.0 RC3 — 11/12/2026 (não homologado)
+
+- CI RC2: 206 testes por sistema, 7 ignorados; EXE/instalador compilados e duas instalações executadas. Janela não confirmada, distribuição bloqueada.
+- RC3: diagnóstico interno do WebView2, login móvel com UTF-8, tipos MIME explícitos, restrição de clientes à rede privada, proteção da troca de perfil, diálogo móvel sem navegação da tela de trabalho e testes de persistência e rede.
+- Evidências e requisitos pendentes: documentos/HOMOLOGACAO.md.
+
 # V1.6.0 RC2 — 11/12/2026 (não homologado)
 
 - Correção do teste de ocultação que comparava substring em hashes.
