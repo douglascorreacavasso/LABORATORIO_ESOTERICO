@@ -21,3 +21,5 @@
 
 /* Diálogo de rede independente da tela de trabalho. */
 #labCelular{padding:0;width:min(760px,calc(100% - 20px));max-height:calc(100dvh - 20px);border:1px solid #657d93;border-radius:15px;background:#24313e;color:var(--txt);box-shadow:0 20px 80px #0009;overflow:auto}#labCelular::backdrop{background:#10151bcc}#celularCorpo{padding:1rem 1.25rem;overflow-wrap:anywhere}#celularCorpo .celular-qr{flex-wrap:wrap}#celularCorpo .celular-qr>div{min-width:0!important}#qrCel svg{background:#fff;border-radius:6px;max-width:100%;height:auto}#celularCorpo .celular-url{user-select:all;overflow-wrap:anywhere}
+
+#labIdioma{min-height:40px;width:auto;max-width:6rem;padding:.35rem .45rem;border:1px solid #627488;border-radius:6px;background:#293644;color:var(--txt)}@media(max-width:1000px){#labIdioma{grid-column:auto!important;grid-row:auto!important;min-width:0;max-width:5rem;font-size:.78rem}.atalhos-educacao{gap:.25rem;flex-wrap:wrap}}.edu-steps li strong{color:var(--a2)}
