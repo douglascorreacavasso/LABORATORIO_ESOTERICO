@@ -76,7 +76,9 @@ window.LabDynamicLocale=(()=>{
  'Limpar todas as marcações e linhas?':'Clear all marks and lines?',
  'Treino de percepção e de contas simbólicas. O resultado esperado, enquanto os dados não disserem o contrário, é igual ao acaso. O programa não prevê sorteio, não indica aposta e não promete nada.':'Perception and symbolic calculation training. Unless data indicate otherwise, the expected result is chance. The program does not predict draws, recommend bets or make promises.'
  }));
+ for(const [pt,en] of (window.LabSymbolTranslations||[]))exact.set(pt,en);
  const patterns=[
+ [/^(Céu|Terra|Trovão|Vento|Água|Fogo|Montanha|Lago) sobre (Céu|Terra|Trovão|Vento|Água|Fogo|Montanha|Lago)$/,(m)=>exact.get(m[1])+' over '+exact.get(m[2])],
  [/^Dezenas \((\d+) por jogo\)$/,(m)=>'Numbers ('+m[1]+' per draw)'],
  [/^Experimento: (cores|formas|direcoes|numeros)$/,(m)=>'Experiment: '+exact.get(m[1])],
  [/^O bloco precisa ter de (\d+) a (\d+) jogos\.$/,(m)=>'Block must contain '+m[1]+'–'+m[2]+' draws.'],
