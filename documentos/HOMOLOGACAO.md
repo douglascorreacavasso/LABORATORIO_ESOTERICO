@@ -1,5 +1,12 @@
 # Homologação consolidada — Laboratório Esotérico
 **Idealização e desenvolvimento: Douglas Corrêa Cavasso.**
+## 1.6.0-rc10 — auditoria transversal — NÃO HOMOLOGADO
+
+- RC9 [Actions 48889864354](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions/runs/48889864354): navegador, verificar, Windows e continuidade aprovados; macOS reprovado.
+- RC10: 55 entradas de rótulos revisadas, tradução de dimensões e resultados de precisão/condições, links de exportação e ajuda contextual global ampliada. Auditoria estática realizada em 12 fontes operacionais: 371 rótulos literais distintos, inicialmente 360 catalogados após a revisão, 11 restantes; um destes corrigido, 10 termos técnicos/nome de idioma mantidos. 180 IDs de controles, 160 referenciados por seletores de guias, 20 sem referência (12 controles do renderizador simbólico legado e oito do ensino/ajuda). A referência por ID não prova que o controle esteja visível nem tenha guia específico.
+- 267 instruções mantidas. Inventário de navegador acrescentado para os 13 ambientes e subtelas em três resoluções; separa correspondência direta de orientação genérica por painel. Registra lacunas, não cria dados experimentais e não declara cobertura completa. Teste CI e auditoria estática automatizada ainda aguardam execução.
+- Manual Word ilustrado, mensagens dinâmicas e estados condicionais continuam sem homologação integral. Nenhuma mudança deliberada nos motores ou fórmulas. Release bloqueada.
+
 ## 1.6.0-rc9 — banco de contas e numerologia — NÃO HOMOLOGADO
 
 - RC8 [Actions 48875100181](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions/runs/48875100181): navegador, verificar, Windows e continuidade aprovados; macOS reprovado.
