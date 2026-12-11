@@ -112,18 +112,20 @@ jobs:
       - run: node testes/i18n_catalogo.cjs
       - run: node testes/i18n_dinamico.cjs
       - run: node testes/i18n_pendulo.cjs
+      - run: node testes/i18n_sigilos.cjs
       - run: python testes/interface_idioma.py
-      - run: python testes/interface_educacao.py --saida relatorios/interface-rc6-ci.json
+      - run: python testes/interface_educacao.py --saida relatorios/interface-rc7-ci.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: navegador-rc6-evidencias
+          name: navegador-rc7-evidencias
           path: |
-            relatorios/interface-rc6-ci.json
+            relatorios/interface-rc7-ci.json
             relatorios/interface-i18n-ci.json
             relatorios/i18n-catalogo-ci.json
             relatorios/i18n-dinamico-ci.json
             relatorios/i18n-pendulo-ci.json
+            relatorios/i18n-sigilos-ci.json
             relatorios/rc3-*.png
   macos_nucleo:
     runs-on: macos-latest
@@ -146,8 +148,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: git archive --format=zip --prefix=LABORATORIO_ESOTERICO/ --output=LABORATORIO_ESOTERICO-RC6-CODIGO.zip HEAD
+      - run: git archive --format=zip --prefix=LABORATORIO_ESOTERICO/ --output=LABORATORIO_ESOTERICO-RC7-CODIGO.zip HEAD
       - uses: actions/upload-artifact@v4
         with:
-          name: LABORATORIO_ESOTERICO-RC6-CODIGO
-          path: LABORATORIO_ESOTERICO-RC6-CODIGO.zip
+          name: LABORATORIO_ESOTERICO-RC7-CODIGO
+          path: LABORATORIO_ESOTERICO-RC7-CODIGO.zip
