@@ -126,25 +126,25 @@ function painelMCR(el) {
 /* ---------------------------------------------------------------- numerologia completa do ASTRAL (no Banco de contas) */
 function painelNumerologia(el) {
   el.innerHTML = `<h2>Numerologia completa (pelo ASTRAL)</h2>
-    <p class="sub">Usa o motor do ASTRAL quando disponível, ou o motor pitagórico local (tira acento, Ç conta como C, partículas opcionais, Y é consoante, números mestres 11, 22 e 33), com a conta à vista. Tradição simbólica: <b>não indica dezena</b>. A data de nascimento <b>não é guardada</b>.</p>
+    <p class="sub">${LabI18n.t("Usa o motor do ASTRAL quando disponível, ou o motor pitagórico local (tira acento, Ç conta como C, partículas opcionais, Y é consoante, números mestres 11, 22 e 33), com a conta à vista.","Uses the ASTRAL engine when available, or the local Pythagorean engine (ignores accents, Ç counts as C, optional particles, Y is a consonant, master numbers 11, 22 and 33), with visible calculations.")} ${LabI18n.t("Tradição simbólica: ","Symbolic tradition: ")}<b>não indica dezena</b>. ${LabI18n.t("A data de nascimento ","The birth date ")}<b>${LabI18n.t("não é guardada","is not stored")}</b>.</p>
     <div class="linha"><div style="flex:2;min-width:14rem"><label class="rot">Nome completo de registro</label><input id="nmNome" maxlength="200"></div>
     <div style="flex:1;min-width:10rem"><label class="rot">Nascimento</label><input id="nmNasc" type="date"></div>
     <div style="flex:1;min-width:10rem"><label class="rot">Para o dia (opcional)</label><input id="nmHoje" type="date"></div></div>
     <label class="caixinha rot"><input type="checkbox" id="nmPart" checked> contar as partículas (da, de, do, dos, das, e)</label>
     <div class="linha"><button class="btn" id="nmCalc">Calcular a numerologia</button><button class="btn s" id="nmMedir">Medir ano, mês e dia pessoais contra o acaso</button></div><div id="nmRes"></div><div id="nmMed"></div>`;
-  const campo = (t, o) => `<tr><td>${t}</td><td class="numero"><b>${o.valor}</b></td><td>${esc(o.conta)}${o.tema ? ` <span class="chip">${esc(o.tema)}</span>` : ''}</td></tr>`;
+  const campo = (t, o) => `<tr><td>${esc(LabContasLocale.text(t))}</td><td class="numero"><b>${o.valor}</b></td><td>${esc(o.conta)}${o.tema ? ` <span class="chip">${esc(o.tema)}</span>` : ''}</td></tr>`;
   $('#nmCalc').onclick = tentar(async () => {
     const r = await api('contas_numerologia', { dados: { nome: $('#nmNome').value, nascimento: $('#nmNasc').value, hoje: $('#nmHoje').value, particulas: $('#nmPart').checked } });
-    $('#nmRes').innerHTML = `<p class="aviso">${esc(r.regra)}</p>
+    $('#nmRes').innerHTML = `<p class="aviso">${esc(LabContasLocale.text(r.regra))}</p>
       <table class="tabela"><tr><th>Palavra</th><th>Letras e valores</th><th>Soma</th></tr>${r.palavras.map(p => `<tr><td>${esc(p.palavra)}</td><td class="numero">${p.letras.map(([c, v]) => c + '=' + v).join(' ')}</td><td>${p.soma}</td></tr>`).join('')}</table>
-      <p>Soma total do nome: <b class="numero">${r.total}</b></p>
+      <p>${LabI18n.t("Soma total do nome: ","Total name sum: ")}<b class="numero">${r.total}</b></p>
       <table class="tabela"><tr><th>Conta</th><th>Valor</th><th>Como saiu</th></tr>${campo('Caminho de vida', r.caminho_de_vida)}${campo('Expressão', r.expressao)}${campo('Alma (vogais)', r.alma)}${campo('Personalidade (consoantes)', r.personalidade)}${campo('Ano pessoal', r.ano_pessoal)}${campo('Mês pessoal', r.mes_pessoal)}${campo('Dia pessoal', r.dia_pessoal)}</table>
       <p class="aviso">Tradição simbólica, calculada assim. Não indica dezena, não prevê sorteio e não promete nada.</p>`;
   });
   $('#nmMedir').onclick = tentar(async () => {
     $('#nmMed').innerHTML = '<p class="sub">medindo…</p>';
     const r = await api('contas_medir_pessoal', { dados: { nascimento: $('#nmNasc').value } });
-    $('#nmMed').innerHTML = `<h3>Medida contra o acaso</h3><div class="revelado ${r.com_diferenca ? '' : 'mal'}"><p><b>${r.com_diferenca}</b> de ${r.tecnicas_medidas} técnicas passaram na correção, em ${r.concursos_medidos} concursos. ${r.com_diferenca ? 'Confirme em dados novos antes de acreditar.' : 'Igual ao acaso, como o esperado.'}</p><p class="sub">${esc(r.aviso)}</p></div>
-      <table class="tabela"><tr><th>Técnica</th><th>Jogos</th><th>Acertos</th><th>Acaso daria</th><th>p</th><th>p ajustado</th><th>Leitura</th></tr>${r.linhas.map(l => `<tr><td>${esc(l.nome)}</td><td>${l.n}</td><td>${l.acertos}</td><td>${num(l.esperado, 1)}</td><td>${num(l.p, 3)}</td><td>${num(l.p_ajustado, 3)}</td><td>${l.veredito === 'igual ao acaso' ? '<span class="chip">igual ao acaso</span>' : '<span class="chip ac">' + esc(l.veredito) + '</span>'}</td></tr>`).join('')}</table>`;
+    $('#nmMed').innerHTML = `<h3>Medida contra o acaso</h3><div class="revelado ${r.com_diferenca ? '' : 'mal'}"><p><b>${r.com_diferenca}</b> de ${r.tecnicas_medidas}${LabI18n.t(" técnicas passaram na correção, em "," techniques passed the adjustment, in ")}${r.concursos_medidos}${LabI18n.t(" concursos. "," draws. ")}${r.com_diferenca ? LabI18n.t('Confirme em dados novos antes de acreditar.','Confirm with new data.') : LabI18n.t('Igual ao acaso, como o esperado.','Compatible with chance, as expected.')}</p><p class="sub">${esc(LabContasLocale.text(r.aviso))}</p></div>
+      <table class="tabela"><tr><th>Técnica</th><th>Jogos</th><th>Acertos</th><th>Acaso daria</th><th>p</th><th>p ajustado</th><th>Leitura</th></tr>${r.linhas.map(l => `<tr><td>${esc(LabContasLocale.text(l.nome))}</td><td>${l.n}</td><td>${l.acertos}</td><td>${num(l.esperado, 1)}</td><td>${num(l.p, 3)}</td><td>${num(l.p_ajustado, 3)}</td><td>${l.veredito === 'igual ao acaso' ? '<span class="chip">'+esc(LabContasLocale.text('igual ao acaso'))+'</span>' : '<span class="chip ac">' + esc(LabContasLocale.text(l.veredito)) + '</span>'}</td></tr>`).join('')}</table>`;
   });
 }
