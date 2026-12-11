@@ -1,6 +1,12 @@
 /* Exact translations of fixed UI prose. No translation of user-entered text. */
 'use strict';
 window.LabI18nTextos=[
+['Escolha um para ver, baixar ou imprimir. “Posições” é quantas respostas o gráfico admite; o acaso é a chance de acertar chutando.','Choose a chart to view, download or print. Positions are the possible responses; chance is the probability of a correct guess.'],
+['De 2 a 120 palavras, sem repetir (até 24 letras cada). Leque é meia-lua; rosa é círculo inteiro. Acima de 32 palavras o desenho usa anéis. Para agrupar por regiões, escreva uma região por linha no formato','Use 2–120 distinct labels (up to 24 letters each). Fan is a semicircle; rose is a full circle. Above 32 labels the drawing uses rings. To group by region, write one region per line using the format'],
+['O desenho aparece aqui.','The drawing appears here.'],
+['Nenhum teste ainda.','No tests yet.'],
+['medindo…','Measuring…'],
+['Os gráficos de Bovis trazem números tomados de divulgação sem verificação independente; ficam marcados com confiança baixa.','Bovis charts use numbers from popular sources without independent verification; they are marked low confidence.'],
 ['Nenhuma linha ainda.','No lines yet.'],['carregando…','Loading…'],['Seis linhas de baixo para cima formam um hexagrama (64 possíveis, cada um com chance 1/64). Linhas velhas mudam e formam o hexagrama relacionado.','Six lines from bottom to top form a hexagram (64 possible, each with probability 1/64). Old lines change to form the related hexagram.'],
 ['O número de dezenas fica travado no começo do bloco. Blocos com m diferente nunca são somados.','The number of selected numbers is locked at the start of the block. Blocks with different m values are never combined.'],
 ['Ainda não há blocos fechados.','No closed blocks yet.'],
