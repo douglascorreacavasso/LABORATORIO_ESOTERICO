@@ -850,3 +850,42 @@ window.LabSigilTranslations=[
     "A sigil is an exercise in intention and attention. The Laboratory neither measures nor promises effects in the world; it measures only drawing properties such as sensitivity to phrase changes and ease of reproduction."
   ]
 ];
+
+window.LabSigilLocale=(()=>{
+ const map=new Map(window.LabSigilTranslations);
+ // Recipe names may be shown with their stable code, or as the heading before a colon.
+ for(const [pt,en] of [...map]){if(pt.includes(':')&&en.includes(':'))map.set(pt.split(':')[0],en.split(':')[0]);}
+ const en=()=>window.LabI18n?.lang==='en';
+ const term=x=>map.get(x)??x;
+ const patterns=[
+ [/^letras de (.+?) sem repetir( e sem vogais)?: (.*)$/,(m)=>'Letters of '+m[1]+' without repeats'+(m[2]?' or vowels':'')+': '+m[3]],
+ [/^receita (M01-[A-Z]) \((.+)\)$/,(m)=>'Procedure '+m[1]+' ('+term(m[2])+')'],
+ [/^(\d+) traço\(s\) fundido\(s\) com outra letra \(ângulo < 8°, distância < 3%, sobreposição > 65%\)$/,(m)=>m[1]+' stroke(s) fused with another letter (angle < 8°, distance < 3%, overlap > 65%)'],
+ [/^(.+) na roda de 26 letras: (.*)$/,(m)=>m[1]+' on the 26-letter wheel: '+m[2]],
+ [/^(\d+) letra\(s\) repetida\(s\) em seguida viraram laço; (\d+) retorno\(s\) reaproveitaram o nó já usado$/,(m)=>m[1]+' consecutive repeated letter(s) became loops; '+m[2]+' return(s) reused an existing node'],
+ [/^(.+): (.*) → números (.*) \((.*)\)$/,(m)=>m[1]+': '+m[2]+' → numbers '+m[3]+' ('+m[4].replace('redução de 1 a 9','reduction from 1 to 9').replace('capacidade','capacity')+')'],
+ [/^percurso nas casas do quadrado de (.+) \((\d+)×(\d+), soma (\d+) por linha, conferida\)$/,(m)=>'Path through '+term(m[1])+' square cells ('+m[2]+'×'+m[3]+', verified row sum '+m[4]+')'],
+ [/^(\d+) casa\(s\) usada\(s\) por mais de uma letra ficaram marcadas, sem fundir as letras$/,(m)=>m[1]+' cell(s) used by multiple letters marked without merging the letters'],
+ [/^receita (QP-\d+): (.*); a matriz original fica numa camada separada e não muda$/,(m)=>'Procedure '+m[1]+': '+term(m[2])+'; the original matrix remains unchanged in a separate layer'],
+ [/^conexão (.+) → (.+): (.+) \(custo (.+)\)$/,(m)=>'Connection '+m[1]+' → '+m[2]+': '+term(m[3])+' (cost '+m[4]+')'],
+ [/^padrão de composição: ([a-z]+)(.*)$/,(m)=>'Composition pattern: '+term(m[1])+(m[2]?' (M01-E: one monogram per word, connected by anchors)':'')],
+ [/^contorno: círculo perfeito \(padrão\)$/ ,()=> 'Outline: perfect circle (default)'],
+ [/^contorno: ondulação suave pela frequência: soma das letras (.+) \((.*)\), raiz (\d+), (\d+) ondas, amplitude (.+)$/,(m)=>'Outline: smooth frequency-based wave; letter sum '+m[1]+' ('+m[2]+'), root '+m[3]+', '+m[4]+' waves, amplitude '+m[5]],
+ [/^eixos e estrutura: molde (.+) \((.*)\); geometria sagrada de (\d+) lados inscrita no círculo$/,(m)=>'Axes and structure: '+term(m[1])+' template ('+term(m[2])+'); '+m[3]+'-sided sacred geometry inscribed in the circle'],
+ [/^núcleo: letra-síntese (.+): a inicial de (.+), a palavra principal, representa a frase inteira$/,(m)=>'Core: synthesis letter '+m[1]+': the initial of '+m[2]+', the main word, represents the whole phrase'],
+ [/^núcleo: monograma de (.+) \((M01-[A-Z])\) no centro, escala (.+)$/,(m)=>'Core: monogram of '+m[1]+' ('+m[2]+') at center, scale '+m[3]],
+ [/^esqueleto planetário: percurso de (.+) no quadrado de (.+) ampliado como estrutura$/,(m)=>'Planetary skeleton: path of '+m[1]+' in the '+term(m[2])+' square, enlarged as structure'],
+ [/^roda da frase inteira: percurso da frase inteira na roda, usado como (.*)$/,(m)=>'Whole-phrase wheel: path used as '+(m[1]==='anel intermediário'?'intermediate ring':'outline (symbolic boundary)')],
+ [/^secundários: (\d+) módulo\(s\) dos motores 1 a 3 colocados nos lugares do molde: (.*)$/,(m)=>'Secondary elements: '+m[1]+' module(s) from engines 1–3 placed in template slots: '+m[2].replace(/\((letras condensadas|roda letras|quadrado planetario)\)/g,(_,x)=>'('+term(x)+')')],
+ [/^conexões: (\d+) conector\(es\) escolhidos pelo menor custo C = 0,35D \+ 0,30I \+ 0,20A \+ 0,15O, só entre conceitos que têm relação$/,(m)=>'Connections: '+m[1]+' connector(s) selected by minimum cost C = 0.35D + 0.30I + 0.20A + 0.15O, only between related concepts'],
+ [/^terminações: marcadores de (.+) nas pontas dos eixos e (\d+) símbolo\(s\) da intenção na periferia$/,(m)=>'Endpoints: '+term(m[1])+' markers at axis tips and '+m[2]+' intention symbol(s) at the perimeter'],
+ [/^ajuste ao contorno: o interior foi reduzido a (\d+)% para nada ficar cortado pelo círculo$/,(m)=>'Outline fit: interior reduced to '+m[1]+'% to avoid clipping by the circle'],
+ [/^([A-Z]): traço girado (\d+)°$/,(m)=>m[1]+': stroke rotated '+m[2]+'°'],
+ [/^([A-Z]) fica a (\d+)° do topo$/,(m)=>m[1]+' is '+m[2]+'° from the top'],
+ [/^no centro: (.+)$/,(m)=>'At the center: '+term(m[1])],
+ [/^ao redor, a (\d+)°: (.+)$/,(m)=>'Around the center, at '+m[1]+'°: '+term(m[2])],
+ [/^((?:INT|QP)-\d+ · )(.+)$/,(m)=>m[1]+term(m[2])]
+ ];
+ function translate(x){if(!en()||typeof x!=='string')return x;if(map.has(x))return map.get(x);for(const [re,fn] of patterns){const m=x.match(re);if(m)return fn(m);}return x;}
+ return {translate,map,patterns};
+})();
