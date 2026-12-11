@@ -1,3 +1,9 @@
+# V1.6.0 RC10 — auditoria transversal (não homologado)
+
+- 55 entradas de rótulos revisadas, localização de precisão e condições, links de exportação e ajuda contextual móvel/global.
+- Auditoria de rótulos e referências de controles; inventário em navegador para registrar lacunas por tela e subtela. 267 guias preservados.
+- RC9: navegador, Linux e Windows aprovados; macOS reprovado. RC10 ainda requer CI e revisão dos estados condicionais.
+
 # V1.6.0 RC9 — contas e numerologia (não homologado)
 
 - Tradução dos 99 nomes de técnicas, 43 entradas de catálogo e apresentação dos resultados. 314 comparações diretas aprovadas.
