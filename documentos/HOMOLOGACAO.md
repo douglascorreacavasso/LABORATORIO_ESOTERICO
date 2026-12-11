@@ -1,5 +1,11 @@
 # Homologação consolidada — Laboratório Esotérico
 **Idealização e desenvolvimento: Douglas Corrêa Cavasso.**
+## 1.6.0-rc8 — tradução da Cabala — NÃO HOMOLOGADO
+
+- RC7 [Actions 48873225058](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions/runs/48873225058): navegador, verificar, Windows e continuidade aprovados; 432 verificações de sigilos, 114 de interface. Não equivale à cobertura integral do aplicativo.
+- RC8: 157 traduções exatas, três padrões de explicação; dez fichas e 22 caminhos comparados com o catálogo Python original. 454 verificações diretas aprovadas e sintaxe de cinco JS verificada. SVG da Cabala: tradução apenas de rótulos conhecidos, com redução estimada de fonte; SVG de sigilos: apenas aria-label conhecido. Geometria, letras, cálculos e dados mantidos. Revisão visual RC8 ainda não confirmada.
+- 263 instruções bilíngues, quatro novas de Cabala. Testes de navegador e catálogo adicionados ao CI. Continuam faltando revisão exaustiva de mensagens dinâmicas, manual Word ilustrado e estados condicionais. Não é homologação integral; entrega final bloqueada.
+
 ## 1.6.0-rc7 — tradução de sigilos — NÃO HOMOLOGADO
 
 - RC6: [Actions 48863063677](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions/runs/48863063677). Jobs Windows, verificar, navegador e continuidade aprovados; macOS reprovado. 719 verificações de radiestesia, 1.244 de tradução dinâmica e 114 de interface aprovadas; navegador em três resoluções verificou a troca de idioma e o XP. Não equivale a inspeção individual dos 37 SVGs.
