@@ -1,3 +1,11 @@
+# V1.6.0 RC2 — 11/12/2026 (não homologado)
+
+- Correção do teste de ocultação que comparava substring em hashes.
+- WebView2 offline assinado e alternativa por bootstrapper; logs e codificação UTF-8.
+- Acesso Celular no cabeçalho, página INDEX e bloqueio de distribuição final.
+- Base GitHub V1.4, reconciliação completa com ZIPs anteriores ainda necessária.
+- Relatório em `documentos/HOMOLOGACAO.md`.
+
 # V1.2.0 — nova rodada
 
 - Binomial estável em históricos extensos.
