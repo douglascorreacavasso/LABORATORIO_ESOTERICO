@@ -30,7 +30,7 @@ async function simIntencao(el) {
   const ger = tentar(async () => {
     const r = await api('sig2_mandala', { dados: { frase: $('#miFrase').value, intencao: $('#miInt').value || null, amplitude: $('#miCont').value === 'circulo' ? 0 : null, tam: 440 } });
     $('#miRes').innerHTML = `<div style="text-align:center">${r.svg}</div>
-      <p><b>Forma:</b> ${esc(r.forma)} (${esc(r.sentido)}) · <b>letra do centro:</b> ${esc(r.letra)} · <b>intenção:</b> ${esc(r.intencao)}</p>
+      <p><b>Forma:</b> ${esc(r.forma)} (${esc(labText(r.sentido))}) · <b>letra do centro:</b> ${esc(r.letra)} · <b>intenção:</b> ${esc(r.intencao)}</p>
       <ol class="sub">${r.explicacao.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
       <table class="tabela"><tr><th>Palavra (anel)</th><th>Soma das letras</th><th>Raiz</th><th>Ondas do anel</th></tr>${r.aneis.map(a => `<tr><td>${esc(a.palavra)}</td><td>${a.soma}</td><td>${a.raiz}</td><td>${a.ondas}</td></tr>`).join('')}</table>
       <div class="linha">${baixarSvg('intencao.svg', r.svg, 'Baixar colorido')}${baixarSvg('intencao_imprimir.svg', r.svg_claro, 'Baixar para imprimir')}</div>`;
@@ -75,7 +75,7 @@ async function simCabala2(el) {
     const r = await api('cabala_pt', { dados: { texto: $('#cbTxt').value, traducao: $('#cbTrad').checked } });
     $('#cbRes').innerHTML = `<div class="vidro painel"><h2 style="direction:rtl;text-align:center;font-size:2.4rem;margin:.2rem 0">${esc(r.hebraico)}</h2>
       <table class="tabela"><tr><th>Palavra</th><th>Hebraico usado</th><th>Como saiu</th><th>Gematria</th></tr>${r.palavras.map(p => `<tr><td>${esc(p.palavra)}</td><td style="font-size:1.5rem;direction:rtl">${esc(p.hebraico)}</td><td>${p.usada === 'tradução' ? `tradução (pelo som seria <span style="direction:rtl">${esc(p.transliteracao)}</span>)` : `pelo som: ${p.passos.map(s => `${esc(s.de)}→${esc(s.para)}`).join(' ')}`}</td><td>${p.gematria}</td></tr>`).join('')}</table>
-      <p>Gematria total <b class="numero" style="font-size:1.4rem">${r.gematria.total}</b> → reduzido <b>${r.gematria.reduzido}</b> → sefirá <b>${esc(r.sefira_numero.nome)}</b> (${esc(r.sefira_numero.pt)}). A sefirá mais tocada pelos caminhos das letras: <b>${esc(r.sefira_centro.nome)}</b>.</p>
+      <p>Gematria total <b class="numero" style="font-size:1.4rem">${r.gematria.total}</b> → reduzido <b>${r.gematria.reduzido}</b> → sefirá <b>${esc(r.sefira_numero.nome)}</b> (${esc(labText(r.sefira_numero.pt))}). A sefirá mais tocada pelos caminhos das letras: <b>${esc(r.sefira_centro.nome)}</b>.</p>
       <div class="cx">${r.letras.map(l => `<span class="j"><b style="font-size:1.2rem">${l.letra}</b> ${esc(l.nome)} = ${l.valor} · caminho ${l.caminho} (${esc(l.liga)}) · ${esc(l.taro)}</span>`).join('')}</div>
       <div class="cb-des"><figure>${r.svg_arvore}<figcaption>Árvore da Vida: caminhos das letras em dourado, número = ordem da letra; tracejado = o traço do nome.</figcaption></figure>
       <figure>${r.svg_rosa}<figcaption>Rosa de 22 pétalas: mães no centro, duplas no meio, simples fora; o nome traçado de pétala em pétala.</figcaption></figure>
@@ -90,7 +90,7 @@ async function simCabala2(el) {
 function fichaSefira(s) {
   const L = [['Número', s.numero], ['Nome divino', s.nome_divino], ['Arcanjo', s.arcanjo], ['Coro de anjos', s.anjos], ['Planeta', s.planeta], ['Dia', s.dia], ['Pedra', s.pedra],
     ['Planta', s.planta], ['Metal', s.metal], ['Cor', s.cor], ['Sombra', s.sombra], ['Caminhos', s.caminhos.join(', ')]];
-  return `<div class="cb-ficha"><h3>${s.n}. ${esc(s.nome)} <span class="sub">· ${esc(s.pt)}</span></h3><p><i>Na vida:</i> ${esc(s.vida)}</p>
+  return `<div class="cb-ficha"><h3>${s.n}. ${esc(s.nome)} <span class="sub">· ${esc(labText(s.pt))}</span></h3><p><i>Na vida:</i> ${esc(s.vida)}</p>
     <div class="cb-lista">${L.map(([k, v]) => `<div class="cb-lin"><span class="cb-k">${k}</span><span>${esc(String(v))}</span></div>`).join('')}</div></div>`;
 }
 
@@ -105,22 +105,22 @@ async function simRunas2(el) {
     <p class="sub">Embaixo de cada runa fica a letra que ela representa: são letras, não rabiscos.</p></div>
     <div class="vidro painel" id="rsRes"><p class="vazio">Escreva e monte.</p></div></div>
     <div class="vidro painel"><h2>As 24 runas (Elder Futhark)</h2><p class="sub">Três famílias (ættir) de 8. Sentidos curtos a partir dos nomes tradicionais.</p>
-    <div class="rn-grade">${T.map(r => `<div class="rn-ficha"><div class="rn-svg">${r.svg}</div><div><b>${r.n}. ${esc(r.nome)}</b> <span class="sub">som ${esc(r.som)}${r.letras_pt.length ? ' · letras ' + esc(r.letras_pt.join(', ')) : ''}</span><div>${esc(r.sentido)}</div><div class="sub"><i>${esc(r.reflexao)}</i></div><div class="sub">${esc(r.sombra)}</div><div class="sub">${esc(r.aett_nome)}</div></div></div>`).join('')}</div></div>
+    <div class="rn-grade">${T.map(r => `<div class="rn-ficha"><div class="rn-svg">${r.svg}</div><div><b>${r.n}. ${esc(r.nome)}</b> <span class="sub">som ${esc(r.som)}${r.letras_pt.length ? ' · letras ' + esc(r.letras_pt.join(', ')) : ''}</span><div>${esc(labText(r.sentido))}</div><div class="sub"><i>${esc(labText(r.reflexao))}</i></div><div class="sub">${esc(labText(r.sombra))}</div><div class="sub">${esc(labText(r.aett_nome))}</div></div></div>`).join('')}</div></div>
     <details class="vidro painel"><summary>Sortear runas</summary><label class="rot">Quantas</label><input id="rnQ" type="number" min="1" max="24" value="3"><button class="btn s" id="rnBtn">Sortear</button><div id="rnRes"></div></details>`;
   const ger = tentar(async () => {
     const r = await api('runas_sigilo', { dados: { texto: $('#rsTxt').value, modo: $('#rsModo').value } });
     $('#rsRes').innerHTML = `<div style="text-align:center">${r.svg}</div><p style="font-size:1.6rem;letter-spacing:.12em;text-align:center">${r.escrita}</p>
       <p class="sub">${esc(r.explicacao)}</p>
-      <table class="tabela"><tr><th>Runa</th><th>Letras</th><th>Vezes</th><th>Sentido</th></tr>${r.usadas.map(u => `<tr><td><span style="font-size:1.4rem">${u.simbolo}</span> ${esc(u.runa)}</td><td>${esc(u.letras.join(', '))}</td><td>${u.vezes}</td><td>${esc(u.sentido)}</td></tr>`).join('')}</table>
+      <table class="tabela"><tr><th>Runa</th><th>Letras</th><th>Vezes</th><th>Sentido</th></tr>${r.usadas.map(u => `<tr><td><span style="font-size:1.4rem">${u.simbolo}</span> ${esc(u.runa)}</td><td>${esc(u.letras.join(', '))}</td><td>${u.vezes}</td><td>${esc(labText(u.sentido))}</td></tr>`).join('')}</table>
       <div class="linha">${baixarSvg('runas.svg', r.svg)}</div><p class="aviso">${esc(r.aviso)}</p>`;
   });
   $('#rsBtn').onclick = ger; ger();
-  $('#rnBtn').onclick = tentar(async () => { const r = await api('simbolo_runas', { dados: { quantas: +$('#rnQ').value } }); $('#rnRes').innerHTML = `<div class="linha">${r.runas.map(x => `<div class="vidro painel" style="min-width:140px;text-align:center"><div style="font-size:2.6rem">${x.simbolo}</div><b>${esc(x.nome)}</b><div class="sub">${esc(x.sentido)}</div></div>`).join('')}</div>`; });
+  $('#rnBtn').onclick = tentar(async () => { const r = await api('simbolo_runas', { dados: { quantas: +$('#rnQ').value } }); $('#rnRes').innerHTML = `<div class="linha">${r.runas.map(x => `<div class="vidro painel" style="min-width:140px;text-align:center"><div style="font-size:2.6rem">${x.simbolo}</div><b>${esc(x.nome)}</b><div class="sub">${esc(labText(x.sentido))}</div></div>`).join('')}</div>`; });
 }
 
 /* ---------------------------------------------------------------- I Ching passo a passo, com treino de chute */
 const IC = { valores: [], chutes: [], pergunta: '' };
-function moedaSvg(v) { return `<span class="ic-moeda ${v === 3 ? 'cara' : 'coroa'}">${v === 3 ? 'cara<br>3' : 'coroa<br>2'}</span>`; }
+function moedaSvg(v) { return `<span class="ic-moeda ${v === 3 ? 'cara' : 'coroa'}">${v === 3 ? LabI18n.t('cara<br>3','heads<br>3') : LabI18n.t('coroa<br>2','tails<br>2')}</span>`; }
 async function simIChing2(el) {
   IC.valores = []; IC.chutes = [];
   const placar = JSON.parse(localStorage.getItem('lab_iching_placar') || '{"chutes":0,"acertos":0}');
@@ -142,11 +142,11 @@ async function simIChing2(el) {
   let chute = null;
   const mostrarPlacar = () => {
     const ses = IC.chutes.filter(c => c.chute !== null), ok = ses.filter(c => c.acertou).length;
-    $('#icPlacar').innerHTML = `Nesta consulta: <b>${ok}</b> de ${ses.length} chutes (o acaso daria ${num(ses.length / 2, 1)}). No total: <b>${placar.acertos}</b> de ${placar.chutes} (${placar.chutes ? num(100 * placar.acertos / placar.chutes, 0) : 0}%; o acaso é 50%).`;
+    $('#icPlacar').innerHTML = `${LabI18n.t('Nesta consulta:','This consultation:')} <b>${ok}</b> ${LabI18n.t('de','of')} ${ses.length} ${LabI18n.t('chutes (o acaso daria','guesses (expected by chance')} ${num(ses.length / 2, 1)}). ${LabI18n.t('No total:','Overall:')} <b>${placar.acertos}</b> ${LabI18n.t('de','of')} ${placar.chutes} (${placar.chutes ? num(100 * placar.acertos / placar.chutes, 0) : 0}%; ${LabI18n.t('o acaso é','chance is')} 50%).`;
   };
   const desenhar = () => {
-    $('#icFig').innerHTML = `<div style="text-align:center">${IC.valores.length ? hexSvg(IC.valores) : '<p class="vazio">Nenhuma linha ainda.</p>'}</div><p class="sub" style="text-align:center">${IC.valores.length} de 6 linhas (a primeira fica embaixo)</p>`;
-    $('#icPasso').textContent = IC.valores.length < 6 ? `2. Linha ${IC.valores.length + 1} de 6: chute antes de jogar` : 'As 6 linhas estão prontas.';
+    $('#icFig').innerHTML = `<div style="text-align:center">${IC.valores.length ? hexSvg(IC.valores) : '<p class="vazio">Nenhuma linha ainda.</p>'}</div><p class="sub" style="text-align:center">${IC.valores.length} ${LabI18n.t('de 6 linhas (a primeira fica embaixo)','of 6 lines (the first is at the bottom)')}</p>`;
+    $('#icPasso').textContent = IC.valores.length < 6 ? LabI18n.t(`2. Linha ${IC.valores.length + 1} de 6: chute antes de jogar`,`2. Line ${IC.valores.length + 1} of 6: guess before tossing`) : LabI18n.t('As 6 linhas estão prontas.','All six lines are ready.');
     $('#icJogar').disabled = IC.valores.length >= 6;
   };
   $$('[data-chute]').forEach(b => b.onclick = () => { chute = b.dataset.chute === '' ? null : b.dataset.chute === '1'; $$('[data-chute]').forEach(x => x.classList.toggle('on', x === b)); });
@@ -165,13 +165,13 @@ async function simIChing2(el) {
   const fechar = async () => {
     const r = await api('simbolo_iching', { dados: { valores: IC.valores } });
     const mut = r.linhas_mutaveis;
-    $('#icRes').innerHTML = `<div class="vidro painel"><h2>Resultado</h2>${$('#icPerg').value ? `<p><i>Pergunta:</i> ${esc($('#icPerg').value)}</p>` : ''}
+    $('#icRes').innerHTML = `<div class="vidro painel"><h2>Resultado</h2>${$('#icPerg').value ? `<p data-user-content><i>${LabI18n.t('Pergunta:','Question:')}</i> ${esc($('#icPerg').value)}</p>` : ''}
       <div class="linha" style="align-items:stretch">${fichaHex(r.primario, 'Agora: a situação')}${r.relacionado ? fichaHex(r.relacionado, 'Depois: para onde caminha') : ''}</div>
       <p>${mut.length ? `Linhas que mudam: <b>${mut.join(', ')}</b> (contando de baixo). Elas viram o contrário e formam a segunda figura. Leia a primeira como o momento e a segunda como a tendência.` : 'Nenhuma linha muda: a figura descreve uma situação estável; não há segunda figura.'}</p>
-      <p class="aviso">${esc(r.primario.numero ? 'Cada uma das 64 figuras tem a mesma chance (1/64). Os textos são leituras simbólicas curtas escritas para o Lab, não tradução de livro. ' : '')}Não prevê nada nem indica dezena.</p></div>`;
+      <p class="aviso">${esc(r.primario.numero ? LabI18n.t('Cada uma das 64 figuras tem a mesma chance (1/64). Os textos são leituras simbólicas curtas escritas para o Lab, não tradução de livro. ','Each of the 64 figures is equally likely (1/64). These are symbolic readings written for the Lab, not translations of a book. ') : '')}${LabI18n.t('Não prevê nada nem indica dezena.','Does not predict the future or recommend numbers.')}</p></div>`;
   };
   $('#icNovo').onclick = () => simIChing2(el);
   desenhar(); mostrarPlacar();
   const H = await api('simbolo_hexagramas');
-  $('#icLista').innerHTML = `<table class="tabela"><tr><th>#</th><th>Nome</th><th>Imagem</th><th>Símbolo</th><th>Leitura curta</th></tr>${H.hexagramas.map(h => `<tr><td>${h.numero}</td><td>${esc(h.pinyin)} · ${esc(h.nome)}</td><td>${esc(h.imagem)}</td><td style="font-size:1.3rem">${h.simbolos}</td><td>${esc(h.texto)}</td></tr>`).join('')}</table>`;
+  $('#icLista').innerHTML = `<table class="tabela"><tr><th>#</th><th>Nome</th><th>Imagem</th><th>Símbolo</th><th>Leitura curta</th></tr>${H.hexagramas.map(h => `<tr><td>${h.numero}</td><td>${esc(h.pinyin)} · ${esc(labText(h.nome))}</td><td>${esc(labText(h.imagem))}</td><td style="font-size:1.3rem">${h.simbolos}</td><td>${esc(labText(h.texto))}</td></tr>`).join('')}</table>`;
 }
