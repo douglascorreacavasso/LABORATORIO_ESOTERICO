@@ -14,6 +14,7 @@
 (() => {
   if (window.Tour) return;
   const registro = {};
+  const tr=(pt,en)=>window.LabI18n?.t(pt,en)||pt;
   let ativo = null;                       // {nome, i, el:{capa, foco, bal, seta}, sessao}
   const css = [
     '.tour-capa{position:fixed;inset:0;z-index:9000;background:transparent}',
@@ -110,16 +111,16 @@
     if (r) { foco.className = 'tour-foco'; foco.style.cssText = 'left:' + (r.left - pad) + 'px;top:' + (r.top - pad) + 'px;width:' + (r.width + 2 * pad) + 'px;height:' + (r.height + 2 * pad) + 'px'; }
     else { foco.className = 'tour-foco sem'; foco.style.cssText = 'left:0;top:0;width:0;height:0'; }
     bal.innerHTML = '';
-    const meta = document.createElement('div'); meta.className = 'tour-meta'; meta.textContent = (def.titulo || 'Passo a passo') + ' · passo ' + (i + 1) + ' de ' + def.passos.length;
+    const meta = document.createElement('div'); meta.className = 'tour-meta'; meta.textContent = (def.titulo || tr('Passo a passo','Step by step')) + tr(' · passo ',' · step ') + (i + 1) + tr(' de ',' of ') + def.passos.length;
     const h = document.createElement('h3'); h.textContent = p.titulo || '';
     const t = document.createElement('p'); t.textContent = p.texto || '';
     bal.append(meta, h, t);
     if (!el && p.semAlvo) { const n = document.createElement('p'); n.className = 'tour-nota'; n.textContent = p.semAlvo; bal.appendChild(n); }
     const bts = document.createElement('div'); bts.className = 'tour-bts';
-    const sair = document.createElement('button'); sair.textContent = 'Sair'; sair.onclick = () => Tour.sair();
+    const sair = document.createElement('button'); sair.textContent = tr('Sair','Exit'); sair.onclick = () => Tour.sair();
     const dir = document.createElement('div'); dir.style.cssText = 'display:flex;gap:8px';
-    const volta = document.createElement('button'); volta.textContent = 'Voltar'; volta.disabled = i === 0; volta.onclick = () => mostrar(i - 1);
-    const prox = document.createElement('button'); prox.className = 'principal'; prox.textContent = i === def.passos.length - 1 ? 'Terminar' : 'Próximo';
+    const volta = document.createElement('button'); volta.textContent = tr('Voltar','Back'); volta.disabled = i === 0; volta.onclick = () => mostrar(i - 1);
+    const prox = document.createElement('button'); prox.className = 'principal'; prox.textContent = i === def.passos.length - 1 ? tr('Terminar','Finish') : tr('Próximo','Next');
     prox.onclick = () => (i === def.passos.length - 1 ? Tour.sair(true) : mostrar(i + 1));
     dir.append(volta, prox); bts.append(sair, dir); bal.appendChild(bts);
     posicionar(bal, seta, r);
@@ -131,11 +132,11 @@
     lista() { return Object.keys(registro); },
     ativo() { return !!ativo; },
     async iniciar(nome, desde) {
-      if (!registro[nome]) throw new Error('tour desconhecido: ' + nome);
+      if (!registro[nome]) throw new Error(tr('tour desconhecido: ','unknown tour: ') + nome);
       Tour.sair();
       injetarCss();
       document.body.classList.add('tour-aberto');
-      const capa = document.createElement('div'); capa.className = 'tour-capa'; capa.setAttribute('role', 'dialog'); capa.setAttribute('aria-label', 'Passo a passo');
+      const capa = document.createElement('div'); capa.className = 'tour-capa'; capa.setAttribute('role', 'dialog'); capa.setAttribute('aria-label', tr('Passo a passo','Step by step'));
       const foco = document.createElement('div'); foco.className = 'tour-foco';
       const seta = document.createElement('div'); seta.className = 'tour-seta';
       const bal = document.createElement('div'); bal.className = 'tour-bal';
