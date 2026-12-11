@@ -1,5 +1,10 @@
 # Homologação consolidada — Laboratório Esotérico
 **Idealização e desenvolvimento: Douglas Corrêa Cavasso.**
+## 1.6.0-rc3 — 11/12/2026 — NÃO HOMOLOGADO
+Evidência RC2: [Actions 48805307776](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions/runs/48805307776). Linux e Windows: cada um executou 206 testes, 199 aprovados, 7 ignorados, nenhuma falha. Linux executou também as três bancadas de 100.000 ciclos, total de 2.604.000 verificações sem falhas reportadas. Build do EXE e do instalador Windows aprovado; duas instalações e autotestes instalados chegaram ao fim. Janela não confirmada pelo critério externo de MainWindowHandle; a desinstalação não foi alcançada. Não há diagnóstico conclusivo de causa da falha da janela.
+RC3: teste interno do renderizador WebView2 pela mesma rotina de abertura do aplicativo, com relatório de DOM, API, perfil, UTF-8 e recursos; logs de exceção. Recuperadas correções de rede, MIME, PIN, proteção de troca de perfil e diálogo móvel do RC1. Testes HTTP e de navegador real acrescentados, inclusive recarga com progresso preservado. Resultados RC3 ainda não verificados.
+Continua bloqueada a entrega final; resta a reconciliação de arquivos históricos/binários dos ZIPs, homologação dos instaladores e rollback, visual em dispositivos físicos, tradução integral e demais requisitos do protocolo.
+
 ## 1.6.0-rc2 — 11/12/2026 — NÃO HOMOLOGADO
 Base remota: 43a3be84cd81299c673e309b960774c040c6c9bd (V1.4). Não é uma fusão integral dos ZIPs V1.5/V1.6 RC1, que precisam ser reconciliados com o repositório.
 Evidência: execução Actions 48788358867, job 149994513453: 206 testes, 1 falha, 7 ignorados; o Windows não chegou a compilar. O teste procurava uma substring numérica em JSON e confundia um hash legítimo com o concurso oculto. Agora testa a lista permitida de campos e a ausência da semente.
