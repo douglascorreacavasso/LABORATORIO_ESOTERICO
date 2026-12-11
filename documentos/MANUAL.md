@@ -68,3 +68,6 @@ Em inglês, os títulos das receitas, moldes e camadas e as etapas catalogadas a
 
 ## RC8 — Cabala / Kabbalah
 As fichas, caminhos, explicações e rótulos dos três desenhos são apresentados em português ou inglês. O motor continua recebendo português, preservando letras hebraicas e valores. / Cards, paths, explanations and labels of the three drawings follow the interface language. The engine still takes Portuguese input and preserves Hebrew letters and values.
+
+## RC9 — Contas / Calculations
+Os nomes das técnicas e resultados catalogados seguem o idioma da interface, sem alterar suas fórmulas ou identificadores. Os textos de nomes próprios e cifras criadas pelo usuário permanecem intactos. / Catalogued technique names and results follow the interface language; formulas, identifiers, personal names and user-defined ciphers remain unchanged.
