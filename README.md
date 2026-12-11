@@ -1,4 +1,4 @@
-# Laboratório Esotérico — 1.6.0 RC5
+# Laboratório Esotérico — 1.6.0 RC6
 
 > **CANDIDATO NÃO HOMOLOGADO.** A entrega final está bloqueada. O repositório contém fontes e automação de desenvolvimento, não um instalador aprovado. Consulte [página de apresentação](index.html), [homologação consolidada](documentos/HOMOLOGACAO.md) e [Actions](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions). Não compile no PC do usuário final. As seções anteriores abaixo são histórico técnico da V1.4; qualquer referência a release/artefato descreve o processo antigo, não disponibilidade atual.
 
@@ -8,7 +8,14 @@
 
 Aplicativo local de experimentação, treinamento de percepção, análise estatística e construção de técnicas simbólicas. Preserva os motores e as telas de PROGRAMA_V1, com execução independente, novas proteções e navegação móvel. Não prevê sorteios nem comprova capacidades paranormais: resultados devem ser comparados ao acaso.
 
-## Tradução e tutoriais — RC5
+## Tradução e tutoriais — RC6
+
+- 37 gráficos de radiestesia com nome, finalidade, instruções e fonte em inglês; 207 entradas de rótulos, com regras contextuais para bússola e notas musicais.
+- Visualização, download e impressão SVG localizados para gráficos de catálogo, sem alterar setores, IDs ou respostas canônicas. Gráficos pessoais continuam com seus textos originais.
+- 253 instruções bilíngues no total, 39 na área do pêndulo. RC5 passou no navegador (114/114), na regressão Linux e no Windows; macOS continua reprovado. RC6 tem testes de catálogo e novos testes de navegador, ainda não homologados.
+- English: localized built-in dowsing charts and SVG display/export; custom chart content remains unchanged. Eight additional guided steps. The release remains blocked pending validation.
+
+## Tradução e tutoriais — RC5 (histórico)
 
 - 245 instruções bilíngues, pesquisa de controles e salto direto ao passo escolhido.
 - Traduções dos 64 hexagramas (nome, texto, reflexão e cuidado), 24 runas (sentido, reflexão e sombra) e oito trigramas. 357 entradas simbólicas e 512 traduções dinâmicas exatas no total, além de padrões de mensagens.
