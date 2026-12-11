@@ -251,3 +251,134 @@ Object.entries({
  ['#alternarCelular','Ativar ou desligar|Enable or disable','No diálogo Celular, ative o PIN ou desligue o acesso para revogar sessões.|In the Mobile dialog, enable the PIN or disable access to revoke sessions.'],
  ['#celularFechar','Fechar diálogo|Close dialog','Volta à tela anterior sem apagar o rascunho de trabalho.|Returns to the previous screen without deleting the work draft.']]
 }).forEach(([id,steps])=>window.LabControlGuides[id].push(...steps));
+
+Object.entries({
+  "precisao": [
+    [
+      "#aba-precisao .graf",
+      "Curva e referência|Curve and baseline",
+      "Compare a curva observada com a linha esperada; a faixa de 95% não garante resultados futuros.|Compare observed curve with expected line; the 95% range does not guarantee future results."
+    ]
+  ],
+  "contas": [
+    [
+      "#resCalc",
+      "Resultado da conta|Calculation result",
+      "Confira entradas, etapas e resultado; uma conta simbólica não é previsão.|Check inputs, steps and result; symbolic calculations are not predictions."
+    ],
+    [
+      "#resMedir",
+      "Tabela de comparação|Comparison table",
+      "Leia jogos, acertos, acaso, p e p ajustado. Confirme diferenças em novos dados.|Read draws, hits, chance, p and adjusted p. Confirm differences with new data."
+    ],
+    [
+      "#boxMinha",
+      "Técnica composta|Combined technique",
+      "Combine contas pelo mapeamento desejado; todas as técnicas examinadas contam na correção.|Combine calculations using the desired mapping; all examined techniques count in the adjustment."
+    ]
+  ],
+  "simbolos": [
+    [
+      "#miRes",
+      "Resultado da intenção|Intention result",
+      "Leia forma, letra central e anéis; frequência é redução simbólica, não física.|Read shape, central letter and rings; frequency is symbolic reduction, not physical frequency.",
+      "intencao"
+    ],
+    [
+      "#ssRes",
+      "Resultado do monograma|Monogram result",
+      "Compare traços e etapas das palavras sobrepostas.|Compare strokes and steps of the overlaid words.",
+      "sigilos"
+    ],
+    [
+      "#cbRes",
+      "Resultado da Cabala|Kabbalah result",
+      "Compare transliteração, valores e caminhos. O motor utiliza português como idioma de entrada.|Compare transliteration, values and paths. The engine uses Portuguese as input.",
+      "cabala"
+    ],
+    [
+      "#rnRes",
+      "Runas sorteadas|Drawn runes",
+      "Consulte nomes e sentidos depois de sortear.|Consult names and meanings after drawing.",
+      "runas"
+    ],
+    [
+      "#icMoedas",
+      "Lançamento|Coin toss",
+      "Cada moeda vale 2 ou 3; a soma determina a linha.|Each coin is worth 2 or 3; the sum determines the line.",
+      "iching"
+    ],
+    [
+      "#icPlacar",
+      "Placar|Score",
+      "Compare palpites com 50% de acaso; pular não é errar.|Compare guesses with 50% chance; skipping does not count as a miss.",
+      "iching"
+    ],
+    [
+      "#icFig",
+      "Figura parcial|Partial figure",
+      "A primeira linha fica embaixo; acompanhe a construção até seis linhas.|The first line is at the bottom; follow construction up to six lines.",
+      "iching"
+    ],
+    [
+      "#icRes",
+      "Consulta completa|Completed consultation",
+      "Depois de seis lançamentos, consulte figura e eventual figura relacionada.|After six tosses, consult the figure and any related figure.",
+      "iching"
+    ],
+    [
+      "#icLista",
+      "Catálogo de 64 figuras|Catalog of 64 figures",
+      "Compare nome, imagem e leitura na sequência do Rei Wen.|Compare names, images and readings in King Wen sequence.",
+      "iching"
+    ]
+  ],
+  "sigilos": [
+    [
+      "#s2Res",
+      "Resultado dos quatro motores|Four-engine result",
+      "Compare desenhos mantendo parâmetros; a nota visual não mede eficácia espiritual.|Compare designs using the same parameters; visual score does not measure spiritual effectiveness.",
+      "criar"
+    ],
+    [
+      "#s2Gal",
+      "Galeria de padrões|Preset gallery",
+      "Abra um padrão para ajustar a composição; não salva por si só.|Open a preset to adjust composition; this does not save it.",
+      "prontos"
+    ],
+    [
+      "#sgmRes",
+      "Resultado legado|Legacy result",
+      "Confira desenho, parâmetros e etapas antes de exportar ou guardar.|Check drawing, parameters and steps before exporting or saving.",
+      "v1"
+    ]
+  ],
+  "pendulo": [
+    [
+      "#pmDes",
+      "Resultado da prévia|Preview result",
+      "Confira rótulos e setores antes de guardar; a prévia não cria registro permanente.|Check labels and sectors before saving; preview creates no permanent record.",
+      "montar"
+    ],
+    [
+      "#ptInfo",
+      "Referência do teste|Test baseline",
+      "Leia chances, quantidade de tentativas e limites antes de iniciar.|Read chance, required attempts and limitations before starting.",
+      "teste"
+    ]
+  ],
+  "blocos": [
+    [
+      "#aba-blocos tr[data-id]",
+      "Selecionar registro|Select record",
+      "Clique na linha para consultar detalhes sem alterar resultados.|Click a row to view details without changing results."
+    ]
+  ],
+  "historico-local": [
+    [
+      "#hlStatus",
+      "Estado do histórico|History status",
+      "Confira quantos registros estão neste navegador e exporte antes de limpar.|Check the number of records in this browser and export before clearing."
+    ]
+  ]
+}).forEach(([id,steps])=>window.LabControlGuides[id].push(...steps));
