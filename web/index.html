@@ -33,7 +33,7 @@
     <button class="b" data-aba="historico-local">Histórico local</button>
     <button class="b" data-aba="ajuda" hidden>Instrução (F1)</button>
   </nav>
-  <div class="atalhos-educacao"><button class="b" id="bCelular" title="Conectar o celular pela rede privada" aria-haspopup="dialog" hidden>Celular</button><button class="b" id="bTour" title="Instruções opcionais e passo a passo (F1)" aria-haspopup="dialog">Como funciona?</button><button class="b" id="bAula" aria-haspopup="dialog" title="Aulas e exercícios opcionais">Modo aula</button></div>
+  <div class="atalhos-educacao"><button class="b" id="bCelular" title="Conectar o celular pela rede privada" aria-haspopup="dialog" hidden>Celular</button><button class="b" id="bTour" title="Instruções opcionais e passo a passo (F1)" aria-haspopup="dialog">Como funciona?</button><button class="b" id="bAula" aria-haspopup="dialog" title="Aulas e exercícios opcionais">Modo aula</button><select id="labIdioma" aria-label="Idioma / Language" title="Idioma / Language"><option value="pt-BR">PT-BR</option><option value="en">EN</option></select></div>
   <span id="selo" class="selo" title="Aprendizado em grafo (contrato GEP V1)">…</span>
   <select id="perfil" title="Quem está à mesa" style="width:auto"></select>
   <button class="b letra" id="bLetra" title="Letra maior ou menor">A+</button>
@@ -56,6 +56,7 @@
   <section id="aba-historico-local" class="aba"></section>
   <section id="aba-ajuda" class="aba"></section>
 </main>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 <script src="mesa.js"></script>
 <script src="simbolos.js"></script>
@@ -72,6 +73,9 @@
 <script src="historico_local.js"></script>
 <dialog id="labEducacao" aria-labelledby="eduTitulo"><div class="edu-top"><div><span class="edu-kicker">LABORATÓRIO ESOTÉRICO</span><h2 id="eduTitulo"></h2></div><button type="button" class="btn s" id="eduFechar">Voltar ao programa</button></div><div id="eduCorpo"></div></dialog>
 <script src="educacao_dados.js"></script>
+<script src="educacao_en.js"></script>
+<script src="guias_controles.js"></script>
+<script src="guias_runtime.js"></script>
 <script src="educacao.js"></script>
 </body>
 </html>
