@@ -1,5 +1,12 @@
 # Homologação consolidada — Laboratório Esotérico
 **Idealização e desenvolvimento: Douglas Corrêa Cavasso.**
+## 1.6.0-rc7 — tradução de sigilos — NÃO HOMOLOGADO
+
+- RC6: [Actions 48863063677](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions/runs/48863063677). Jobs Windows, verificar, navegador e continuidade aprovados; macOS reprovado. 719 verificações de radiestesia, 1.244 de tradução dinâmica e 114 de interface aprovadas; navegador em três resoluções verificou a troca de idioma e o XP. Não equivale a inspeção individual dos 37 SVGs.
+- RC7: 212 traduções exatas e 27 padrões de etapas de sigilos. Inclui 16 nomes de intenções, sete planetas, 18 elementos, oito linhas, quatro métodos legados, 12 moldes, 10 receitas integradas, sete receitas de quadrado, cinco níveis e oito camadas. 432 comparações diretas de tradução executadas sem falha e sintaxe de três JS verificada. Novos testes de navegador e catálogo adicionados ao CI, ainda sem resultado.
+- 259 instruções (57 sigilos), seis novas orientações. As frases geradoras e identificadores não são traduzidos para não alterar o desenho ou a exportação canônica. Tradução apenas de apresentação, sem mudança deliberada nos motores.
+- Ainda incompletos: tradução de fichas de Cabala, SVGs de sigilos, textos dinâmicos não catalogados, Word ilustrado, inspeção de todos os estados condicionais. Entrega definitiva bloqueada.
+
 ## 1.6.0-rc6 — tradução da radiestesia — NÃO HOMOLOGADO
 
 - RC5: [Actions 48857851831](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions/runs/48857851831), jobs navegador, continuidade, verificar e Windows aprovados; macOS reprovado. Evidências: 114/114 verificações de interface em cinco resoluções, 1.233 comparações de tradução e três resoluções de troca de idioma com XP preservado.
