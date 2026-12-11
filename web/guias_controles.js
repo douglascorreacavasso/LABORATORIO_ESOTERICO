@@ -382,3 +382,54 @@ Object.entries({
     ]
   ]
 }).forEach(([id,steps])=>window.LabControlGuides[id].push(...steps));
+
+window.LabControlGuides.pendulo.push(...[
+  [
+    "#pnmCorpo [data-g=\"sim_nao\"]",
+    "Perguntas fechadas|Closed questions",
+    "Escolha um gráfico sim/não ou com opção de reformular. O número de posições determina a referência do acaso; não trate o pêndulo como fonte de fatos.|Choose a yes/no chart or one with a rephrase option. Position count determines the chance baseline; do not treat the pendulum as a source of facts.",
+    "graficos"
+  ],
+  [
+    "#pnmCorpo [data-g=\"porcentagem\"]",
+    "Escalas numéricas|Numeric scales",
+    "Escolha porcentagem, escala de 0 a 10 ou números. Leia o rótulo e compare as posições disponíveis; a escala é simbólica, não instrumento de medição.|Choose percentage, 0–10 scale or numbers. Read the labels and compare available positions; the scale is symbolic, not a measuring instrument.",
+    "graficos"
+  ],
+  [
+    "#pnmCorpo [data-g=\"dias_semana\"]",
+    "Tempo|Time",
+    "Escolha dias, meses, horas ou fases lunares. Identifique previamente o conjunto de respostas; não use o gráfico para prever eventos.|Choose days, months, hours or moon phases. Define the response set beforehand; do not use the chart to predict events.",
+    "graficos"
+  ],
+  [
+    "#pnmCorpo [data-g=\"direcoes\"]",
+    "Lugar e orientação|Place and orientation",
+    "Compare oito e dezesseis direções. O gráfico maior tem mais posições e setores mais estreitos; não substitui navegação real.|Compare eight and sixteen directions. The larger chart has more positions and narrower sectors; it does not replace actual navigation.",
+    "graficos"
+  ],
+  [
+    "#pnmCorpo [data-g=\"cores\"]",
+    "Símbolos|Symbols",
+    "Explore cores, elementos, chakras, signos, planetas e notas musicais. Os nomes são referências culturais e não evidências de propriedades ocultas.|Explore colors, elements, chakras, zodiac signs, planets and musical notes. Names are cultural references, not evidence of hidden properties.",
+    "graficos"
+  ],
+  [
+    "#pnmCorpo [data-g=\"bovis\"]",
+    "Escalas tradicionais|Traditional scales",
+    "Confira a nota sobre a origem não verificada dos números de Bovis. Não confunda unidades tradicionais com medição física.|Review the note about unverified Bovis numbers. Do not confuse traditional units with physical measurement.",
+    "graficos"
+  ],
+  [
+    "#pnmCorpo [data-g=\"corpo_regioes\"]",
+    "Regiões e foto|Regions and photo",
+    "Confira o agrupamento de regiões e o quadro central para foto. São temas de organização, não diagnóstico nem orientação de tratamento.|Inspect the region groups and central photo frame. These organize topics, not diagnoses or treatment advice.",
+    "graficos"
+  ],
+  [
+    "#pnmCorpo [data-g=\"areas_vida\"]",
+    "Áreas da vida|Life areas",
+    "Compare grupos e rótulos em círculo. Use como reflexão e, no teste cego, avalie acertos contra 1/N.|Compare groups and labels in the circle. Use for reflection and, in a blind test, compare hits against 1/N.",
+    "graficos"
+  ]
+]);
