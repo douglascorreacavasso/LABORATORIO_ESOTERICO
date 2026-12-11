@@ -1,4 +1,4 @@
-#define AppName "Laboratório Esotérico"
+﻿#define AppName "Laboratório Esotérico"
 #define AppVersion "1.6.0-rc2"
 #define AppExeName "LaboratorioEsoterico.exe"
 [Setup]
