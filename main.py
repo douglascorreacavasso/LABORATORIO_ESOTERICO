@@ -333,14 +333,22 @@ def semear_grafo():
 
 if __name__ == '__main__':
     preparar_saida_sem_console('laboratorio')
+    if '--desktop-test' in sys.argv:
+        from scripts.desktop_test import executar as executar_desktop
+        pos=sys.argv.index('--desktop-test')
+        if len(sys.argv)<=pos+1: sys.exit(2)
+        sys.exit(executar_desktop(ProgramaLab,AQUI,VERSAO,sys.argv[pos+1]))
     if '--self-test' in sys.argv:
         from scripts.autoteste import executar
         pos=sys.argv.index('--self-test')
         destino=sys.argv[pos+1] if len(sys.argv)>pos+1 else 'autoteste.json'
         sys.exit(executar(ProgramaLab,AQUI,VERSAO,destino))
     if ja_aberto(PORTA, 'laboratorio') and '--celular' in sys.argv:
-        print('O Laboratório já está aberto sem o acesso do celular. Feche-o e abra de novo por INICIAR_CELULAR.bat.', flush=True)
-        sys.exit(1)
+        if os.name=='nt':
+            import ctypes
+            ctypes.windll.user32.MessageBoxW(None,'O Laboratório já está aberto. Clique no botão Celular no cabeçalho para ligar o acesso.', 'Laboratório Esotérico', 0x40)
+        else: print('O Laboratório já está aberto. Use o botão Celular.', flush=True)
+        sys.exit(0)
     if ja_aberto(PORTA, 'laboratorio') and '--sem-janela' not in sys.argv:
         janela_edge(f'http://127.0.0.1:{PORTA}/', 'laboratorio')
         sys.exit(0)
