@@ -78,6 +78,7 @@ window.LabDynamicLocale=(()=>{
  }));
  for(const [pt,en] of (window.LabSymbolTranslations||[]))exact.set(pt,en);
  for(const [pt,en] of Object.entries({'leque':'fan','rosa':'circle','regua':'scale','régua':'scale','setores estreitos':'narrow sectors','setores largos':'wide sectors','setores médios':'medium sectors','Pêndulo':'Pendulum','Varetas':'Rods','Intuição':'Intuition','Dedo':'Finger'}))exact.set(pt,en);
+ for(const [pt,en] of Object.entries({'Formato da mesa':'Board layout','Ordem das dezenas':'Number order','Como você estava':'How you felt','Horário':'Time of day','Estresse (1 a 5)':'Stress (1–5)','Posição no bloco':'Position in block','acima':'above','abaixo':'below','primeira metade':'first half','segunda metade':'second half','manhã':'morning','tarde':'afternoon','noite':'night','madrugada':'early hours'}))exact.set(pt,en);
  const patterns=[
  [/^(Céu|Terra|Trovão|Vento|Água|Fogo|Montanha|Lago) sobre (Céu|Terra|Trovão|Vento|Água|Fogo|Montanha|Lago)$/,(m)=>exact.get(m[1])+' over '+exact.get(m[2])],
  [/^Dezenas \((\d+) por jogo\)$/,(m)=>'Numbers ('+m[1]+' per draw)'],
