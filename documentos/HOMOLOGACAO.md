@@ -1,5 +1,11 @@
 # Homologação consolidada — Laboratório Esotérico
 **Idealização e desenvolvimento: Douglas Corrêa Cavasso.**
+## 1.6.0-rc9 — banco de contas e numerologia — NÃO HOMOLOGADO
+
+- RC8 [Actions 48875100181](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions/runs/48875100181): navegador, verificar, Windows e continuidade aprovados; macOS reprovado.
+- RC9: tradução dos nomes das 99 técnicas por composição das nove bases e três mapeamentos; 43 entradas, operações e mensagens, rótulos de numerologia e resultados. 314 comparações diretas de idioma aprovadas; sintaxe dos JS alterados conferida. Quatro guias adicionais, 267 no total. Testes novos em CI para cálculo e numerologia em navegador.
+- Nenhuma alteração deliberada nas fórmulas, banco de dados ou motores. Nomes próprios, cifras personalizadas e chaves internas preservados. Textos do motor ASTRAL externo não foram integralmente auditados; a tradução de todos os estados, manual Word e verificação visual continuam incompletas. Release bloqueada.
+
 ## 1.6.0-rc8 — tradução da Cabala — NÃO HOMOLOGADO
 
 - RC7 [Actions 48873225058](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions/runs/48873225058): navegador, verificar, Windows e continuidade aprovados; 432 verificações de sigilos, 114 de interface. Não equivale à cobertura integral do aplicativo.
