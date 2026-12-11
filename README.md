@@ -1,4 +1,4 @@
-# Laboratório Esotérico — 1.6.0 RC2
+# Laboratório Esotérico — 1.6.0 RC3
 
 > **CANDIDATO NÃO HOMOLOGADO.** A entrega final está bloqueada. O repositório contém fontes e automação de desenvolvimento, não um instalador aprovado. Consulte [página de apresentação](index.html), [homologação consolidada](documentos/HOMOLOGACAO.md) e [Actions](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions). Não compile no PC do usuário final. As seções anteriores abaixo são histórico técnico da V1.4; qualquer referência a release/artefato descreve o processo antigo, não disponibilidade atual.
 
@@ -7,6 +7,10 @@
 **English:** local experimental laboratory with optional tutorials and mobile LAN access. Windows x64 release is blocked until native installation and execution tests pass. Linux/macOS/ARM64 are not validated. No approved binary is advertised.
 
 Aplicativo local de experimentação, treinamento de percepção, análise estatística e construção de técnicas simbólicas. Preserva os motores e as telas de PROGRAMA_V1, com execução independente, novas proteções e navegação móvel. Não prevê sorteios nem comprova capacidades paranormais: resultados devem ser comparados ao acaso.
+
+## Validação RC3
+
+O RC2 compilou e instalou em Windows de CI, mas não confirmou a janela. RC3 acrescenta autoteste do renderizador e logs. Acesse [o histórico de homologação](documentos/HOMOLOGACAO.md). O painel Celular abre um diálogo opcional no cabeçalho. English: RC3 adds renderer diagnostics and mobile network regression tests; distribution remains blocked.
 
 ## Windows: instalação normal
 
