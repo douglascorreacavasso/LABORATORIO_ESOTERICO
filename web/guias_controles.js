@@ -499,3 +499,26 @@ window.LabControlGuides.simbolos.push(...[
     "cabala"
   ]
 ]);
+
+window.LabControlGuides.contas.push(...[
+  [
+    "#boxMinha .mtB",
+    "Selecionar bases|Select bases",
+    "Marque uma a três bases; os rótulos traduzidos não alteram as chaves nem as fórmulas.|Select one to three bases; translated labels do not change keys or formulas."
+  ],
+  [
+    "#mtRes",
+    "Resultado da técnica composta|Combined technique result",
+    "Compare acertos, acaso e p ajustado por todas as técnicas examinadas. Uma diferença precisa de confirmação independente.|Compare hits, chance and p adjusted for all examined techniques. A difference requires independent confirmation."
+  ],
+  [
+    "#nmRes",
+    "Resultados numerológicos|Numerology results",
+    "Confira letras, soma, caminho de vida, expressão, alma, personalidade e ciclos pessoais. As contas são simbólicas.|Check letters, sum, life path, expression, soul, personality and personal cycles. Calculations are symbolic."
+  ],
+  [
+    "#nmMed",
+    "Comparação dos ciclos pessoais|Personal cycle comparison",
+    "Após medir, confira as nove combinações e a quantidade de concursos. Não selecione apenas os melhores resultados.|After evaluation, inspect the nine combinations and draw count. Do not select only the best results."
+  ]
+]);
