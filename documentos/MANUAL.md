@@ -59,3 +59,6 @@ The new educational curriculum and catalogued control instructions are bilingual
 [English translation of the original 14 chapters and 20 captions](MANUAL_ORIGINAL_EN.md). Original Word and screenshots remain preserved in Portuguese. / Tradução textual integral do manual histórico; imagens permanecem no Word original.
 
 RC5: pesquise pelo nome de um controle e use Mostrar na tela para começar diretamente naquele passo. / Search for a control name and select Show on screen to start at that step.
+
+## RC6 — Gráficos / Charts
+No catálogo do pêndulo, selecione uma das oito famílias. Em inglês, nomes, instruções, fontes e setores dos gráficos prontos aparecem traduzidos, inclusive no SVG baixado. Os gráficos personalizados mantêm os rótulos digitados. A língua não muda o número de posições nem a chance de acerto. / Select a chart from one of eight families. In English, built-in chart names, instructions, sources and sectors are localized, including downloaded SVG files. Custom charts retain entered labels. Language does not change position count or chance probability. A legibilidade de todos os SVGs ainda requer homologação visual. / All SVGs still require visual validation.
