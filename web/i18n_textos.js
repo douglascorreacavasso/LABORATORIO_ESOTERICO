@@ -1,6 +1,7 @@
 /* Exact translations of fixed UI prose. No translation of user-entered text. */
 'use strict';
 window.LabI18nTextos=[
+['Nenhuma linha ainda.','No lines yet.'],['carregando…','Loading…'],['Seis linhas de baixo para cima formam um hexagrama (64 possíveis, cada um com chance 1/64). Linhas velhas mudam e formam o hexagrama relacionado.','Six lines from bottom to top form a hexagram (64 possible, each with probability 1/64). Old lines change to form the related hexagram.'],
 ['O número de dezenas fica travado no começo do bloco. Blocos com m diferente nunca são somados.','The number of selected numbers is locked at the start of the block. Blocks with different m values are never combined.'],
 ['Ainda não há blocos fechados.','No closed blocks yet.'],
 ['O motor de treino do Tarô não carregou ou mudou de contrato:','The Tarot training engine did not load or its contract changed:'],
