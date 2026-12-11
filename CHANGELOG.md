@@ -1,3 +1,9 @@
+# V1.6.0 RC7 — tradução de sigilos (não homologado)
+
+- 212 traduções exatas, 27 padrões de etapas geradas e seis novos guias; 259 instruções no total.
+- Nomes de métodos, receitas, moldes, camadas e fontes localizados; frases geradoras e dados canônicos preservados.
+- RC6 passou em Windows, Linux e navegador; macOS reprovado. RC7 aguarda homologação.
+
 # V1.6.0 RC6 — tradução da radiestesia (não homologado)
 
 - 37 gráficos de catálogo com metadados bilíngues, 207 entradas de rótulos e tradução contextual.
