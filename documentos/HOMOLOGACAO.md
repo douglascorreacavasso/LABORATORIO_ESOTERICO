@@ -1,5 +1,13 @@
 # Homologação consolidada — Laboratório Esotérico
 **Idealização e desenvolvimento: Douglas Corrêa Cavasso.**
+## 1.6.0-rc4 — 11/12/2026 — rodada de tradução e tutoriais
+- 13 módulos PT-BR/EN, 52 passos originais, 26 questões com gabaritos idênticos, 13 práticas e 13 leituras (52 atividades mantidas).
+- 225 instruções bilíngues de controles, incluindo estados condicionais; 377 rótulos e 86 textos fixos catalogados. Não equivalem a cobertura de toda string ou de todos os estados dinâmicos.
+- Validação executada nesta revisão: sintaxe de 12 arquivos JS e estrutura dos dois currículos e guias, comparação de IDs e gabaritos. Navegador real RC4 ainda não confirmado.
+- RC3 [Actions 48815393985](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions/runs/48815393985): job Windows e job verificar aprovados; macOS cancelado; navegador falhou no teste Playwright por uso de avaliação de string bloqueada pela CSP. RC4 corrige o teste sem flexibilizar CSP.
+- Manual operacional bilíngue em documentos/MANUAL.md. Manual Word original preservado; sua tradução integral, conteúdo produzido pelos motores, mensagens restantes, revisão visual de todos os estados e cobertura exaustiva de controles ainda requerem verificação.
+- Nenhuma alteração deliberada nas fórmulas, regras, resultados ou motores nesta rodada. Release definitiva bloqueada.
+
 ## 1.6.0-rc3 — 11/12/2026 — NÃO HOMOLOGADO
 Evidência RC2: [Actions 48805307776](https://github.com/douglascorreacavasso/LABORATORIO_ESOTERICO/actions/runs/48805307776). Linux e Windows: cada um executou 206 testes, 199 aprovados, 7 ignorados, nenhuma falha. Linux executou também as três bancadas de 100.000 ciclos, total de 2.604.000 verificações sem falhas reportadas. Build do EXE e do instalador Windows aprovado; duas instalações e autotestes instalados chegaram ao fim. Janela não confirmada pelo critério externo de MainWindowHandle; a desinstalação não foi alcançada. Não há diagnóstico conclusivo de causa da falha da janela.
 RC3: teste interno do renderizador WebView2 pela mesma rotina de abertura do aplicativo, com relatório de DOM, API, perfil, UTF-8 e recursos; logs de exceção. Recuperadas correções de rede, MIME, PIN, proteção de troca de perfil e diálogo móvel do RC1. Testes HTTP e de navegador real acrescentados, inclusive recarga com progresso preservado. Resultados RC3 ainda não verificados.
