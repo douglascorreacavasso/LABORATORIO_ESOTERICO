@@ -1,0 +1,56 @@
+# Laboratório Esotérico — Manual operacional / User guide
+
+**Idealização e desenvolvimento / Concept and development: Douglas Corrêa Cavasso.**
+
+## Português (Brasil)
+O programa abre diretamente na área de trabalho. Não é necessário concluir aulas. O seletor PT-BR/EN no cabeçalho guarda o idioma neste dispositivo. Trocar idioma recarrega a tela: finalize e salve rascunhos primeiro. Os identificadores, históricos e XP não mudam com o idioma.
+
+### Como funciona?
+Abra o botão superior ou pressione F1. Escolha um dos 13 módulos, leia o fundamento, os passos e as instruções dos controles. O botão **Guia controle por controle** apresenta balões apontando elementos reais; use Próximo, Voltar ou Sair. Alguns controles só existem durante um treino ativo ou com uma integração disponível: o guia explica a condição e não cria registros para forçar a exibição. O modo aula permanece separado, com leituras, questões corrigidas, práticas simuladas e XP por atividade única. Você pode fechar o catálogo e retornar ao trabalho sem realizar uma aula. O manual ilustrado original em português permanece preservado.
+
+### Áreas de trabalho
+| Área | Primeiro passo e objetivo |
+|---|---|
+| Início | Selecione perfil, modalidade, quantidade de dezenas e jogos, condições e hipótese. Fixe o bloco antes de revelar. |
+| Mesa de marcação | Escolha formato, ordem e tamanho; marque números, ajuste cores, desenhe linhas e reproduza referências. Treino, técnica, chutes e jogos anteriores possuem painéis independentes. |
+| Zener e dado | Escolha o exercício, sele a resposta e só então revele. |
+| Precisão | Compare séries pelo acaso, média, amostra e incerteza. |
+| Condições | Examine cansaço, horário, estresse e formato, considerando múltiplas comparações. |
+| Banco de contas | Escolha cifra, texto, datas e método; confira a conta, compose técnicas e consulte numerologia. |
+| Símbolos | Explore intenção, palavras, Cabala, runas, I Ching e geometria. |
+| Sigilos e pontos | Configure a receita e seus parâmetros, compare candidatos, camadas e exportações. Preserve a privacidade. |
+| Pêndulo | Escolha ou monte um gráfico; visualize antes de salvar; use teste cego para comparação com o acaso. |
+| Blocos feitos | Abra o histórico e diferencie sessões completas e interrompidas. |
+| Experimentos | Defina hipótese e modalidade antes de fixar o plano. Não há feedback intermediário; exporte o protocolo após encerrar. |
+| Aprendizado | Examine grafo e integrações sem tratar relações observadas como prova causal. |
+| Histórico local | Sincronize e exporte os resumos do navegador. No PC, use Celular para ativar o PIN; no telefone, abra o QR/endereço na mesma rede Wi-Fi privada. |
+
+O PC deve continuar ligado para novos exercícios móveis. O navegador guarda resumos e progresso de aula local, não substitui o banco integral do PC. Os testes comparam resultados ao acaso e não comprovam habilidades paranormais nem prevêem sorteios.
+
+## English
+The application opens directly into its normal workspace. Lessons are optional. Select PT-BR or EN in the header to store your language preference on this device. Switching reloads the page: finish and save drafts first. Identifiers, history and XP do not change with the language.
+
+### How does it work?
+Select the header button or press F1. Choose one of the 13 modules and read the concept, steps and control instructions. **Control-by-control guide** highlights actual elements; use Next, Back or Exit. Some controls appear only during active sessions or when an integration is available. The guide explains that condition and does not create real records to force controls to appear. Lesson mode remains separate, with readings, corrected questions, simulated practice and XP awarded once per activity. Close the catalog to return to work at any time. The original illustrated Portuguese manual remains available.
+
+### Workspace areas
+| Area | First step and purpose |
+|---|---|
+| Home | Select profile, modality, number count, block size, conditions and hypothesis. Lock the block before revealing targets. |
+| Marking board | Choose layout, order and size; mark numbers, change colors, draw lines and play references. Training, technique, guesses and preceding draws have separate panels. |
+| Zener cards and die | Choose the exercise, seal the response and then reveal. |
+| Accuracy | Compare series by chance baseline, mean, sample size and uncertainty. |
+| Conditions | Examine fatigue, time, stress and layout while accounting for multiple comparisons. |
+| Calculation library | Choose cipher, text, date and method; inspect the calculation, combine techniques and consult numerology. |
+| Symbols | Explore intention, words, Kabbalah, runes, I Ching and geometry. |
+| Sigils and ritual drawings | Configure procedure and parameters, compare candidates, layers and exports. Respect phrase privacy. |
+| Pendulum | Select or build a chart; preview before saving; use blind tests for comparison with chance. |
+| Completed blocks | Review history and distinguish completed from interrupted sessions. |
+| Experiments | Define hypothesis and modality before locking the plan. No intermediate feedback; export the protocol after closing. |
+| Learning | Review the graph and integrations without treating observed relationships as causal proof. |
+| Local history | Sync and export browser summaries. On the PC, select Mobile to enable a PIN; on the phone open the QR/address on the same private Wi-Fi. |
+
+The PC must remain running for new mobile exercises. Browser storage retains summaries and lesson progress locally; it is not a replacement for the full PC database. The tests compare outcomes with chance; they do not establish paranormal abilities or predict lottery draws.
+
+## Status da tradução / Translation status
+The new educational curriculum and catalogued control instructions are bilingual. The operational interface has a curated set of translations for fixed labels and explanatory prose. Legacy manual illustrations, backend-generated technical descriptions and source material may still be in Portuguese; full UI string coverage has not yet been established. / O currículo e as instruções de controles catalogados são bilíngues. A interface utiliza traduções explícitas de rótulos e textos fixos. O manual ilustrado antigo, mensagens e descrições geradas pelos motores e materiais de referência ainda podem conter português; a cobertura integral de todos os estados não foi homologada.
