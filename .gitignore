@@ -23,3 +23,25 @@ SAIDA/*
 
 !SAIDA/para_o_MCR/tecnicas_catalogo.csv
 !SAIDA/para_o_MCR/tecnicas_por_concurso.csv
+
+# --- pastas que não devem subir (adicionado pelo Spark, 13/12/2026) ---
+.venv/
+.venv*/
+venv/
+env/
+node_modules/
+dist/
+build/
+.next/
+__pycache__/
+*.pyc
+MATERIAL_BASE/
+archives/
+*.rar
+*.7z
+*.iso
+*.log
+*.tmp
+Thumbs.db
+desktop.ini
+# --- fim do bloco ---
