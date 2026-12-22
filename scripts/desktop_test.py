@@ -23,7 +23,8 @@ def executar(ProgramaLab, raiz, versao, destino):
                 try:
                     for _ in range(90):
                         try:
-                            raw=window.evaluate_js("""JSON.stringify({
+                            # evaluate_js usa eval(), que a CSP do servidor local proíbe; run_js executa direto.
+                            raw=window.run_js("""JSON.stringify({
                                 charset:document.characterSet==='UTF-8',
                                 title:document.title.includes('Esotérico'),
                                 tabs:document.querySelectorAll('#abas button').length>=14,
