@@ -2,12 +2,18 @@
 import hashlib, hmac, json, mimetypes, os, secrets, shutil, sys, threading, time, logging, ipaddress, html
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from socketserver import TCPServer
 from urllib.parse import urlsplit, parse_qs
 
 from lab.entrada_http import decodificar
 from lab.sessoes_mobile import Sessoes
 
 log = logging.getLogger('laboratorio')
+class ServidorLocal(ThreadingHTTPServer):
+    """O padrão pergunta o nome da máquina ao DNS ao abrir a porta; no macOS isso trava por vários segundos."""
+    def server_bind(self):
+        TCPServer.server_bind(self); self.server_name,self.server_port=self.server_address[:2]
+
 class FioGEP:
     """Adaptador opcional; sem contrato GEP instalado, não simula aprendizagem."""
     def __init__(self, nome, versao):
@@ -138,7 +144,7 @@ class Programa:
                 except Exception:
                     log.exception('Falha da API'); return self._send(500,{'erro':'Falha interna. Consulte runtime.log no PC.'})
         return Handler
-    def criar_servidor(self): return ThreadingHTTPServer(('127.0.0.1',self.porta),self._handler())
+    def criar_servidor(self): return ServidorLocal(('127.0.0.1',self.porta),self._handler())
     def ligar_celular(self, perfil="doug"):
         if self._mobile:
             if perfil!=self._perfil_celular: raise ValueError('Desligue o acesso atual antes de trocar de perfil.')
@@ -147,7 +153,7 @@ class Programa:
         port=int(os.getenv('CELULAR_PORTA',str(self.porta+1000)))
         self._pin=f'{secrets.randbelow(1000000):06d}'
         with self._auth_lock: self._sessoes.reset(self._pin)
-        try: self._mobile=ThreadingHTTPServer(('0.0.0.0',port),self._handler(True))
+        try: self._mobile=ServidorLocal(('0.0.0.0',port),self._handler(True))
         except OSError as e:
             self._pin=None
             with self._auth_lock: self._sessoes.reset()
