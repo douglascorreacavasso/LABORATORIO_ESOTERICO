@@ -1,0 +1,13 @@
+test_adulteracao (teste_experimentos.TestExperimentos.test_adulteracao) ... ok
+test_concorrencia (teste_experimentos.TestExperimentos.test_concorrencia) ... ok
+test_encerramento (teste_experimentos.TestExperimentos.test_encerramento) ... ok
+test_isolamento (teste_experimentos.TestExperimentos.test_isolamento) ... ok
+test_ocultacao_conclusao_reenvio (teste_experimentos.TestExperimentos.test_ocultacao_conclusao_reenvio) ... ok
+test_persistencia (teste_experimentos.TestExperimentos.test_persistencia) ... ok
+test_um_aberto (teste_experimentos.TestExperimentos.test_um_aberto) ... ok
+test_wilson (teste_experimentos.TestExperimentos.test_wilson) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.020s
+
+OK
